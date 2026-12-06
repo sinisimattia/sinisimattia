@@ -7,6 +7,7 @@ featured: false
 category: "fun"
 status: "active"
 tags: ["open-source", "multiplayer"]
+external_url: "https://tubeguessr.snisni.it"
 repo_url: "https://github.com/sinisimattia/tubeguessr"
 ---
 
