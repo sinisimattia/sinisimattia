@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600">
+  <!-- Guess the video — shades of #d9443f. Thumbnail frames, search, timer, question marks. -->
+  <defs>
+    <radialGradient id="tg-g" cx="60%" cy="30%" r="98%">
+      <stop offset="0" stop-color="#ea8a86"/>
+      <stop offset="55%" stop-color="#d9443f"/>
+      <stop offset="100%" stop-color="#8f2a27"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="600" fill="url(#tg-g)"/>
+
+  <!-- big thumbnail frame with a question mark -->
+  <g transform="translate(230 175) rotate(-7)">
+    <rect x="-128" y="-72" width="256" height="144" rx="18" fill="#f6c9c7" opacity="0.45"/>
+    <text x="0" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="104" font-weight="700" fill="#8f2a27" opacity="0.7">?</text>
+  </g>
+
+  <!-- outlined thumbnail frame with a progress bar -->
+  <g transform="translate(1170 170) rotate(6)" fill="none" stroke="#f6c9c7" stroke-width="4" opacity="0.55">
+    <rect x="-112" y="-63" width="224" height="126" rx="16"/>
+    <path d="M-90 40 H30" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <!-- small thumbnail frame -->
+  <g transform="translate(1430 455) rotate(-10)">
+    <rect x="-70" y="-40" width="140" height="80" rx="12" fill="#ea8a86" opacity="0.45"/>
+    <text x="0" y="20" text-anchor="middle" font-family="Georgia, serif" font-size="58" font-weight="700" fill="#6b1f1d" opacity="0.6">?</text>
+  </g>
+
+  <!-- magnifying glass -->
+  <g transform="translate(650 420) rotate(-20)" fill="none" stroke="#f6c9c7" stroke-width="12" stroke-linecap="round" opacity="0.5">
+    <circle cx="0" cy="0" r="62"/>
+    <path d="M44 44 L104 104"/>
+  </g>
+
+  <!-- timer -->
+  <g transform="translate(420 455)" fill="none" stroke="#f6c9c7" stroke-width="4" stroke-linecap="round" opacity="0.42">
+    <circle cx="0" cy="0" r="58"/>
+    <path d="M0 -58 V-74 M-12 -74 H12"/>
+    <path d="M0 0 V-34 M0 0 L24 14"/>
+  </g>
+
+  <!-- floating question marks -->
+  <g font-family="Georgia, serif" font-weight="700" fill="#f6c9c7" opacity="0.4">
+    <text x="900" y="160" font-size="72">?</text>
+    <text x="1320" y="120" font-size="48" transform="rotate(12 1320 120)">?</text>
+    <text x="930" y="540" font-size="56" fill="#8f2a27" transform="rotate(-10 930 540)">?</text>
+  </g>
+
+  <!-- scattered dots -->
+  <g fill="#f6c9c7" opacity="0.4">
+    <circle cx="540" cy="120" r="8"/>
+    <circle cx="1500" cy="180" r="7"/>
+    <circle cx="1050" cy="430" r="8"/>
+    <circle cx="780" cy="230" r="6"/>
+  </g>
+</svg>
