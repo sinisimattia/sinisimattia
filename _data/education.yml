@@ -1,0 +1,28 @@
+# Education, one entry per school. Order does not matter: the page sorts newest first by `start`.
+# IMPORTANT: `start` and `end` MUST be quoted strings ("2018" or "2018-09"), as in experience.yml.
+# Fields (all strings). title, description, logo and brand_color mirror
+# _projects/, _data/skills.yml and _data/experience.yml:
+#   title       required, the school name
+#   degree      optional, e.g. "Diploma"
+#   field       optional, field of study
+#   start       required: "YYYY-MM" or "YYYY" (always quote)
+#   end         "YYYY-MM" or "YYYY"; omit while still studying (shown as Present)
+#   grade       optional, e.g. "99/100"
+#   description optional, one or two sentences
+#   logo        optional, image path or URL (shown in a circle); no logo shows the initial
+#   brand_color optional, "#rrggbb" accent; gray when absent
+#   url         optional, school site
+- title: "start2impact"
+  field: "Computer Programming, Specific Applications"
+  start: "2018"
+  end: "2020"
+  description: "Programming, design and research."
+  logo: "/assets/images/education/start2impact.jpg"
+  brand_color: "#00b080"
+
+- title: "I.T.I. Faraday"
+  degree: "Diploma"
+  field: "Computer Science"
+  start: "2015"
+  end: "2020"
+  grade: "99/100"

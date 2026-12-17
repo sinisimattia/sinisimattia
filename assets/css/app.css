@@ -1334,8 +1334,8 @@ main > section + section {
 	padding-left: 0.8rem;
 }
 
-.entity-chip:hover,
-.entity-chip:focus-visible {
+a.entity-chip:hover,
+a.entity-chip:focus-visible {
 	border-color: var(--chip-color);
 	transform: translateY(-1px);
 }
