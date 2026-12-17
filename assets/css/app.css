@@ -1189,3 +1189,48 @@ main > section + section {
   color: #90a959;
 }
 .highlight { background: transparent; }
+
+/* Skills page — one section per skill inside a .project-group panel */
+.skill-section {
+	padding: 1.25rem 0;
+	scroll-margin-top: 1.5rem; /* breathing room when reached via a chip */
+}
+
+.skill-section + .skill-section {
+	border-top: 1px solid var(--color-divider);
+}
+
+.skill-section-title {
+	font-family: "Work Sans", sans-serif;
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: var(--color-text);
+	margin: 0 0 0.35rem;
+}
+
+.skill-section-descr {
+	margin: 0 0 0.75rem;
+	color: var(--color-text-muted);
+	font-size: 0.9rem;
+}
+
+.skill-section-label {
+	font-family: "Fira Code", monospace;
+	font-size: 0.72rem;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--color-text-muted);
+	margin: 0.75rem 0 0.25rem;
+}
+
+.skill-section-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	font-size: 0.92rem;
+}
+
+.skill-section-list a {
+	color: var(--color-link);
+}
