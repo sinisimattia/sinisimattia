@@ -4,6 +4,8 @@
 	compact      (default false) true renders the one-line form "role · company · dates", with no meta pills or summary.
 	show_type    (default true) false hides the type pill.
 	show_summary (default true) false hides the summary even when it is set.
+	show_skills  (default true) false hides the skill chips (full form only; the compact form never shows them).
+	Each row carries id="<job id>" when the job has one, so /experience/#<id> links work.
 {% endcomment -%}
 {%- capture job_company -%}
 	{%- if include.job.project and include.job.project != "" -%}
@@ -23,9 +25,9 @@
 	</span>
 {%- endcapture -%}
 {%- if include.compact == true %}
-<li class="experience-item is-compact">{{ include.job.role }} · {{ job_company }} · {{ job_dates }}</li>
+<li class="experience-item is-compact"{% if include.job.id and include.job.id != "" %} id="{{ include.job.id }}"{% endif %}>{{ include.job.role }} · {{ job_company }} · {{ job_dates }}</li>
 {%- else %}
-<li class="experience-item">
+<li class="experience-item"{% if include.job.id and include.job.id != "" %} id="{{ include.job.id }}"{% endif %}>
 	<h3 class="experience-role">{{ include.job.role }}</h3>
 	<p class="experience-meta">
 		<span class="experience-company">{{ job_company }}</span>
@@ -37,6 +39,9 @@
 		<span class="project-tag">{{ include.job.type }}</span>
 		{%- endif %}
 	</p>
+	{%- if include.show_skills != false %}
+	{% include skill-chips.html job_id=include.job.id %}
+	{%- endif %}
 	{%- if include.job.summary and include.job.summary != "" and include.show_summary != false %}
 	<p class="experience-summary">{{ include.job.summary }}</p>
 	{%- endif %}

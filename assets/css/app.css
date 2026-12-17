@@ -773,6 +773,32 @@ main > section + section {
 	padding: 0.2rem 0.65rem;
 }
 
+/* Skill chips — links to /skills/, styled like .project-tag */
+.skill-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	list-style: none;
+	margin: 0.5rem 0 0;
+	padding: 0;
+}
+
+.skill-chip {
+	display: inline-block;
+	font-family: "Fira Code", monospace;
+	font-size: 0.72rem;
+	font-weight: 500;
+	color: var(--color-text-muted);
+	background: var(--color-surface);
+	border-radius: 999px;
+	padding: 0.2rem 0.65rem;
+	text-decoration: none;
+}
+
+.skill-chip:hover {
+	color: var(--color-accent);
+}
+
 /* Status indicator — a color-coded dot + label */
 .project-status {
 	--status-color: var(--color-text-muted);
