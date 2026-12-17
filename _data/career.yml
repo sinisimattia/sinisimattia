@@ -1,6 +1,6 @@
 # Homepage cards linking to the career pages, rendered with _includes/brand-card.html
 # (same fields as _data/extras.yml). variant picks the card background.
-- variant: "is-skills"
+- variant: "is-neutral"
   emoji: "🧰"
   eyebrow: "What I work with"
   title: "Skills"
@@ -9,7 +9,7 @@
     label: "Browse skills →"
     url: "/skills/"
     solid: true
-- variant: "is-experience"
+- variant: "is-neutral"
   emoji: "💼"
   eyebrow: "Where I've worked"
   title: "Experience"

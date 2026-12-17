@@ -31,10 +31,8 @@
 	--color-on-fill: #fff;
 	--gradient-brand: linear-gradient(135deg, var(--color-brand), #ff6600);
 	--gradient-link: linear-gradient(135deg, #004cff, #00b4d8);
-	--color-skills: #5b21b6;
-	--color-experience: #0f766e;
-	--gradient-skills: linear-gradient(135deg, var(--color-skills), #c026d3);
-	--gradient-experience: linear-gradient(135deg, var(--color-experience), #65a30d);
+	--color-neutral: #2e2e2e;
+	--gradient-neutral: linear-gradient(135deg, var(--color-neutral), #6b6b6b);
 
 	/* Project status dots */
 	--color-status-active: #2f9e5c;
@@ -340,12 +338,8 @@ main > section + section {
 	background-image: var(--gradient-link);
 }
 
-.brand-card.is-skills {
-	background-image: var(--gradient-skills);
-}
-
-.brand-card.is-experience {
-	background-image: var(--gradient-experience);
+.brand-card.is-neutral {
+	background-image: var(--gradient-neutral);
 }
 
 /* Pill button used inside brand cards */
@@ -375,18 +369,10 @@ main > section + section {
 	border-color: var(--color-on-fill);
 }
 
-.brand-card.is-skills .pill.is-solid,
-.brand-card.is-experience .pill.is-solid {
+.brand-card.is-neutral .pill.is-solid {
 	background: var(--color-on-fill);
+	color: var(--color-neutral) !important;
 	border-color: var(--color-on-fill);
-}
-
-.brand-card.is-skills .pill.is-solid {
-	color: var(--color-skills) !important;
-}
-
-.brand-card.is-experience .pill.is-solid {
-	color: var(--color-experience) !important;
 }
 
 /* Pill variants for light backgrounds (project cards), driven by --brand.
