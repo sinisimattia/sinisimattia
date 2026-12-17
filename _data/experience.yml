@@ -29,7 +29,7 @@
   brand_color: "#311a92"
   roles:
     - id: "contents"
-      role: "Full Stack Developer"
+      role: "Full-Stack Developer"
       type: "full-time"
       start: "2024-04"
       location: "Remote"
@@ -48,7 +48,7 @@
   brand_color: "#72b23a"
   roles:
     - id: "everli"
-      role: "Full Stack Developer"
+      role: "Full-Stack Developer"
       type: "full-time"
       start: "2022-01"
       end: "2024-03"
