@@ -4,6 +4,7 @@
 # IMPORTANT: `start` and `end` MUST be quoted strings ("2024-04" or "2025").
 # Unquoted values (e.g. start: 2026) are read as numbers and break the site build.
 # Fields (all strings):
+#   id        required, unique, kebab-case; used as the anchor on /experience/ and referenced from _data/skills.yml
 #   company   required
 #   role      required
 #   type      required: full-time | part-time | freelance | temp
@@ -13,27 +14,31 @@
 #   summary   optional, one or two sentences
 #   url       optional, company site (ignored when `project` is set)
 #   project   optional, slug of a page in _projects/ to link the company to
-- company: "Contents.com"
+- id: "contents"
+  company: "Contents.com"
   role: "Full Stack Developer"
   type: "full-time"
   start: "2024-04"
   location: "Remote"
 
-- company: "Jongo.it"
+- id: "jongo"
+  company: "Jongo.it"
   role: "Web Developer"
   type: "freelance"
   start: "2025"
   end: "2025"
   project: "jongo"
 
-- company: "Everli"
+- id: "everli"
+  company: "Everli"
   role: "Full Stack Developer"
   type: "full-time"
   start: "2022-01"
   end: "2024-03"
   location: "Remote"
 
-- company: "Billover 3.0"
+- id: "billover"
+  company: "Billover 3.0"
   role: "Web Developer"
   type: "freelance"
   start: "2023-09"
@@ -41,7 +46,8 @@
   location: "Remote"
   project: "billover"
 
-- company: "Sii come Bill Magazine"
+- id: "sii-come-bill-2023"
+  company: "Sii come Bill Magazine"
   role: "Web Developer"
   type: "freelance"
   start: "2023-09"
@@ -49,28 +55,32 @@
   location: "Remote"
   project: "sii-come-bill-magazine"
 
-- company: "Pretty Psycho Things"
+- id: "pretty-psycho-things"
+  company: "Pretty Psycho Things"
   role: "Web Developer"
   type: "freelance"
   start: "2023-07"
   end: "2023-07"
   location: "Remote"
 
-- company: "Key2"
+- id: "key2"
+  company: "Key2"
   role: "Software Engineer"
   type: "full-time"
   start: "2020-09"
   end: "2022-01"
   location: "Rome, Italy"
 
-- company: "Donkey Commerce"
+- id: "donkey-commerce"
+  company: "Donkey Commerce"
   role: "Full-Stack Developer"
   type: "part-time"
   start: "2019-04"
   end: "2020-09"
   location: "Milan, Italy"
 
-- company: "Sii come Bill Magazine"
+- id: "sii-come-bill-2020"
+  company: "Sii come Bill Magazine"
   role: "Full-Stack Developer"
   type: "freelance"
   start: "2020-08"
@@ -78,20 +88,23 @@
   location: "Remote"
   project: "sii-come-bill-magazine"
 
-- company: "FoodHub"
+- id: "foodhub"
+  company: "FoodHub"
   role: "Web Developer"
   type: "freelance"
   start: "2020-07"
   end: "2020-07"
   location: "Remote"
 
-- company: "Creact Digital Agency"
+- id: "creact"
+  company: "Creact Digital Agency"
   role: "Web Developer"
   type: "freelance"
   start: "2019-10"
   end: "2020-01"
 
-- company: "Gruppo Sincrono"
+- id: "gruppo-sincrono"
+  company: "Gruppo Sincrono"
   role: "Temp."
   type: "temp"
   start: "2019-02"

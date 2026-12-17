@@ -1,47 +1,130 @@
+# Skills network: single source of truth linking skills to jobs and projects.
+# Groups (title + skills) render on /skills/ and as chips elsewhere; order here is display order.
+# Skill fields:
+#   id           required, unique, kebab-case; the anchor on /skills/#<id>
+#   emoji        required
+#   name         required
+#   description  optional, one short line
+#   jobs         list of job ids from _data/experience.yml (field `id`)
+#   projects     list of project slugs (file names in _projects/, without .md)
+# Integrity check (run from the repo root; expected output: ok 19 skills):
+#   ruby -ryaml -e 'e=YAML.load_file("_data/experience.yml"); jobs=e.map{|j|j["id"]}; projs=Dir["_projects/*.md"].map{|f|File.basename(f,".md")}-["_TEMPLATE"]; sk=YAML.load_file("_data/skills.yml").flat_map{|g|g["skills"]}; ids=sk.map{|s|s["id"]}; abort "dup job ids" if jobs.uniq!=jobs || jobs.include?(nil); abort "dup skill ids" if ids.uniq!=ids; bad=sk.flat_map{|s|(s["jobs"]||[])-jobs+(s["projects"]||[])-projs}; abort "unknown refs: #{bad}" unless bad.empty?; puts "ok #{sk.size} skills"'
 - title: "Languages & Frameworks"
   skills:
-    - emoji: "📒"
-      name: "JavaScript (+ TypeScript)"
+    - id: "javascript"
+      emoji: "📒"
+      name: "JavaScript, TypeScript"
       description: "Vue, Nuxt, Svelte, Sapper, Nest, and most of the popular build tools"
-    - emoji: "🐘"
-      name: "PHP"
+      jobs: [everli, contents]
+      projects: [forge, tapi-js, tic-tac-vue, voku, modulations-circle, munchkin-counter, tubeguessr, ostiacore]
+    - id: "php"
+      emoji: "🐘"
+      name: "PHP, Laravel, Symfony"
       description: "Laravel, Symfony"
-    - emoji: "💎"
-      name: "Ruby"
-      description: "Ruby On Rails, Jekyll"
-    - emoji: "🧰"
-      name: "C#"
+      jobs: [contents, everli, donkey-commerce]
+      projects: [regula]
+    - id: "csharp"
+      emoji: "🧰"
+      name: "C#, .NET"
       description: "ASP.NET, .net Core, dotnet, .NET Framework or however it will be called next"
-    - emoji: "🐹"
-      name: "Go"
+      jobs: [key2]
+      projects: []
+    - id: "go"
+      emoji: "🐹"
+      name: "Go (Hugo)"
       description: "Hugo"
+      jobs: [jongo]
+      projects: [jongo]
+    - id: "ruby"
+      emoji: "💎"
+      name: "Ruby (Rails, Jekyll)"
+      description: "Ruby On Rails, Jekyll"
+      jobs: []
+      projects: [opentoolbox]
+    - id: "html-css"
+      emoji: "🎨"
+      name: "HTML + CSS"
+      description: "semantic markup and responsive, hand-written styles"
+      jobs: [contents, jongo, everli, billover, sii-come-bill-2023, pretty-psycho-things, key2, donkey-commerce, sii-come-bill-2020, foodhub, creact, gruppo-sincrono]
+      projects: [agenxia, billover, forge, jongo, modulations-circle, munchkin-counter, opentoolbox, ostiacore, regula, sii-come-bill-magazine, tic-tac-vue, tubeguessr, voku]
+    - id: "wordpress"
+      emoji: "📝"
+      name: "WordPress"
+      description: "themes, plugins and content-driven sites"
+      jobs: [billover, sii-come-bill-2023, sii-come-bill-2020, foodhub, pretty-psycho-things, creact]
+      projects: [billover, sii-come-bill-magazine, agenxia]
 - title: "Tools & Infrastructure"
   skills:
-    - emoji: "🐳"
+    - id: "docker"
+      emoji: "🐳"
       name: "Docker"
-    - emoji: "🟧"
+      jobs: [contents, everli, key2, donkey-commerce]
+      projects: [forge, regula, voku, tubeguessr]
+    - id: "aws"
+      emoji: "🟧"
       name: "AWS Cloud"
       description: "Infrastructure design and CDK development"
-    - emoji: "🐰"
+      jobs: [contents, everli, key2, donkey-commerce]
+      projects: [forge, regula, voku, tubeguessr]
+    - id: "rabbitmq"
+      emoji: "🐰"
       name: "RabbitMQ"
       description: "message broker for async workflows"
+      jobs: [contents, everli, key2, donkey-commerce]
+      projects: [forge, regula, voku, tubeguessr]
+    - id: "databases"
+      emoji: "🗄️"
+      name: "Databases"
+      description: "relational and document stores, schema design and queries"
+      jobs: [contents, everli, key2, donkey-commerce]
+      projects: [forge, regula, voku, tubeguessr]
+    - id: "seo"
+      emoji: "🔍"
+      name: "SEO"
+      description: "technical and on-page optimization for discoverable sites"
+      jobs: [billover, sii-come-bill-2023, sii-come-bill-2020, foodhub, pretty-psycho-things, creact, jongo]
+      projects: [billover, sii-come-bill-magazine, agenxia, jongo, ostiacore, opentoolbox]
 - title: "Concepts, Architectures & Design Patterns"
   skills:
-    - emoji: "📡"
+    - id: "event-driven-design"
+      emoji: "📡"
       name: "Event-Driven Design"
       description: "messaging and async workflows"
-    - emoji: "🧭"
+      jobs: [contents, everli, key2, donkey-commerce]
+      projects: [forge, regula, voku, tubeguessr]
+    - id: "domain-driven-design"
+      emoji: "🧭"
       name: "Domain-Driven Design"
       description: "modeling complex business domains"
-    - emoji: "🔌"
+      jobs: [contents, everli, key2, donkey-commerce]
+      projects: [forge, regula, voku, tubeguessr, tapi-js, tic-tac-vue, modulations-circle, munchkin-counter]
+    - id: "restful-api-design"
+      emoji: "🔌"
       name: "RESTful API Design"
       description: "clean, resource-oriented HTTP APIs"
-    - emoji: "🕸️"
+      jobs: [contents, everli, key2, donkey-commerce]
+      projects: [forge, regula, voku, tubeguessr]
+    - id: "graphql"
+      emoji: "🕸️"
       name: "GraphQL"
       description: "flexible, schema-driven APIs"
-    - emoji: "🧱"
+      jobs: [contents, everli, key2, donkey-commerce]
+      projects: [forge, regula, voku, tubeguessr]
+    - id: "solid"
+      emoji: "🧱"
       name: "SOLID"
       description: "five principles for maintainable OOP"
-    - emoji: "💋"
+      jobs: [contents, everli, key2, donkey-commerce]
+      projects: [forge, regula, voku, tubeguessr, tapi-js, tic-tac-vue, modulations-circle, munchkin-counter]
+    - id: "kiss"
+      emoji: "💋"
       name: "KISS"
       description: "keep it simple, stupid"
+      jobs: [contents, everli, key2, donkey-commerce]
+      projects: [forge, regula, voku, tubeguessr, tapi-js, tic-tac-vue, modulations-circle, munchkin-counter]
+    - id: "leadership"
+      emoji: "🧑‍🤝‍🧑"
+      name: "Leadership"
+      description: "guiding people, projects and clients"
+      jobs: [contents, everli, billover, sii-come-bill-2023, sii-come-bill-2020, foodhub, pretty-psycho-things, creact, jongo]
+      projects: [agenxia, billover, jongo, ostiacore, sii-come-bill-magazine]
