@@ -1,0 +1,95 @@
+# Work history. Order does not matter: the page sorts by `start`, newest first.
+# Fields (all strings):
+#   company   required
+#   role      required
+#   type      required: full-time | part-time | freelance | temp
+#   start     required: "YYYY-MM" or "YYYY" (always quote)
+#   end       "YYYY-MM" or "YYYY"; omit for a current role (shown as Present)
+#   location  optional
+#   summary   optional, one or two sentences
+#   url       optional, company site (ignored when `project` is set)
+#   project   optional, slug of a page in _projects/ to link the company to
+- company: "Contents.com"
+  role: "Full Stack Developer"
+  type: "full-time"
+  start: "2024-04"
+  location: "Remote"
+
+- company: "Jongo.it"
+  role: "Web Developer"
+  type: "freelance"
+  start: "2025"
+  end: "2025"
+  project: "jongo"
+
+- company: "Everli"
+  role: "Full Stack Developer"
+  type: "full-time"
+  start: "2022-01"
+  end: "2024-03"
+  location: "Remote"
+
+- company: "Billover 3.0"
+  role: "Web Developer"
+  type: "freelance"
+  start: "2023-09"
+  end: "2023-09"
+  location: "Remote"
+  project: "billover"
+
+- company: "Sii come Bill Magazine"
+  role: "Web Developer"
+  type: "freelance"
+  start: "2023-09"
+  end: "2023-09"
+  location: "Remote"
+  project: "sii-come-bill-magazine"
+
+- company: "Pretty Psycho Things"
+  role: "Web Developer"
+  type: "freelance"
+  start: "2023-07"
+  end: "2023-07"
+  location: "Remote"
+
+- company: "Key2"
+  role: "Software Engineer"
+  type: "full-time"
+  start: "2020-09"
+  end: "2022-01"
+  location: "Rome, Italy"
+
+- company: "Donkey Commerce"
+  role: "Full-Stack Developer"
+  type: "part-time"
+  start: "2019-04"
+  end: "2020-09"
+  location: "Milan, Italy"
+
+- company: "Sii come Bill Magazine"
+  role: "Full-Stack Developer"
+  type: "freelance"
+  start: "2020-08"
+  end: "2020-08"
+  location: "Remote"
+  project: "sii-come-bill-magazine"
+
+- company: "FoodHub"
+  role: "Web Developer"
+  type: "freelance"
+  start: "2020-07"
+  end: "2020-07"
+  location: "Remote"
+
+- company: "Creact Digital Agency"
+  role: "Web Developer"
+  type: "freelance"
+  start: "2019-10"
+  end: "2020-01"
+
+- company: "Gruppo Sincrono"
+  role: "Temp."
+  type: "temp"
+  start: "2019-02"
+  end: "2019-02"
+  location: "Rome, Italy"

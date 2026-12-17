@@ -1,0 +1,44 @@
+{%- comment %}
+	Renders one entry of site.data.experience as a list item. Parameters:
+	job          (required) one entry from site.data.experience.
+	compact      (default false) true renders the one-line form "role · company · dates", with no meta pills or summary.
+	show_type    (default true) false hides the type pill.
+	show_summary (default true) false hides the summary even when it is set.
+{% endcomment -%}
+{%- capture job_company -%}
+	{%- if include.job.project -%}
+		<a href="{{ '/projects/' | append: include.job.project | append: '/' | relative_url }}">{{ include.job.company }}</a>
+	{%- elsif include.job.url -%}
+		<a href="{{ include.job.url }}" target="_blank" rel="noopener">{{ include.job.company }}</a>
+	{%- else -%}
+		{{ include.job.company }}
+	{%- endif -%}
+{%- endcapture -%}
+{%- capture job_dates -%}
+	<span class="experience-dates">
+		{%- include experience-date.html date=include.job.start -%}
+		{%- if include.job.end == nil or include.job.end == "" %} – Present
+		{%- elsif include.job.end != include.job.start %} – {% include experience-date.html date=include.job.end %}
+		{%- endif -%}
+	</span>
+{%- endcapture -%}
+{%- if include.compact == true %}
+<li class="experience-item is-compact">{{ include.job.role }} · {{ job_company }} · {{ job_dates }}</li>
+{%- else %}
+<li class="experience-item">
+	<h3 class="experience-role">{{ include.job.role }}</h3>
+	<p class="experience-meta">
+		<span class="experience-company">{{ job_company }}</span>
+		{{ job_dates }}
+		{%- if include.job.location %}
+		<span class="experience-location">{{ include.job.location }}</span>
+		{%- endif %}
+		{%- if include.show_type != false %}
+		<span class="project-tag">{{ include.job.type }}</span>
+		{%- endif %}
+	</p>
+	{%- if include.job.summary and include.show_summary != false %}
+	<p class="experience-summary">{{ include.job.summary }}</p>
+	{%- endif %}
+</li>
+{%- endif %}

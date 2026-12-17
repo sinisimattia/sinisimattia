@@ -1,0 +1,9 @@
+{%- comment %}Formats one "YYYY-MM" or "YYYY" string: "Apr 2024" or "2025". Pass date=.{% endcomment -%}
+{%- assign date_parts = include.date | split: "-" -%}
+{%- if date_parts.size == 2 -%}
+	{%- assign month_names = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," -%}
+	{%- assign month_index = date_parts[1] | plus: 0 | minus: 1 -%}
+	{{- month_names[month_index] }} {{ date_parts[0] -}}
+{%- else -%}
+	{{- date_parts[0] -}}
+{%- endif -%}

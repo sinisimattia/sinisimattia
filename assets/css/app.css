@@ -575,6 +575,51 @@ main > section + section {
 	text-decoration: underline !important;
 }
 
+/* Experience page — job entries, newest first. Main roles get the full row;
+   shorter engagements use the compact one-line form. */
+.experience-group {
+	margin-top: 2.5rem;
+}
+
+.experience-group .project-group-title {
+	margin-bottom: 1.25rem;
+}
+
+.experience-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+.experience-list.is-compact {
+	gap: 0.5rem;
+}
+
+.experience-item {
+	border-bottom: 1px solid var(--color-divider);
+	padding-bottom: 1.25rem;
+}
+
+.experience-item.is-compact {
+	padding-bottom: 0.5rem;
+}
+
+.experience-role {
+	margin: 0 0 0.25rem;
+}
+
+.experience-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0;
+	color: var(--color-text-muted);
+}
+
 .project-card {
 	--brand: var(--color-brand);
 	position: relative;

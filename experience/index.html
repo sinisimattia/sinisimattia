@@ -1,0 +1,36 @@
+---
+layout: default
+title: "Experience"
+description: "Where I've worked, newest first."
+header_size: small  # "small" or "large"; overrides the layout default in _layouts/default.html
+---
+<section>
+	{%- assign jobs = site.data.experience | sort: "start" | reverse %}
+
+	<header class="projects-header">
+		<h1 class="title">Experience</h1>
+		<p class="projects-lede">{{ page.description }}</p>
+	</header>
+
+	<section class="experience-group">
+		<h2 class="project-group-title">Main roles</h2>
+		<ol class="experience-list">
+			{%- for job in jobs %}
+			{%- if job.type == "full-time" or job.type == "part-time" %}
+			{% include experience-item.html job=job %}
+			{%- endif %}
+			{%- endfor %}
+		</ol>
+	</section>
+
+	<section class="experience-group">
+		<h2 class="project-group-title">Freelance &amp; short engagements</h2>
+		<ul class="experience-list is-compact">
+			{%- for job in jobs %}
+			{%- unless job.type == "full-time" or job.type == "part-time" %}
+			{% include experience-item.html job=job compact=true %}
+			{%- endunless %}
+			{%- endfor %}
+		</ul>
+	</section>
+</section>
