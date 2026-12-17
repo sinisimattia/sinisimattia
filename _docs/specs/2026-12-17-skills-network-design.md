@@ -35,7 +35,7 @@ hand in a page or include.
   Matches the single-file pattern of Experience; whole picture on one
   scroll; every node still addressable (`/skills/#id`, `/experience/#id`).
 - B. One page per skill (`_skills/` collection). Each skill gets its own URL
-  and room for a write-up, but 20 more files and click-through-one-at-a-time
+  and room for a write-up, but 19 more files and click-through-one-at-a-time
   browsing. Rejected: works against "at a glance".
 
 ## Single source of truth
@@ -76,7 +76,7 @@ Project front matter is not touched.
 The three groups are the homepage's own sections, and every skill that was on
 the homepage stays as its own item (nothing is merged away). Go stays, now
 for Hugo (Jongo is a Hugo site, not Jekyll). New skills: HTML + CSS,
-WordPress, Databases, SEO, Leadership. That makes 20 skills.
+WordPress, Databases, SEO, Leadership. That makes 19 skills.
 
 Shorthand: **CORE jobs** = contents, everli, key2, donkey-commerce.
 **CORE projects** = forge, regula, voku, tubeguessr.

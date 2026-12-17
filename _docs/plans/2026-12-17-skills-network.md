@@ -73,7 +73,7 @@
   `html-css` lists all 12 job ids and every `_projects/*.md` slug except `tapi-js` and `_TEMPLATE`.
 
   The header comment documents the fields and the one-liner check from Step 3, so the owner can re-run it.
-- [ ] **Step 3: Run the integrity check.** Expected output: `ok 20 skills`.
+- [ ] **Step 3: Run the integrity check.** Expected output: `ok 19 skills`.
 
 ```bash
 ruby -ryaml -e 'e=YAML.load_file("_data/experience.yml"); jobs=e.map{|j|j["id"]}; projs=Dir["_projects/*.md"].map{|f|File.basename(f,".md")}-["_TEMPLATE"]; sk=YAML.load_file("_data/skills.yml").flat_map{|g|g["skills"]}; ids=sk.map{|s|s["id"]}; abort "dup job ids" if jobs.uniq!=jobs || jobs.include?(nil); abort "dup skill ids" if ids.uniq!=ids; bad=sk.flat_map{|s|(s["jobs"]||[])-jobs+(s["projects"]||[])-projs}; abort "unknown refs: #{bad}" unless bad.empty?; puts "ok #{sk.size} skills"'
@@ -149,7 +149,7 @@ ruby -ryaml -e 'e=YAML.load_file("_data/experience.yml"); jobs=e.map{|j|j["id"]}
   - Per group: `<div class="project-group" id="{{ group.title | slugify }}">`, using the `project-group-header` and `project-group-title` h2 pattern from `projects/index.html`, then one `skill-section` per skill.
 - [ ] **Step 4: Add CSS** for `.skill-section` (spacing and divider, using tokens) and its two small lists.
 - [ ] **Step 5: Build and check `_site/skills/index.html`.**
-  - `grep -c 'class="skill-section"'` → 20.
+  - `grep -c 'class="skill-section"'` → 19.
   - `grep -o 'id="databases"'` → 1.
   - `grep -o 'href="/experience/#key2"' | wc -l` → 12. Key2 appears under csharp, html-css, docker, aws, rabbitmq, databases, event-driven-design, domain-driven-design, restful-api-design, graphql, solid and kiss.
   - The csharp section contains no "Projects" sub-heading. Check with `awk` between `id="csharp"` and the next `skill-section`.
