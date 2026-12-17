@@ -961,6 +961,19 @@ main > section + section {
 	color: var(--color-on-fill);
 }
 
+.is-filled .project-worked-as a {
+	color: var(--color-on-fill);
+	text-decoration: underline;
+}
+
+.is-filled .project-worked-as a:hover,
+.is-filled .project-worked-as a:focus-visible {
+	color: var(--color-on-fill);
+	text-decoration-thickness: 2px;
+	outline: 2px solid var(--color-on-fill);
+	outline-offset: 2px;
+}
+
 .project-hero.is-filled {
 	display: flex;
 	flex-direction: column;
