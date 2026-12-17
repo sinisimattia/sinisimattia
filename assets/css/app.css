@@ -620,6 +620,14 @@ main > section + section {
 	color: var(--color-text-muted);
 }
 
+/* Middle dot between company, dates and location, as in the compact form. The type pill gets none. */
+.experience-meta .experience-dates::before,
+.experience-meta .experience-location::before {
+	content: "·";
+	margin-right: 0.5rem;
+	color: var(--color-text-muted);
+}
+
 .project-card {
 	--brand: var(--color-brand);
 	position: relative;
