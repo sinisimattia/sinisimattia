@@ -947,6 +947,20 @@ main > section + section {
 	margin-top: 1.25rem;
 }
 
+.project-hero .skill-chips,
+.project-worked-as {
+	margin-top: 1rem;
+}
+
+.project-worked-as {
+	font-size: 0.9rem;
+	color: var(--color-text-muted);
+}
+
+.is-filled .project-worked-as {
+	color: var(--color-on-fill);
+}
+
 .project-hero.is-filled {
 	display: flex;
 	flex-direction: column;

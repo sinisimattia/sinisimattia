@@ -1,4 +1,5 @@
-{%- comment %}Pass show_category=false to hide the category badge (e.g. when the surrounding page already groups by category).{% endcomment -%}
+{%- comment %}Pass show_category=false to hide the category badge (e.g. when the surrounding page already groups by category).
+	Pass show_skills=true to render the project's skill chips in the meta column (opt-in, off by default).{% endcomment -%}
 {%- assign card_category = include.project.category -%}
 {%- if include.show_category == false %}{% assign card_category = nil %}{% endif -%}
 <article class="project-card{% if include.project.banner %} has-banner is-filled{% elsif include.project.brand_color %} has-brand-bg is-filled{% else %} has-no-banner{% endif %}" style="--brand: {{ include.project.brand_color | default: 'var(--color-brand)' }}{% if include.project.banner %}; --banner: url('{{ include.project.banner }}'){% endif %}">
@@ -15,13 +16,16 @@
 				{% if include.project.repo_url %}<a class="pill is-ghost" href="{{ include.project.repo_url }}" target="_blank" rel="noopener">Source ↗</a>{% endif %}
 			</div>
 		</div>
-		{% if card_category or include.project.tags.size > 0 or include.project.status %}
+		{%- capture card_skills -%}{% if include.show_skills == true %}{% include skill-chips.html project_slug=include.project.slug %}{% endif %}{%- endcapture -%}
+		{%- assign card_skills = card_skills | strip -%}
+		{% if card_category or include.project.tags.size > 0 or include.project.status or card_skills != "" %}
 		<aside class="project-card-meta-col">
 			<p class="project-meta">
 				{% if card_category %}<span class="project-category">{{ card_category }}</span>{% endif %}
 				{% if include.project.status %}<span class="project-status is-{{ include.project.status }}">{{ include.project.status }}</span>{% endif %}
 				{% for tag in include.project.tags %}<span class="project-tag">{{ tag }}</span>{% endfor %}
 			</p>
+			{{ card_skills }}
 		</aside>
 		{% endif %}
 	</div>
