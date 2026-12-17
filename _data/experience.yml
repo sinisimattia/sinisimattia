@@ -1,4 +1,8 @@
 # Work history. Order does not matter: the page sorts by `start`, newest first.
+# Entries sort newest first by `start`, compared as a string, so a year-only
+# start ("2026") lists below a "2026-MM" start in the same year.
+# IMPORTANT: `start` and `end` MUST be quoted strings ("2024-04" or "2025").
+# Unquoted values (e.g. start: 2026) are read as numbers and break the site build.
 # Fields (all strings):
 #   company   required
 #   role      required

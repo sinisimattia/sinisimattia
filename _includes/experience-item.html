@@ -6,9 +6,9 @@
 	show_summary (default true) false hides the summary even when it is set.
 {% endcomment -%}
 {%- capture job_company -%}
-	{%- if include.job.project -%}
+	{%- if include.job.project and include.job.project != "" -%}
 		<a href="{{ '/projects/' | append: include.job.project | append: '/' | relative_url }}">{{ include.job.company }}</a>
-	{%- elsif include.job.url -%}
+	{%- elsif include.job.url and include.job.url != "" -%}
 		<a href="{{ include.job.url }}" target="_blank" rel="noopener">{{ include.job.company }}</a>
 	{%- else -%}
 		{{ include.job.company }}
@@ -30,14 +30,14 @@
 	<p class="experience-meta">
 		<span class="experience-company">{{ job_company }}</span>
 		{{ job_dates }}
-		{%- if include.job.location %}
+		{%- if include.job.location and include.job.location != "" %}
 		<span class="experience-location">{{ include.job.location }}</span>
 		{%- endif %}
 		{%- if include.show_type != false %}
 		<span class="project-tag">{{ include.job.type }}</span>
 		{%- endif %}
 	</p>
-	{%- if include.job.summary and include.show_summary != false %}
+	{%- if include.job.summary and include.job.summary != "" and include.show_summary != false %}
 	<p class="experience-summary">{{ include.job.summary }}</p>
 	{%- endif %}
 </li>

@@ -28,8 +28,8 @@ One entry per position:
 - company: "Contents.com"
   role: "Full Stack Developer"
   type: "full-time"        # full-time | part-time | freelance | temp
-  start: 2024-04           # YYYY-MM
-  end:                     # YYYY-MM, empty = Present
+  start: "2024-04"         # YYYY-MM
+  end:                     # "YYYY-MM", empty = Present
   location: "Remote"
   summary: ""              # optional, 1–2 lines
   url: ""                  # optional company site
