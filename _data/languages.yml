@@ -3,4 +3,10 @@
 #   level  required, e.g. "Native", "C1" or "Professional working proficiency"
 #   emoji  optional, a flag shown in the chip's circle (the language's "logo")
 # The Languages section on /experience/ is hidden while this list is empty.
-[]
+- title: "Italian"
+  level: "Native"
+  emoji: "🇮🇹"
+
+- title: "English"
+  level: "C2, Cambridge certified"
+  emoji: "🇬🇧"

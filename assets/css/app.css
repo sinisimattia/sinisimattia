@@ -1364,6 +1364,11 @@ a.entity-chip:focus-visible {
 	--logo-size: 3rem;
 }
 
+/* Emoji read better on a light tint than on a solid fill */
+.entity-logo.is-emoji {
+	background: color-mix(in srgb, var(--chip-color) 18%, var(--color-surface-raised));
+}
+
 .entity-logo.is-initial {
 	font-weight: 700;
 	color: var(--color-on-fill);

@@ -13,7 +13,7 @@
 {%- if el_logo != "" -%}
 <span class="{{ el_class }}"><img src="{{ el_logo | relative_url }}" alt="" loading="lazy" decoding="async"></span>
 {%- elsif el_emoji != "" -%}
-<span class="{{ el_class }}" aria-hidden="true">{{ el_emoji }}</span>
+<span class="{{ el_class }} is-emoji" aria-hidden="true">{{ el_emoji }}</span>
 {%- elsif el_initial != "" -%}
 <span class="{{ el_class }} is-initial" aria-hidden="true">{{ el_initial }}</span>
 {%- endif -%}
