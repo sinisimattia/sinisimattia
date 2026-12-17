@@ -1,0 +1,20 @@
+# Homepage cards linking to the career pages, rendered with _includes/brand-card.html
+# (same fields as _data/extras.yml). variant picks the card background.
+- variant: "is-skills"
+  emoji: "🧰"
+  eyebrow: "What I work with"
+  title: "Skills"
+  description: "Languages, tools and patterns, each linked to the jobs and projects where I used it."
+  cta:
+    label: "Browse skills →"
+    url: "/skills/"
+    solid: true
+- variant: "is-experience"
+  emoji: "💼"
+  eyebrow: "Where I've worked"
+  title: "Experience"
+  description: "My career at a glance, from agency work to full-stack roles, newest first."
+  cta:
+    label: "See experience →"
+    url: "/experience/"
+    solid: true
