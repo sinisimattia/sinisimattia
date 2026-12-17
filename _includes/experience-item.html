@@ -9,11 +9,11 @@
 {% endcomment -%}
 {%- capture job_company -%}
 	{%- if include.job.project and include.job.project != "" -%}
-		<a href="{{ '/projects/' | append: include.job.project | append: '/' | relative_url }}">{{ include.job.company }}</a>
+		<a href="{{ '/projects/' | append: include.job.project | append: '/' | relative_url }}">{{ include.job.title }}</a>
 	{%- elsif include.job.url and include.job.url != "" -%}
-		<a href="{{ include.job.url }}" target="_blank" rel="noopener">{{ include.job.company }}</a>
+		<a href="{{ include.job.url }}" target="_blank" rel="noopener">{{ include.job.title }}</a>
 	{%- else -%}
-		{{ include.job.company }}
+		{{ include.job.title }}
 	{%- endif -%}
 {%- endcapture -%}
 {%- capture job_dates -%}
@@ -42,8 +42,8 @@
 	{%- if include.show_skills != false %}
 	{% include skill-chips.html job_id=include.job.id %}
 	{%- endif %}
-	{%- if include.job.summary and include.job.summary != "" and include.show_summary != false %}
-	<p class="experience-summary">{{ include.job.summary }}</p>
+	{%- if include.job.description and include.job.description != "" and include.show_summary != false %}
+	<p class="experience-summary">{{ include.job.description }}</p>
 	{%- endif %}
 </li>
 {%- endif %}

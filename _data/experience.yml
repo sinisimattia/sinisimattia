@@ -5,24 +5,27 @@
 # Unquoted values (e.g. start: 2026) are read as numbers and break the site build.
 # Fields (all strings):
 #   id        required, unique, kebab-case; used as the anchor on /experience/ and referenced from _data/skills.yml
-#   company   required
+#   title     required, the company name
 #   role      required
 #   type      required: full-time | part-time | freelance | temp
 #   start     required: "YYYY-MM" or "YYYY" (always quote)
 #   end       "YYYY-MM" or "YYYY"; omit for a current role (shown as Present)
 #   location  optional
-#   summary   optional, one or two sentences
+#   description optional, one or two sentences
+#   logo      optional, image path or URL (shown in a circle); falls back to the linked project's logo
+#   brand_color optional, "#rrggbb" accent; falls back to the linked project's brand_color, then gray
 #   url       optional, company site (ignored when `project` is set)
 #   project   optional, slug of a page in _projects/ to link the company to
+# title, description, logo and brand_color mirror the fields of _projects/ and _data/skills.yml.
 - id: "contents"
-  company: "Contents.com"
+  title: "Contents.com"
   role: "Full Stack Developer"
   type: "full-time"
   start: "2024-04"
   location: "Remote"
 
 - id: "jongo"
-  company: "Jongo.it"
+  title: "Jongo.it"
   role: "Web Developer"
   type: "freelance"
   start: "2025"
@@ -30,7 +33,7 @@
   project: "jongo"
 
 - id: "everli"
-  company: "Everli"
+  title: "Everli"
   role: "Full Stack Developer"
   type: "full-time"
   start: "2022-01"
@@ -38,7 +41,7 @@
   location: "Remote"
 
 - id: "billover"
-  company: "Billover 3.0"
+  title: "Billover 3.0"
   role: "Web Developer"
   type: "freelance"
   start: "2023-09"
@@ -47,7 +50,7 @@
   project: "billover"
 
 - id: "sii-come-bill-2023"
-  company: "Sii come Bill Magazine"
+  title: "Sii come Bill Magazine"
   role: "Web Developer"
   type: "freelance"
   start: "2023-09"
@@ -56,7 +59,7 @@
   project: "sii-come-bill-magazine"
 
 - id: "pretty-psycho-things"
-  company: "Pretty Psycho Things"
+  title: "Pretty Psycho Things"
   role: "Web Developer"
   type: "freelance"
   start: "2023-07"
@@ -64,7 +67,7 @@
   location: "Remote"
 
 - id: "key2"
-  company: "Key2"
+  title: "Key2"
   role: "Software Engineer"
   type: "full-time"
   start: "2020-09"
@@ -72,7 +75,7 @@
   location: "Rome, Italy"
 
 - id: "donkey-commerce"
-  company: "Donkey Commerce"
+  title: "Donkey Commerce"
   role: "Full-Stack Developer"
   type: "part-time"
   start: "2019-04"
@@ -80,7 +83,7 @@
   location: "Milan, Italy"
 
 - id: "sii-come-bill-2020"
-  company: "Sii come Bill Magazine"
+  title: "Sii come Bill Magazine"
   role: "Full-Stack Developer"
   type: "freelance"
   start: "2020-08"
@@ -89,7 +92,7 @@
   project: "sii-come-bill-magazine"
 
 - id: "foodhub"
-  company: "FoodHub"
+  title: "FoodHub"
   role: "Web Developer"
   type: "freelance"
   start: "2020-07"
@@ -97,14 +100,14 @@
   location: "Remote"
 
 - id: "creact"
-  company: "Creact Digital Agency"
+  title: "Creact Digital Agency"
   role: "Web Developer"
   type: "freelance"
   start: "2019-10"
   end: "2020-01"
 
 - id: "gruppo-sincrono"
-  company: "Gruppo Sincrono"
+  title: "Gruppo Sincrono"
   role: "Temp."
   type: "temp"
   start: "2019-02"

@@ -14,7 +14,7 @@
 		{%- assign skill_jobs_sorted = site.data.experience | sort: "start" | reverse -%}
 		{%- for job in skill_jobs_sorted -%}
 			{%- if include.skill.jobs contains job.id -%}
-				<li><a href="{{ '/experience/' | relative_url }}#{{ job.id }}">{{ job.role }} · {{ job.company }}</a></li>
+				<li>{% include experience-chip.html job=job %}</li>
 			{%- endif -%}
 		{%- endfor -%}
 	{%- endif -%}
@@ -25,14 +25,14 @@
 		{%- assign skill_projects_sorted = site.projects | sort_natural: "title" -%}
 		{%- for project in skill_projects_sorted -%}
 			{%- if include.skill.projects contains project.slug -%}
-				<li><a href="{{ project.url | relative_url }}">{{ project.title }}</a></li>
+				<li>{% include project-chip.html project=project %}</li>
 			{%- endif -%}
 		{%- endfor -%}
 	{%- endif -%}
 {%- endcapture -%}
 {%- assign skill_project_items = skill_project_items | strip -%}
 <section class="skill-section" id="{{ include.skill.id }}">
-	<h3 class="skill-section-title"><span class="skill-emoji" aria-hidden="true">{{ include.skill.emoji }}</span> {{ include.skill.name }}</h3>
+	<h3 class="skill-section-title"><span class="skill-emoji" aria-hidden="true">{{ include.skill.emoji }}</span> {{ include.skill.title }}</h3>
 	{%- if include.skill.description and include.skill.description != "" %}
 	<p class="skill-section-descr">{{ include.skill.description }}</p>
 	{%- endif %}
