@@ -1,12 +1,12 @@
 {%- comment %}
-	Renders a job as an entity chip linking to its row on /experience/. Parameters:
-	job       (required) one entry from site.data.experience.
+	Renders one role as an entity chip linking to it on /experience/. Parameters:
+	company   (required) the role's company, an entry from site.data.experience.
+	role      (required) one entry of that company's `roles`.
 	show_role (default true) false hides the role after the company name.
-	Logo and color come from the job's own `logo` / `brand_color`, falling back to
-	the project it links to (field `project`), then to no logo and neutral gray.
+	Logo and color resolve via experience-brand.html (company, then linked project, then gray).
 {% endcomment -%}
-{%- include experience-brand.html job=include.job -%}
-{%- assign xp_meta = include.job.role -%}
+{%- include experience-brand.html company=include.company -%}
+{%- assign xp_meta = include.role.role -%}
 {%- if include.show_role == false -%}{%- assign xp_meta = "" -%}{%- endif -%}
-{%- capture xp_url -%}{{ '/experience/' | relative_url }}#{{ include.job.id }}{%- endcapture -%}
-{%- include entity-chip.html url=xp_url title=include.job.title meta=xp_meta logo=xp_logo color=xp_color -%}
+{%- capture xp_url -%}{{ '/experience/' | relative_url }}#{{ include.role.id }}{%- endcapture -%}
+{%- include entity-chip.html url=xp_url title=include.company.title meta=xp_meta logo=xp_logo color=xp_color -%}

@@ -1,67 +1,62 @@
 {%- comment %}
-	Renders one entry of site.data.experience as a list item. Parameters:
-	job          (required) one entry from site.data.experience.
-	compact      (default false) true renders the one-line form "logo company · role · dates", with no meta pills or description.
-	show_type    (default true) false hides the type pill.
-	show_summary (default true) false hides the description even when it is set.
-	show_skills  (default true) false hides the skill chips (full form only; the compact form never shows them).
-	Each row carries id="<job id>" when the job has one, so /experience/#<id> links work.
+	Renders one company from site.data.experience, with all its roles, as a list item. Parameters:
+	company      (required) one entry from site.data.experience.
+	compact      (default false) true renders the same information at a smaller scale
+	             (smaller logo, title and spacing), for short engagements.
+	show_type    (default true) false hides the type pills.
+	show_summary (default true) false hides role descriptions.
+	show_skills  (default true) false hides the skill chips.
 	Information order matches experience-chip.html: logo, company (title), role, then dates.
-	Logo and color resolve via experience-brand.html; with no logo, the circle shows the company's initial.
+	Every role carries id="<role id>" so /experience/#<id> links work; with a single role the
+	id sits on the company item itself. Logo and color resolve via experience-brand.html; with
+	no logo, the circle shows the company's initial.
 {% endcomment -%}
-{%- capture job_company -%}
-	{%- if include.job.project and include.job.project != "" -%}
-		<a href="{{ '/projects/' | append: include.job.project | append: '/' | relative_url }}">{{ include.job.title }}</a>
-	{%- elsif include.job.url and include.job.url != "" -%}
-		<a href="{{ include.job.url }}" target="_blank" rel="noopener">{{ include.job.title }}</a>
+{%- include experience-brand.html company=include.company -%}
+{%- assign item_roles = include.company.roles | sort: "start" | reverse -%}
+{%- assign item_single = false -%}
+{%- if item_roles.size == 1 -%}{%- assign item_single = true -%}{%- assign item_role = item_roles.first -%}{%- endif -%}
+{%- assign item_initial = include.company.title | slice: 0 | upcase -%}
+{%- capture item_company -%}
+	{%- if include.company.project and include.company.project != "" -%}
+		<a href="{{ '/projects/' | append: include.company.project | append: '/' | relative_url }}">{{ include.company.title }}</a>
+	{%- elsif include.company.url and include.company.url != "" -%}
+		<a href="{{ include.company.url }}" target="_blank" rel="noopener">{{ include.company.title }}</a>
 	{%- else -%}
-		{{ include.job.title }}
+		{{ include.company.title }}
 	{%- endif -%}
 {%- endcapture -%}
-{%- capture job_dates -%}
-	<span class="experience-dates">
-		{%- include experience-date.html date=include.job.start -%}
-		{%- if include.job.end == nil or include.job.end == "" %} – Present
-		{%- elsif include.job.end != include.job.start %} – {% include experience-date.html date=include.job.end %}
-		{%- endif -%}
-	</span>
-{%- endcapture -%}
-{%- include experience-brand.html job=include.job -%}
-{%- assign job_initial = include.job.title | slice: 0 | upcase -%}
-{%- capture job_attrs -%}
-	{%- if include.job.id and include.job.id != "" %} id="{{ include.job.id }}"{% endif -%}
+{%- capture item_attrs -%}
+	{%- if item_single and item_role.id and item_role.id != "" %} id="{{ item_role.id }}"{% endif -%}
 	{%- if xp_color != "" %} style="--chip-color: {{ xp_color }}"{% endif -%}
 {%- endcapture -%}
-{%- if include.compact == true %}
-<li class="experience-item is-compact"{{ job_attrs }}>
-	{%- include entity-logo.html logo=xp_logo initial=job_initial scale="small" -%}
-	<span><strong class="experience-company">{{ job_company }}</strong> · {{ include.job.role }} · {{ job_dates }}</span>
-</li>
-{%- else %}
-<li class="experience-item"{{ job_attrs }}>
+<li class="experience-item{% if include.compact == true %} is-compact{% endif %}"{{ item_attrs }}>
 	<div class="experience-head">
-		{%- include entity-logo.html logo=xp_logo initial=job_initial scale="large" -%}
+		{%- if include.compact == true -%}
+		{%- include entity-logo.html logo=xp_logo initial=item_initial -%}
+		{%- else -%}
+		{%- include entity-logo.html logo=xp_logo initial=item_initial scale="large" -%}
+		{%- endif -%}
 		<div>
-			<h3 class="experience-title">{{ job_company }}</h3>
-			<p class="experience-role">{{ include.job.role }}</p>
+			<h3 class="experience-title">{{ item_company }}</h3>
+			{%- if item_single %}
+			<p class="experience-role">{{ item_role.role }}</p>
+			{%- else %}
+			<p class="experience-role">{{ item_roles.size }} roles</p>
+			{%- endif %}
 		</div>
 	</div>
 	<div class="experience-body">
-		<p class="experience-meta">
-			{{ job_dates }}
-			{%- if include.job.location and include.job.location != "" %}
-			<span class="experience-location">{{ include.job.location }}</span>
-			{%- endif %}
-			{%- if include.show_type != false %}
-			<span class="project-tag">{{ include.job.type }}</span>
-			{%- endif %}
-		</p>
-		{%- if include.job.description and include.job.description != "" and include.show_summary != false %}
-		<p class="experience-summary">{{ include.job.description }}</p>
-		{%- endif %}
-		{%- if include.show_skills != false %}
-		{% include skill-chips.html job_id=include.job.id %}
+		{%- if item_single %}
+		{% include experience-role.html role=item_role show_type=include.show_type show_summary=include.show_summary show_skills=include.show_skills %}
+		{%- else %}
+		<ol class="experience-roles">
+			{%- for role in item_roles %}
+			<li class="experience-role-item"{% if role.id and role.id != "" %} id="{{ role.id }}"{% endif %}>
+				<h4 class="experience-role-title">{{ role.role }}</h4>
+				{% include experience-role.html role=role show_type=include.show_type show_summary=include.show_summary show_skills=include.show_skills %}
+			</li>
+			{%- endfor %}
+		</ol>
 		{%- endif %}
 	</div>
 </li>
-{%- endif %}

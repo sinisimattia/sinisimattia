@@ -5,7 +5,19 @@ description: "Where I've worked, newest first."
 header_size: small  # "small" or "large"; overrides the layout default in _layouts/default.html
 ---
 <section>
-	{%- assign jobs = site.data.experience | sort: "start" | reverse %}
+	{%- include experience-index.html %}
+	{%- comment %}A company is a main role if any of its roles is full-time or part-time.{% endcomment %}
+	{%- assign main_keys = "" | split: "" %}
+	{%- assign short_keys = "" | split: "" %}
+	{%- for key in xp_company_keys %}
+		{%- assign ci = key | split: "|" | last | plus: 0 %}
+		{%- assign company = site.data.experience[ci] %}
+		{%- assign is_main = false %}
+		{%- for role in company.roles %}
+			{%- if role.type == "full-time" or role.type == "part-time" %}{% assign is_main = true %}{% endif %}
+		{%- endfor %}
+		{%- if is_main %}{% assign main_keys = main_keys | push: ci %}{% else %}{% assign short_keys = short_keys | push: ci %}{% endif %}
+	{%- endfor %}
 
 	<header class="projects-header">
 		<h1 class="title">Experience</h1>
@@ -15,10 +27,9 @@ header_size: small  # "small" or "large"; overrides the layout default in _layou
 	<section class="experience-group">
 		<h2 class="project-group-title">Main roles</h2>
 		<ol class="experience-list">
-			{%- for job in jobs %}
-			{%- if job.type == "full-time" or job.type == "part-time" %}
-			{% include experience-item.html job=job %}
-			{%- endif %}
+			{%- for ci in main_keys %}
+			{%- assign company = site.data.experience[ci] %}
+			{% include experience-item.html company=company %}
 			{%- endfor %}
 		</ol>
 	</section>
@@ -26,10 +37,9 @@ header_size: small  # "small" or "large"; overrides the layout default in _layou
 	<section class="experience-group">
 		<h2 class="project-group-title">Freelance &amp; short engagements</h2>
 		<ul class="experience-list is-compact">
-			{%- for job in jobs %}
-			{%- unless job.type == "full-time" or job.type == "part-time" %}
-			{% include experience-item.html job=job compact=true %}
-			{%- endunless %}
+			{%- for ci in short_keys %}
+			{%- assign company = site.data.experience[ci] %}
+			{% include experience-item.html company=company compact=true %}
 			{%- endfor %}
 		</ul>
 	</section>

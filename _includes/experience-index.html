@@ -1,0 +1,24 @@
+{%- comment %}
+	Builds sorted lookup keys over site.data.experience, without output. No parameters.
+	Sets:
+	xp_role_keys    every role, newest first, as "start|company index|role index"
+	xp_company_keys every company, by its latest role start, newest first, as "start|company index"
+	Read a key with `| split: "|"`, then site.data.experience[ci], `.roles[ri]` (indices need `| plus: 0`).
+	Liquid cannot sort by a nested field, so this is the one place that flattens companies and roles.
+{% endcomment -%}
+{%- assign xp_role_keys = "" | split: "" -%}
+{%- assign xp_company_keys = "" | split: "" -%}
+{%- for xp_company in site.data.experience -%}
+	{%- assign xp_ci = forloop.index0 -%}
+	{%- assign xp_latest = "" -%}
+	{%- for xp_role in xp_company.roles -%}
+		{%- capture xp_key -%}{{ xp_role.start }}|{{ xp_ci }}|{{ forloop.index0 }}{%- endcapture -%}
+		{%- assign xp_role_keys = xp_role_keys | push: xp_key -%}
+		{%- assign xp_start = xp_role.start | append: "" -%}
+		{%- if xp_start > xp_latest -%}{%- assign xp_latest = xp_start -%}{%- endif -%}
+	{%- endfor -%}
+	{%- capture xp_key -%}{{ xp_latest }}|{{ xp_ci }}{%- endcapture -%}
+	{%- assign xp_company_keys = xp_company_keys | push: xp_key -%}
+{%- endfor -%}
+{%- assign xp_role_keys = xp_role_keys | sort | reverse -%}
+{%- assign xp_company_keys = xp_company_keys | sort | reverse -%}

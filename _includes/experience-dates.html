@@ -1,0 +1,10 @@
+{%- comment %}
+	Renders a role's date range, e.g. "Apr 2024 – Present". Parameters:
+	role (required) one role from a company's `roles` in site.data.experience.
+{% endcomment -%}
+<span class="experience-dates">
+	{%- include experience-date.html date=include.role.start -%}
+	{%- if include.role.end == nil or include.role.end == "" %} – Present
+	{%- elsif include.role.end != include.role.start %} – {% include experience-date.html date=include.role.end %}
+	{%- endif -%}
+</span>

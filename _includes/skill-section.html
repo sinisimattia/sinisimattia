@@ -11,10 +11,15 @@
 {%- if include.show_projects == false or include.show_projects == "false" -%}{%- assign show_projects = false -%}{%- endif -%}
 {%- capture skill_job_items -%}
 	{%- if show_jobs -%}
-		{%- assign skill_jobs_sorted = site.data.experience | sort: "start" | reverse -%}
-		{%- for job in skill_jobs_sorted -%}
-			{%- if include.skill.jobs contains job.id -%}
-				<li>{% include experience-chip.html job=job %}</li>
+		{%- include experience-index.html -%}
+		{%- for skill_job_key in xp_role_keys -%}
+			{%- assign skill_job_parts = skill_job_key | split: "|" -%}
+			{%- assign skill_job_ci = skill_job_parts[1] | plus: 0 -%}
+			{%- assign skill_job_ri = skill_job_parts[2] | plus: 0 -%}
+			{%- assign skill_job_company = site.data.experience[skill_job_ci] -%}
+			{%- assign skill_job_role = skill_job_company.roles[skill_job_ri] -%}
+			{%- if include.skill.jobs contains skill_job_role.id -%}
+				<li>{% include experience-chip.html company=skill_job_company role=skill_job_role %}</li>
 			{%- endif -%}
 		{%- endfor -%}
 	{%- endif -%}
