@@ -35,7 +35,7 @@ hand in a page or include.
   Matches the single-file pattern of Experience; whole picture on one
   scroll; every node still addressable (`/skills/#id`, `/experience/#id`).
 - B. One page per skill (`_skills/` collection). Each skill gets its own URL
-  and room for a write-up, but 14 more files and click-through-one-at-a-time
+  and room for a write-up, but 20 more files and click-through-one-at-a-time
   browsing. Rejected: works against "at a glance".
 
 ## Single source of truth
@@ -73,10 +73,10 @@ Project front matter is not touched.
 `foodhub`, `creact`, `gruppo-sincrono`.
 
 ## Skills, groups and mapping (confirmed with Mattia, 2026-12-17)
-Groups are my call; the old 16 skills fold into these (REST + GraphQL →
-APIs, Docker + AWS → Cloud, DevOps, RabbitMQ + EDD → Event-driven,
-DDD + SOLID + KISS → Software design). Go stays, now for Hugo (Jongo is a
-Hugo site, not Jekyll). That makes 14 skills.
+The three groups are the homepage's own sections, and every skill that was on
+the homepage stays as its own item (nothing is merged away). Go stays, now
+for Hugo (Jongo is a Hugo site, not Jekyll). New skills: HTML + CSS,
+WordPress, Databases, SEO, Leadership. That makes 20 skills.
 
 Shorthand: **CORE jobs** = contents, everli, key2, donkey-commerce.
 **CORE projects** = forge, regula, voku, tubeguessr.
@@ -94,16 +94,21 @@ ostiacore, opentoolbox.
 | Languages & Frameworks | `go` | Go (Hugo) | jongo | jongo |
 | Languages & Frameworks | `html-css` | HTML + CSS | all 12 jobs | all projects except tapi-js |
 | Languages & Frameworks | `wordpress` | WordPress | WP jobs | WP projects |
+| Tools & Infrastructure | `docker` | Docker | CORE jobs | CORE projects |
+| Tools & Infrastructure | `aws` | AWS Cloud | CORE jobs | CORE projects |
+| Tools & Infrastructure | `rabbitmq` | RabbitMQ | CORE jobs | CORE projects |
 | Tools & Infrastructure | `databases` | Databases | CORE jobs | CORE projects |
-| Tools & Infrastructure | `cloud` | Cloud, DevOps | CORE jobs | CORE projects |
-| Concepts, Architectures & Design Patterns | `apis` | APIs | CORE jobs | CORE projects |
-| Concepts, Architectures & Design Patterns | `event-driven` | Event-driven | CORE jobs | CORE projects |
-| Concepts, Architectures & Design Patterns | `software-design` | Software design | CORE jobs | CORE projects + tapi-js, tic-tac-vue, modulations-circle, munchkin-counter |
-| Practices | `seo` | SEO | WP jobs + jongo | WP projects + jongo, ostiacore, opentoolbox |
-| Practices | `leadership` | Leadership | contents, everli + WP jobs + jongo | agenxia, billover, jongo, ostiacore, sii-come-bill-magazine |
+| Tools & Infrastructure | `seo` | SEO | WP jobs + jongo | WP projects + jongo, ostiacore, opentoolbox |
+| Concepts, Architectures & Design Patterns | `event-driven-design` | Event-Driven Design | CORE jobs | CORE projects |
+| Concepts, Architectures & Design Patterns | `domain-driven-design` | Domain-Driven Design | CORE jobs | CORE projects + tapi-js, tic-tac-vue, modulations-circle, munchkin-counter |
+| Concepts, Architectures & Design Patterns | `restful-api-design` | RESTful API Design | CORE jobs | CORE projects |
+| Concepts, Architectures & Design Patterns | `graphql` | GraphQL | CORE jobs | CORE projects |
+| Concepts, Architectures & Design Patterns | `solid` | SOLID | CORE jobs | CORE projects + tapi-js, tic-tac-vue, modulations-circle, munchkin-counter |
+| Concepts, Architectures & Design Patterns | `kiss` | KISS | CORE jobs | CORE projects + tapi-js, tic-tac-vue, modulations-circle, munchkin-counter |
+| Concepts, Architectures & Design Patterns | `leadership` | Leadership | contents, everli + WP jobs + jongo | agenxia, billover, jongo, ostiacore, sii-come-bill-magazine |
 
 Emojis and descriptions for existing skills are kept or merged; new ones
-(WordPress, HTML + CSS, Databases, Cloud, DevOps, APIs, SEO, Leadership) get
+(WordPress, HTML + CSS, Databases, SEO, Leadership) get
 an emoji and a short description in the same tone — my call, easy to edit.
 
 ## Components (adaptable includes, like `project-card.html`)

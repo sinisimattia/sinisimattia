@@ -42,13 +42,12 @@
 - Produces: `site.data.skills`, a list of groups `{title, skills: [{id, emoji, name, description, jobs: [job id], projects: [project slug]}]}`. `site.data.experience[*].id` is a kebab-case string.
 
 - [ ] **Step 1: Add `id` to every job in `_data/experience.yml`.** Use these values: Contents.com `contents`, Jongo.it `jongo`, Everli `everli`, Billover 3.0 `billover`, Sii come Bill Magazine 2023-09 `sii-come-bill-2023`, Pretty Psycho Things `pretty-psycho-things`, Key2 `key2`, Donkey Commerce `donkey-commerce`, Sii come Bill Magazine 2020-08 `sii-come-bill-2020`, FoodHub `foodhub`, Creact Digital Agency `creact`, Gruppo Sincrono `gruppo-sincrono`. Document `id` in the header as "required, unique, kebab-case; used as the anchor on /experience/ and referenced from _data/skills.yml".
-- [ ] **Step 2: Rewrite `_data/skills.yml` from the spec's mapping table.** Expand the shorthands (CORE, WP, Static) into explicit lists, and add one or two lines per skill to the header comment on what it groups. Use these groups and this order:
+- [ ] **Step 2: Rewrite `_data/skills.yml` from the spec's mapping table.** Expand the shorthands (CORE, WP) into explicit lists. Keep the three existing group titles verbatim, in this order, with skills in this order:
   - **Languages & Frameworks:** javascript, php, csharp, go, ruby, html-css, wordpress
-  - **Tools & Infrastructure:** databases, cloud
-  - **Concepts, Architectures & Design Patterns:** apis, event-driven, software-design
-  - **Practices:** seo, leadership
+  - **Tools & Infrastructure:** docker, aws, rabbitmq, databases, seo
+  - **Concepts, Architectures & Design Patterns:** event-driven-design, domain-driven-design, restful-api-design, graphql, solid, kiss, leadership
 
-  Keep the existing emojis and descriptions where a skill already existed. Merge descriptions for the folded skills, and write short new ones for the rest. Exact names to use:
+  Every skill already on the homepage keeps its existing emoji and description, updated only where the spec renames it. Names:
   - "JavaScript, TypeScript"
   - "PHP, Laravel, Symfony"
   - "C#, .NET"
@@ -56,24 +55,31 @@
   - "Ruby (Rails, Jekyll)"
   - "HTML + CSS"
   - "WordPress"
+  - "Docker"
+  - "AWS Cloud"
+  - "RabbitMQ"
   - "Databases"
-  - "Cloud, DevOps"
-  - "APIs"
-  - "Event-driven"
-  - "Software design"
   - "SEO"
+  - "Event-Driven Design"
+  - "Domain-Driven Design"
+  - "RESTful API Design"
+  - "GraphQL"
+  - "SOLID"
+  - "KISS"
   - "Leadership"
+
+  New skills (HTML + CSS, WordPress, Databases, SEO, Leadership) get an emoji and a short description in the same tone.
 
   `html-css` lists all 12 job ids and every `_projects/*.md` slug except `tapi-js` and `_TEMPLATE`.
 
-  The header comment documents the fields, and also the one-liner check from Step 3 for the owner to re-run.
-- [ ] **Step 3: Run the integrity check.** Expected output: `ok 14 skills`.
+  The header comment documents the fields and the one-liner check from Step 3, so the owner can re-run it.
+- [ ] **Step 3: Run the integrity check.** Expected output: `ok 20 skills`.
 
 ```bash
 ruby -ryaml -e 'e=YAML.load_file("_data/experience.yml"); jobs=e.map{|j|j["id"]}; projs=Dir["_projects/*.md"].map{|f|File.basename(f,".md")}-["_TEMPLATE"]; sk=YAML.load_file("_data/skills.yml").flat_map{|g|g["skills"]}; ids=sk.map{|s|s["id"]}; abort "dup job ids" if jobs.uniq!=jobs || jobs.include?(nil); abort "dup skill ids" if ids.uniq!=ids; bad=sk.flat_map{|s|(s["jobs"]||[])-jobs+(s["projects"]||[])-projs}; abort "unknown refs: #{bad}" unless bad.empty?; puts "ok #{sk.size} skills"'
 ```
 
-- [ ] **Step 4: Spot-check the mapping against the spec.** `ruby -ryaml -e` printing each skill's id with its jobs and projects counts. Expected (jobs/projects):
+- [ ] **Step 4: Spot-check the mapping against the spec.** Use `ruby -ryaml -e` to print each skill's id with its jobs and projects counts. Expected (jobs/projects):
   - javascript 2/8
   - php 3/1
   - csharp 1/0
@@ -81,12 +87,17 @@ ruby -ryaml -e 'e=YAML.load_file("_data/experience.yml"); jobs=e.map{|j|j["id"]}
   - ruby 0/1
   - html-css 12/13
   - wordpress 6/3
+  - docker 4/4
+  - aws 4/4
+  - rabbitmq 4/4
   - databases 4/4
-  - cloud 4/4
-  - apis 4/4
-  - event-driven 4/4
-  - software-design 4/8
   - seo 7/6
+  - event-driven-design 4/4
+  - domain-driven-design 4/8
+  - restful-api-design 4/4
+  - graphql 4/4
+  - solid 4/8
+  - kiss 4/8
   - leadership 9/5
 - [ ] **Step 5: Build.** The site still builds, and the homepage still renders the old grid, since `skill-card.html` ignores the new fields.
 - [ ] **Step 6: Commit.** `feat: model skills network in YAML`
@@ -138,9 +149,9 @@ ruby -ryaml -e 'e=YAML.load_file("_data/experience.yml"); jobs=e.map{|j|j["id"]}
   - Per group: `<div class="project-group" id="{{ group.title | slugify }}">`, using the `project-group-header` and `project-group-title` h2 pattern from `projects/index.html`, then one `skill-section` per skill.
 - [ ] **Step 4: Add CSS** for `.skill-section` (spacing and divider, using tokens) and its two small lists.
 - [ ] **Step 5: Build and check `_site/skills/index.html`.**
-  - `grep -c 'class="skill-section"'` → 14.
+  - `grep -c 'class="skill-section"'` → 20.
   - `grep -o 'id="databases"'` → 1.
-  - `grep -o 'href="/experience/#key2"' | wc -l` → 7. Key2 appears under csharp, html-css, databases, cloud, apis, event-driven and software-design.
+  - `grep -o 'href="/experience/#key2"' | wc -l` → 12. Key2 appears under csharp, html-css, docker, aws, rabbitmq, databases, event-driven-design, domain-driven-design, restful-api-design, graphql, solid and kiss.
   - The csharp section contains no "Projects" sub-heading. Check with `awk` between `id="csharp"` and the next `skill-section`.
   - The ruby section contains no "Experience" sub-heading.
 - [ ] **Step 6: Commit.** `feat: add skills page`
