@@ -21,7 +21,7 @@ layout: default
 				{%- assign worked_jobs = site.data.experience | sort: "start" | reverse -%}
 				{%- assign worked_count = 0 -%}
 				{%- for job in worked_jobs -%}
-					{%- if job.project and job.project != "" and job.project == page.slug -%}
+					{%- if job.id and job.id != "" and job.project and job.project != "" and job.project == page.slug -%}
 						{%- if worked_count > 0 %}, {% endif -%}
 						{%- assign worked_count = worked_count | plus: 1 -%}
 						{%- assign job_start_year = job.start | slice: 0, 4 -%}

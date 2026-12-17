@@ -32,7 +32,7 @@
 {%- endcapture -%}
 {%- assign skill_project_items = skill_project_items | strip -%}
 <section class="skill-section" id="{{ include.skill.id }}">
-	<h3 class="skill-section-title"><span class="skill-emoji">{{ include.skill.emoji }}</span> {{ include.skill.name }}</h3>
+	<h3 class="skill-section-title"><span class="skill-emoji" aria-hidden="true">{{ include.skill.emoji }}</span> {{ include.skill.name }}</h3>
 	{%- if include.skill.description and include.skill.description != "" %}
 	<p class="skill-section-descr">{{ include.skill.description }}</p>
 	{%- endif %}

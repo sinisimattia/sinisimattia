@@ -7,8 +7,9 @@
 #   description  optional, one short line
 #   jobs         list of job ids from _data/experience.yml (field `id`)
 #   projects     list of project slugs (file names in _projects/, without .md)
+# `jobs` and `projects` must always be YAML lists, e.g. `[contents]`, never a bare scalar.
 # Integrity check (run from the repo root; expected output: ok 19 skills):
-#   ruby -ryaml -e 'e=YAML.load_file("_data/experience.yml"); jobs=e.map{|j|j["id"]}; projs=Dir["_projects/*.md"].map{|f|File.basename(f,".md")}-["_TEMPLATE"]; sk=YAML.load_file("_data/skills.yml").flat_map{|g|g["skills"]}; ids=sk.map{|s|s["id"]}; abort "dup job ids" if jobs.uniq!=jobs || jobs.include?(nil); abort "dup skill ids" if ids.uniq!=ids; bad=sk.flat_map{|s|(s["jobs"]||[])-jobs+(s["projects"]||[])-projs}; abort "unknown refs: #{bad}" unless bad.empty?; puts "ok #{sk.size} skills"'
+#   ruby -ryaml -e 'e=YAML.load_file("_data/experience.yml"); jobs=e.map{|j|j["id"]}; projs=Dir["_projects/*.md"].map{|f|File.basename(f,".md")}-["_TEMPLATE"]; sk=YAML.load_file("_data/skills.yml").flat_map{|g|g["skills"]}; ids=sk.map{|s|s["id"]}; abort "dup job ids" if jobs.uniq!=jobs || jobs.include?(nil); abort "dup skill ids" if ids.uniq!=ids || ids.include?(nil); bad=sk.flat_map{|s|(s["jobs"]||[])-jobs+(s["projects"]||[])-projs}; abort "unknown refs: #{bad}" unless bad.empty?; puts "ok #{sk.size} skills"'
 - title: "Languages & Frameworks"
   skills:
     - id: "javascript"

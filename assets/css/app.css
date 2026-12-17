@@ -199,12 +199,6 @@ main > section + section {
 	font-size: 1.1rem;
 }
 
-/* Skill name */
-.tag {
-	font-weight: 700;
-	color: var(--color-text);
-}
-
 /* Footer */
 .footer {
 	background: linear-gradient(to bottom, var(--color-surface), transparent);
@@ -531,6 +525,10 @@ main > section + section {
 	color: var(--color-link);
 }
 
+.projects-viewall a + a {
+	margin-left: 1.25rem;
+}
+
 .projects-viewall a:hover {
 	text-decoration: underline !important;
 }
@@ -755,7 +753,8 @@ main > section + section {
 	text-decoration: none;
 }
 
-.skill-chip:hover {
+.skill-chip:hover,
+.skill-chip:focus-visible {
 	color: var(--color-accent);
 }
 
@@ -1184,7 +1183,7 @@ main > section + section {
 }
 
 .skill-section + .skill-section {
-	border-top: 1px solid var(--color-divider);
+	border-top: 1px solid var(--color-border);
 }
 
 .skill-section-title {
