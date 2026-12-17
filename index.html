@@ -9,14 +9,6 @@ home: true
 	</div>
 </section>
 
-<section>
-	<div class="columns">
-		{%- for item in site.data.skills %}
-		<div class="column">{% include skill-card.html item=item %}</div>
-		{%- endfor %}
-	</div>
-</section>
-
 {%- comment %}Order by status (planned → active → deprecated), alphabetical within each group.{% endcomment %}
 {%- assign planned = site.projects | where: "status", "planned" | sort_natural: "title" %}
 {%- assign active = site.projects | where: "status", "active" | sort_natural: "title" %}
@@ -38,7 +30,7 @@ home: true
 {%- endif %}
 
 <section>
-	<p class="projects-viewall"><a href="{{ '/experience' | relative_url }}">Experience →</a></p>
+	<p class="projects-viewall"><a href="{{ '/skills' | relative_url }}">Skills →</a> <a href="{{ '/experience' | relative_url }}">Experience →</a></p>
 </section>
 
 <section>
