@@ -16,6 +16,35 @@ layout: default
 				{% for tag in page.tags %}<span class="project-tag">{{ tag }}</span>{% endfor %}
 			</p>
 			{% endif %}
+			{% include skill-chips.html project_slug=page.slug %}
+			{%- capture worked_as_links -%}
+				{%- include experience-index.html -%}
+				{%- assign worked_count = 0 -%}
+				{%- for worked_key in xp_role_keys -%}
+					{%- assign worked_parts = worked_key | split: "|" -%}
+					{%- assign worked_ci = worked_parts[1] | plus: 0 -%}
+					{%- assign worked_ri = worked_parts[2] | plus: 0 -%}
+					{%- assign worked_company = site.data.experience[worked_ci] -%}
+					{%- assign job = worked_company.roles[worked_ri] -%}
+					{%- if job.id and job.id != "" and worked_company.project and worked_company.project != "" and worked_company.project == page.slug -%}
+						{%- if worked_count > 0 %}, {% endif -%}
+						{%- assign worked_count = worked_count | plus: 1 -%}
+						{%- assign job_start_year = job.start | slice: 0, 4 -%}
+						{%- capture job_years -%}{%- include experience-date.html date=job_start_year -%}{%- endcapture -%}
+						{%- if job.end == nil or job.end == "" -%}
+							{%- capture job_years %}{{ job_years }}–Present{% endcapture -%}
+						{%- else -%}
+							{%- assign job_end_year = job.end | slice: 0, 4 -%}
+							{%- if job_end_year != job_start_year -%}
+								{%- capture job_years %}{{ job_years }}–{% include experience-date.html date=job_end_year %}{% endcapture -%}
+							{%- endif -%}
+						{%- endif -%}
+						<a href="{{ '/experience/' | relative_url }}#{{ job.id }}">{{ job.role }}, {{ job_years }}</a>
+					{%- endif -%}
+				{%- endfor -%}
+			{%- endcapture -%}
+			{%- assign worked_as_links = worked_as_links | strip -%}
+			{% if worked_as_links != "" %}<p class="project-worked-as">Worked on as {{ worked_as_links }}</p>{% endif %}
 			{% if page.external_url %}<a class="pill is-brand project-hero-cta" href="{{ page.external_url }}" target="_blank" rel="noopener">Visit site ↗</a>{% endif %}
 				{% if page.repo_url %}<a class="pill is-ghost project-hero-cta" href="{{ page.repo_url }}" target="_blank" rel="noopener">Source ↗</a>{% endif %}
 		</div>

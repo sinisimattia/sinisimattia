@@ -1,0 +1,19 @@
+{%- comment %}
+	Renders an item's logo in a circle filled with the inherited --chip-color. Parameters:
+	logo    (optional) image path or URL.
+	emoji   (optional) shown when there is no logo.
+	initial (optional) text shown when there is neither, e.g. the first letter of a title.
+	scale   (optional) "small" | "large"; default is the chip size. (Not "size": include.size is Liquid's key count.)
+	Renders nothing when logo, emoji and initial are all empty.
+{% endcomment -%}
+{%- assign el_logo = include.logo | default: "" -%}
+{%- assign el_emoji = include.emoji | default: "" -%}
+{%- assign el_initial = include.initial | default: "" -%}
+{%- capture el_class -%}entity-logo{% if include.scale and include.scale != "" %} is-{{ include.scale }}{% endif %}{%- endcapture -%}
+{%- if el_logo != "" -%}
+<span class="{{ el_class }}"><img src="{{ el_logo | relative_url }}" alt="" loading="lazy" decoding="async"></span>
+{%- elsif el_emoji != "" -%}
+<span class="{{ el_class }} is-emoji" aria-hidden="true">{{ el_emoji }}</span>
+{%- elsif el_initial != "" -%}
+<span class="{{ el_class }} is-initial" aria-hidden="true">{{ el_initial }}</span>
+{%- endif -%}

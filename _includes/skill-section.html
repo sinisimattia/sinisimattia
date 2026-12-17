@@ -1,0 +1,52 @@
+{%- comment %}
+	Renders one skill on the /skills/ page: heading, description, and the jobs and projects that use it. Parameters:
+	skill         (required) a skill from site.data.skills.
+	show_jobs     (default true) false hides the "Experience" list.
+	show_projects (default true) false hides the "Projects" list.
+	A list with no matches is omitted together with its sub-heading.
+{% endcomment -%}
+{%- assign show_jobs = true -%}
+{%- if include.show_jobs == false or include.show_jobs == "false" -%}{%- assign show_jobs = false -%}{%- endif -%}
+{%- assign show_projects = true -%}
+{%- if include.show_projects == false or include.show_projects == "false" -%}{%- assign show_projects = false -%}{%- endif -%}
+{%- capture skill_job_items -%}
+	{%- if show_jobs -%}
+		{%- include experience-index.html -%}
+		{%- for skill_job_key in xp_role_keys -%}
+			{%- assign skill_job_parts = skill_job_key | split: "|" -%}
+			{%- assign skill_job_ci = skill_job_parts[1] | plus: 0 -%}
+			{%- assign skill_job_ri = skill_job_parts[2] | plus: 0 -%}
+			{%- assign skill_job_company = site.data.experience[skill_job_ci] -%}
+			{%- assign skill_job_role = skill_job_company.roles[skill_job_ri] -%}
+			{%- if include.skill.jobs contains skill_job_role.id -%}
+				<li>{% include experience-chip.html company=skill_job_company role=skill_job_role %}</li>
+			{%- endif -%}
+		{%- endfor -%}
+	{%- endif -%}
+{%- endcapture -%}
+{%- assign skill_job_items = skill_job_items | strip -%}
+{%- capture skill_project_items -%}
+	{%- if show_projects -%}
+		{%- assign skill_projects_sorted = site.projects | sort_natural: "title" -%}
+		{%- for project in skill_projects_sorted -%}
+			{%- if include.skill.projects contains project.slug -%}
+				<li>{% include project-chip.html project=project %}</li>
+			{%- endif -%}
+		{%- endfor -%}
+	{%- endif -%}
+{%- endcapture -%}
+{%- assign skill_project_items = skill_project_items | strip -%}
+<section class="skill-section" id="{{ include.skill.id }}">
+	<h3 class="skill-section-title"><span class="skill-emoji" aria-hidden="true">{{ include.skill.emoji }}</span> {{ include.skill.title }}</h3>
+	{%- if include.skill.description and include.skill.description != "" %}
+	<p class="skill-section-descr">{{ include.skill.description }}</p>
+	{%- endif %}
+	{%- if skill_job_items != "" %}
+	<h4 class="skill-section-label">Experience</h4>
+	<ul class="skill-section-list">{{ skill_job_items }}</ul>
+	{%- endif %}
+	{%- if skill_project_items != "" %}
+	<h4 class="skill-section-label">Projects</h4>
+	<ul class="skill-section-list">{{ skill_project_items }}</ul>
+	{%- endif %}
+</section>

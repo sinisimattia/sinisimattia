@@ -1,0 +1,49 @@
+{%- comment %}
+	Renders one school from site.data.education as a list item, in the same layout as
+	experience-item.html: logo, school (title), degree and field, then dates and grade. Parameters:
+	school  (required) one entry from site.data.education.
+	compact (default true) false renders it at the full size of a main role.
+	With no logo, the circle shows the school's initial.
+{% endcomment -%}
+{%- assign edu_logo = include.school.logo | default: "" -%}
+{%- assign edu_color = include.school.brand_color | default: "" -%}
+{%- assign edu_initial = include.school.title | slice: 0 | upcase -%}
+{%- assign edu_compact = true -%}
+{%- if include.compact == false -%}{%- assign edu_compact = false -%}{%- endif -%}
+{%- capture edu_subtitle -%}
+	{%- if include.school.degree and include.school.degree != "" -%}{{ include.school.degree }}{%- endif -%}
+	{%- if include.school.degree and include.school.degree != "" and include.school.field and include.school.field != "" %}, {% endif -%}
+	{%- if include.school.field and include.school.field != "" -%}{{ include.school.field }}{%- endif -%}
+{%- endcapture -%}
+<li class="experience-item{% if edu_compact %} is-compact{% endif %}"{% if edu_color != "" %} style="--chip-color: {{ edu_color }}"{% endif %}>
+	<div class="experience-head">
+		{%- if edu_compact -%}
+		{%- include entity-logo.html logo=edu_logo initial=edu_initial -%}
+		{%- else -%}
+		{%- include entity-logo.html logo=edu_logo initial=edu_initial scale="large" -%}
+		{%- endif -%}
+		<div>
+			<h3 class="experience-title">
+				{%- if include.school.url and include.school.url != "" -%}
+				<a href="{{ include.school.url }}" target="_blank" rel="noopener">{{ include.school.title }}</a>
+				{%- else -%}
+				{{ include.school.title }}
+				{%- endif -%}
+			</h3>
+			{%- if edu_subtitle != "" %}
+			<p class="experience-role">{{ edu_subtitle }}</p>
+			{%- endif %}
+		</div>
+	</div>
+	<div class="experience-body">
+		<p class="experience-meta">
+			{% include experience-dates.html role=include.school %}
+			{%- if include.school.grade and include.school.grade != "" %}
+			<span class="experience-location">Grade {{ include.school.grade }}</span>
+			{%- endif %}
+		</p>
+		{%- if include.school.description and include.school.description != "" %}
+		<p class="experience-summary">{{ include.school.description }}</p>
+		{%- endif %}
+	</div>
+</li>

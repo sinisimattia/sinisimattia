@@ -1,0 +1,138 @@
+# Work history, one entry per company with its roles nested under `roles`.
+# Order does not matter: pages sort newest first by `start` (a company by its latest role),
+# compared as a string, so a year-only start ("2026") lists below a "2026-MM" start in the same year.
+# IMPORTANT: `start` and `end` MUST be quoted strings ("2024-04" or "2025").
+# Unquoted values (e.g. start: 2026) are read as numbers and break the site build.
+#
+# Company fields (all strings). title, description, logo and brand_color mirror
+# _projects/ and _data/skills.yml:
+#   title       required, the company name (use the project title when `project` is set)
+#   description optional, one or two sentences about the company
+#   logo        optional, image path or URL (shown in a circle); falls back to the linked project logo
+#   brand_color optional, "#rrggbb" accent; falls back to the linked project brand_color, then gray
+#   url         optional, company site (ignored when `project` is set)
+#   project     optional, slug of a page in _projects/ to link the company to
+#   roles       required, list of one or more roles at this company
+# Role fields:
+#   id          required, unique across all roles, kebab-case; the anchor on /experience/
+#               and the id _data/skills.yml lists under `jobs`
+#   role        required, job title
+#   type        required: full-time | part-time | freelance | temp
+#               (a company is listed under "Main roles" if any of its roles is full-time or part-time)
+#   start       required: "YYYY-MM" or "YYYY" (always quote)
+#   end         "YYYY-MM" or "YYYY"; omit for a current role (shown as Present)
+#   location    optional
+#   description optional, one or two sentences about the role
+
+- title: "Contents.com"
+  logo: "/assets/images/experience/contents.jpg"
+  brand_color: "#311a92"
+  roles:
+    - id: "contents"
+      role: "Full-Stack Developer"
+      type: "full-time"
+      start: "2024-04"
+      location: "Remote"
+
+- title: "Jongo"
+  project: "jongo"
+  roles:
+    - id: "jongo"
+      role: "Web Developer"
+      type: "freelance"
+      start: "2025"
+      end: "2025"
+
+- title: "Everli"
+  logo: "/assets/images/experience/everli.jpg"
+  brand_color: "#72b23a"
+  roles:
+    - id: "everli"
+      role: "Full-Stack Developer"
+      type: "full-time"
+      start: "2022-01"
+      end: "2024-03"
+      location: "Remote"
+
+- title: "BillOver 3.0"
+  project: "billover"
+  roles:
+    - id: "billover"
+      role: "Web Developer"
+      type: "freelance"
+      start: "2023-09"
+      end: "2023-09"
+      location: "Remote"
+
+- title: "Sii Come Bill Magazine"
+  project: "sii-come-bill-magazine"
+  roles:
+    - id: "sii-come-bill-2023"
+      role: "Web Developer"
+      type: "freelance"
+      start: "2023-09"
+      end: "2023-09"
+      location: "Remote"
+    - id: "sii-come-bill-2020"
+      role: "Full-Stack Developer"
+      type: "freelance"
+      start: "2020-08"
+      end: "2020-08"
+      location: "Remote"
+
+- title: "Pretty Psycho Things"
+  roles:
+    - id: "pretty-psycho-things"
+      role: "Web Developer"
+      type: "freelance"
+      start: "2023-07"
+      end: "2023-07"
+      location: "Remote"
+
+- title: "Key2"
+  logo: "/assets/images/experience/key2.jpg"
+  brand_color: "#111111"
+  roles:
+    - id: "key2"
+      role: "Software Engineer"
+      type: "full-time"
+      start: "2020-09"
+      end: "2022-01"
+      location: "Rome, Italy"
+
+- title: "Donkey Commerce"
+  logo: "/assets/images/experience/donkey-commerce.jpg"
+  brand_color: "#6a98a0"
+  roles:
+    - id: "donkey-commerce"
+      role: "Full-Stack Developer"
+      type: "part-time"
+      start: "2019-04"
+      end: "2020-09"
+      location: "Milan, Italy"
+
+- title: "FoodHub"
+  roles:
+    - id: "foodhub"
+      role: "Web Developer"
+      type: "freelance"
+      start: "2020-07"
+      end: "2020-07"
+      location: "Remote"
+
+- title: "Creact Digital Agency"
+  roles:
+    - id: "creact"
+      role: "Web Developer"
+      type: "freelance"
+      start: "2019-10"
+      end: "2020-01"
+
+- title: "Gruppo Sincrono"
+  roles:
+    - id: "gruppo-sincrono"
+      role: "Temp."
+      type: "temp"
+      start: "2019-02"
+      end: "2019-02"
+      location: "Rome, Italy"

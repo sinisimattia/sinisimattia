@@ -1,0 +1,20 @@
+{%- comment %}
+	Renders a link chip tinted with an item's color, with its logo in a circle on the left.
+	Shared by projects, jobs and anything else with title/logo/brand_color. Parameters:
+	url    (optional) link target, already resolved (e.g. via relative_url); empty renders a plain, non-link chip.
+	title  (required) main label.
+	meta   (optional) secondary label shown muted after the title, e.g. a job's role.
+	logo   (optional) image path or URL; an empty value omits the circle.
+	emoji  (optional) shown in the circle when there is no logo.
+	color  (optional) "#rrggbb" tint; empty means neutral gray.
+{% endcomment -%}
+{%- assign chip_logo = include.logo | default: "" -%}
+{%- assign chip_emoji = include.emoji | default: "" -%}
+{%- assign chip_color = include.color | default: "" -%}
+{%- assign chip_tag = "span" -%}
+{%- if include.url and include.url != "" -%}{%- assign chip_tag = "a" -%}{%- endif -%}
+<{{ chip_tag }} class="entity-chip"{% if chip_tag == "a" %} href="{{ include.url }}"{% endif %}{% if chip_color != "" %} style="--chip-color: {{ chip_color }}"{% endif %}>
+	{%- include entity-logo.html logo=chip_logo emoji=chip_emoji -%}
+	<span class="entity-chip-title">{{ include.title }}</span>
+	{%- if include.meta and include.meta != "" %}<span class="entity-chip-meta">{{ include.meta }}</span>{% endif -%}
+</{{ chip_tag }}>

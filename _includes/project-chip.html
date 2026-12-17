@@ -1,0 +1,6 @@
+{%- comment %}
+	Renders a project as an entity chip linking to its page. Parameters:
+	project (required) one document from site.projects.
+{% endcomment -%}
+{%- capture project_chip_url -%}{{ include.project.url | relative_url }}{%- endcapture -%}
+{%- include entity-chip.html url=project_chip_url title=include.project.title logo=include.project.logo color=include.project.brand_color -%}

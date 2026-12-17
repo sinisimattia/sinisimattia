@@ -1,0 +1,31 @@
+---
+layout: default
+title: "Skills"
+description: "What I work with, and where I've used it."
+header_size: small  # "small" or "large"; overrides the layout default in _layouts/default.html
+---
+<section>
+	<header class="projects-header">
+		<h1 class="title">Skills</h1>
+		{%- if page.description %}
+		<p class="projects-lede">{{ page.description }}</p>
+		{%- endif %}
+		<nav class="projects-jump" aria-label="Skill groups">
+			{%- for group in site.data.skills %}
+			<a class="projects-jump-link" href="#{{ group.title | slugify }}">{{ group.title }} <span class="projects-jump-count">{{ group.skills.size }}</span></a>
+			{%- endfor %}
+		</nav>
+	</header>
+
+	{%- for group in site.data.skills %}
+	<div class="project-group" id="{{ group.title | slugify }}">
+		<header class="project-group-header">
+			<h2 class="project-group-title">{{ group.title }}</h2>
+			<span class="project-group-count">{{ group.skills.size }} {% if group.skills.size == 1 %}skill{% else %}skills{% endif %}</span>
+		</header>
+		{%- for skill in group.skills %}
+		{% include skill-section.html skill=skill %}
+		{%- endfor %}
+	</div>
+	{%- endfor %}
+</section>
