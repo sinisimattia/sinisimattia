@@ -12,11 +12,7 @@
 {%- assign chip_emoji = include.emoji | default: "" -%}
 {%- assign chip_color = include.color | default: "" -%}
 <a class="entity-chip" href="{{ include.url }}"{% if chip_color != "" %} style="--chip-color: {{ chip_color }}"{% endif %}>
-	{%- if chip_logo != "" -%}
-	<span class="entity-chip-logo"><img src="{{ chip_logo | relative_url }}" alt="" width="24" height="24" loading="lazy" decoding="async"></span>
-	{%- elsif chip_emoji != "" -%}
-	<span class="entity-chip-logo" aria-hidden="true">{{ chip_emoji }}</span>
-	{%- endif -%}
+	{%- include entity-logo.html logo=chip_logo emoji=chip_emoji -%}
 	<span class="entity-chip-title">{{ include.title }}</span>
 	{%- if include.meta and include.meta != "" %}<span class="entity-chip-meta">{{ include.meta }}</span>{% endif -%}
 </a>

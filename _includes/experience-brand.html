@@ -1,0 +1,17 @@
+{%- comment %}
+	Resolves a job's logo and color, without output. Parameters:
+	job (required) one entry from site.data.experience.
+	Sets `xp_logo` and `xp_color` (empty string when none): the job's own `logo` /
+	`brand_color`, falling back to the project it links to (field `project`).
+	Shared by experience-chip.html and experience-item.html so the rule lives in one place.
+{% endcomment -%}
+{%- assign xp_logo = include.job.logo | default: "" -%}
+{%- assign xp_color = include.job.brand_color | default: "" -%}
+{%- if include.job.project and include.job.project != "" -%}
+	{%- for xp_project in site.projects -%}
+		{%- if xp_project.slug == include.job.project -%}
+			{%- if xp_logo == "" -%}{%- assign xp_logo = xp_project.logo | default: "" -%}{%- endif -%}
+			{%- if xp_color == "" -%}{%- assign xp_color = xp_project.brand_color | default: "" -%}{%- endif -%}
+		{%- endif -%}
+	{%- endfor -%}
+{%- endif -%}

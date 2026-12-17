@@ -19,6 +19,8 @@
 # title, description, logo and brand_color mirror the fields of _projects/ and _data/skills.yml.
 - id: "contents"
   title: "Contents.com"
+  logo: "/assets/images/experience/contents.jpg"
+  brand_color: "#311a92"
   role: "Full Stack Developer"
   type: "full-time"
   start: "2024-04"
@@ -34,6 +36,8 @@
 
 - id: "everli"
   title: "Everli"
+  logo: "/assets/images/experience/everli.jpg"
+  brand_color: "#72b23a"
   role: "Full Stack Developer"
   type: "full-time"
   start: "2022-01"
@@ -68,6 +72,8 @@
 
 - id: "key2"
   title: "Key2"
+  logo: "/assets/images/experience/key2.jpg"
+  brand_color: "#111111"
   role: "Software Engineer"
   type: "full-time"
   start: "2020-09"
@@ -76,6 +82,8 @@
 
 - id: "donkey-commerce"
   title: "Donkey Commerce"
+  logo: "/assets/images/experience/donkey-commerce.jpg"
+  brand_color: "#6a98a0"
   role: "Full-Stack Developer"
   type: "part-time"
   start: "2019-04"

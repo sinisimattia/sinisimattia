@@ -566,16 +566,56 @@ main > section + section {
 }
 
 .experience-item {
+	--chip-color: var(--color-text-muted);
 	border-bottom: 1px solid var(--color-divider);
 	padding-bottom: 1.25rem;
 }
 
 .experience-item.is-compact {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
 	padding-bottom: 0.5rem;
 }
 
+/* Logo + company + role, in the same order as the entity chips */
+.experience-head {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+}
+
+.experience-title {
+	margin: 0;
+	line-height: 1.2;
+}
+
+.experience-title a {
+	color: inherit;
+	text-decoration-color: color-mix(in srgb, var(--chip-color) 60%, transparent);
+	text-underline-offset: 0.2em;
+}
+
+.experience-title a:hover {
+	text-decoration-color: var(--chip-color);
+}
+
 .experience-role {
-	margin: 0 0 0.25rem;
+	margin: 0.15rem 0 0;
+	font-weight: 600;
+	color: var(--color-text-muted);
+}
+
+/* Everything under the head lines up with the title, past the logo */
+.experience-body {
+	padding-left: calc(3rem + 0.9rem);
+	margin-top: 0.6rem;
+}
+
+@media screen and (max-width: 600px) {
+	.experience-body {
+		padding-left: 0;
+	}
 }
 
 .experience-meta {
@@ -587,12 +627,15 @@ main > section + section {
 	color: var(--color-text-muted);
 }
 
-/* Middle dot between company, dates and location, as in the compact form. The type pill gets none. */
-.experience-meta .experience-dates::before,
+/* Middle dot between dates and location. The type pill gets none. */
 .experience-meta .experience-location::before {
 	content: "·";
 	margin-right: 0.5rem;
 	color: var(--color-text-muted);
+}
+
+.experience-summary {
+	margin: 0.5rem 0 0;
 }
 
 .project-card {
@@ -1254,7 +1297,7 @@ main > section + section {
 		transform 0.15s ease;
 }
 
-.entity-chip:not(:has(.entity-chip-logo)) {
+.entity-chip:not(:has(.entity-logo)) {
 	padding-left: 0.8rem;
 }
 
@@ -1264,22 +1307,37 @@ main > section + section {
 	transform: translateY(-1px);
 }
 
-.entity-chip-logo {
+/* Logo circle, filled with the inherited --chip-color (entity-logo.html) */
+.entity-logo {
+	--logo-size: 1.75rem;
 	flex: none;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 1.75rem;
-	height: 1.75rem;
+	width: var(--logo-size);
+	height: var(--logo-size);
 	border-radius: 50%;
 	overflow: hidden;
-	font-size: 0.95rem;
+	font-size: calc(var(--logo-size) * 0.55);
 	background: var(--chip-color);
 	box-shadow: 0 0 0 1px color-mix(in srgb, var(--chip-color) 60%, transparent);
 }
 
+.entity-logo.is-small {
+	--logo-size: 1.5rem;
+}
+
+.entity-logo.is-large {
+	--logo-size: 3rem;
+}
+
+.entity-logo.is-initial {
+	font-weight: 700;
+	color: var(--color-on-fill);
+}
+
 /* contain, not cover: wide wordmark logos must stay whole inside the circle */
-.entity-chip-logo img {
+.entity-logo img {
 	width: 100%;
 	height: 100%;
 	object-fit: contain;

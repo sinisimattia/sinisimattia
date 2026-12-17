@@ -1,11 +1,13 @@
 {%- comment %}
 	Renders one entry of site.data.experience as a list item. Parameters:
 	job          (required) one entry from site.data.experience.
-	compact      (default false) true renders the one-line form "role · company · dates", with no meta pills or summary.
+	compact      (default false) true renders the one-line form "logo company · role · dates", with no meta pills or description.
 	show_type    (default true) false hides the type pill.
-	show_summary (default true) false hides the summary even when it is set.
+	show_summary (default true) false hides the description even when it is set.
 	show_skills  (default true) false hides the skill chips (full form only; the compact form never shows them).
 	Each row carries id="<job id>" when the job has one, so /experience/#<id> links work.
+	Information order matches experience-chip.html: logo, company (title), role, then dates.
+	Logo and color resolve via experience-brand.html; with no logo, the circle shows the company's initial.
 {% endcomment -%}
 {%- capture job_company -%}
 	{%- if include.job.project and include.job.project != "" -%}
@@ -24,26 +26,42 @@
 		{%- endif -%}
 	</span>
 {%- endcapture -%}
+{%- include experience-brand.html job=include.job -%}
+{%- assign job_initial = include.job.title | slice: 0 | upcase -%}
+{%- capture job_attrs -%}
+	{%- if include.job.id and include.job.id != "" %} id="{{ include.job.id }}"{% endif -%}
+	{%- if xp_color != "" %} style="--chip-color: {{ xp_color }}"{% endif -%}
+{%- endcapture -%}
 {%- if include.compact == true %}
-<li class="experience-item is-compact"{% if include.job.id and include.job.id != "" %} id="{{ include.job.id }}"{% endif %}>{{ include.job.role }} · {{ job_company }} · {{ job_dates }}</li>
+<li class="experience-item is-compact"{{ job_attrs }}>
+	{%- include entity-logo.html logo=xp_logo initial=job_initial scale="small" -%}
+	<span><strong class="experience-company">{{ job_company }}</strong> · {{ include.job.role }} · {{ job_dates }}</span>
+</li>
 {%- else %}
-<li class="experience-item"{% if include.job.id and include.job.id != "" %} id="{{ include.job.id }}"{% endif %}>
-	<h3 class="experience-role">{{ include.job.role }}</h3>
-	<p class="experience-meta">
-		<span class="experience-company">{{ job_company }}</span>
-		{{ job_dates }}
-		{%- if include.job.location and include.job.location != "" %}
-		<span class="experience-location">{{ include.job.location }}</span>
+<li class="experience-item"{{ job_attrs }}>
+	<div class="experience-head">
+		{%- include entity-logo.html logo=xp_logo initial=job_initial scale="large" -%}
+		<div>
+			<h3 class="experience-title">{{ job_company }}</h3>
+			<p class="experience-role">{{ include.job.role }}</p>
+		</div>
+	</div>
+	<div class="experience-body">
+		<p class="experience-meta">
+			{{ job_dates }}
+			{%- if include.job.location and include.job.location != "" %}
+			<span class="experience-location">{{ include.job.location }}</span>
+			{%- endif %}
+			{%- if include.show_type != false %}
+			<span class="project-tag">{{ include.job.type }}</span>
+			{%- endif %}
+		</p>
+		{%- if include.job.description and include.job.description != "" and include.show_summary != false %}
+		<p class="experience-summary">{{ include.job.description }}</p>
 		{%- endif %}
-		{%- if include.show_type != false %}
-		<span class="project-tag">{{ include.job.type }}</span>
+		{%- if include.show_skills != false %}
+		{% include skill-chips.html job_id=include.job.id %}
 		{%- endif %}
-	</p>
-	{%- if include.show_skills != false %}
-	{% include skill-chips.html job_id=include.job.id %}
-	{%- endif %}
-	{%- if include.job.description and include.job.description != "" and include.show_summary != false %}
-	<p class="experience-summary">{{ include.job.description }}</p>
-	{%- endif %}
+	</div>
 </li>
 {%- endif %}

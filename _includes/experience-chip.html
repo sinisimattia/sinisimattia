@@ -5,16 +5,7 @@
 	Logo and color come from the job's own `logo` / `brand_color`, falling back to
 	the project it links to (field `project`), then to no logo and neutral gray.
 {% endcomment -%}
-{%- assign xp_logo = include.job.logo | default: "" -%}
-{%- assign xp_color = include.job.brand_color | default: "" -%}
-{%- if include.job.project and include.job.project != "" -%}
-	{%- for xp_project in site.projects -%}
-		{%- if xp_project.slug == include.job.project -%}
-			{%- if xp_logo == "" -%}{%- assign xp_logo = xp_project.logo | default: "" -%}{%- endif -%}
-			{%- if xp_color == "" -%}{%- assign xp_color = xp_project.brand_color | default: "" -%}{%- endif -%}
-		{%- endif -%}
-	{%- endfor -%}
-{%- endif -%}
+{%- include experience-brand.html job=include.job -%}
 {%- assign xp_meta = include.job.role -%}
 {%- if include.show_role == false -%}{%- assign xp_meta = "" -%}{%- endif -%}
 {%- capture xp_url -%}{{ '/experience/' | relative_url }}#{{ include.job.id }}{%- endcapture -%}
