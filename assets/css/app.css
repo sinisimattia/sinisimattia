@@ -1236,7 +1236,11 @@ main > section + section {
 	align-items: center;
 	gap: 0.5rem;
 	max-width: 100%;
-	padding: 0.25rem 0.8rem 0.25rem 0.25rem;
+	box-sizing: border-box;
+	/* Fixed height = logo circle (1.75rem) + 0.25rem padding on each side + border,
+	   so chips with and without a logo line up. */
+	height: calc(2.25rem + 2px);
+	padding: 0 0.8rem 0 0.25rem;
 	border-radius: 999px;
 	font-size: 0.88rem;
 	font-weight: 600;
