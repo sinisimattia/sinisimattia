@@ -39,7 +39,7 @@
 	--hue-orange: #cc4a00;
 	--hue-blue: #004cff;
 	--gradient-neutral: linear-gradient(135deg, var(--hue-neutral), #6b6b6b);
-	--gradient-orange: linear-gradient(135deg, #9a3412, var(--hue-orange));
+	--gradient-orange: linear-gradient(135deg, var(--hue-orange), #ff8a3d);
 	--gradient-blue: linear-gradient(135deg, var(--hue-blue), #00b4d8);
 
 	/* Project status dots */
