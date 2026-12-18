@@ -1261,28 +1261,77 @@ main > section + section {
 }
 .highlight { background: transparent; }
 
-/* Skills page — one section per skill inside a .project-group panel */
-.skill-section {
-	padding: 1.25rem 0;
-	scroll-margin-top: 1.5rem; /* breathing room when reached via a chip */
+/* Skills page — no panel around a category: its heading row sits on the page
+   and each skill is its own card in a two-column masonry (one column on mobile).
+   CSS columns give the masonry: cards keep their natural height and fill each
+   column top to bottom, so skills read down the left column, then the right. */
+.skill-group {
+	margin-top: 3rem;
+	scroll-margin-top: 1.5rem; /* breathing room when reached via a jump chip */
 }
 
-.skill-section + .skill-section {
-	border-top: 1px solid var(--color-border);
+.skill-group-header {
+	padding: 0 0 0.75rem;
+	margin-bottom: 1.25rem;
+	border-bottom: 2px solid var(--color-divider);
+}
+
+.skill-grid {
+	column-count: 2;
+	column-gap: 1.25rem;
+}
+
+.skill-section {
+	display: block;
+	break-inside: avoid;
+	margin-bottom: 1.25rem;
+	padding: 1.5rem;
+	background: var(--color-surface-raised);
+	border: 1px solid var(--color-border);
+	border-radius: 20px;
+	box-shadow: 0 14px 30px -24px var(--color-shadow);
+	scroll-margin-top: 1.5rem; /* breathing room when reached via a chip */
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Arriving from a skill chip (/skills/#id) highlights the card. */
+.skill-section:target {
+	border-color: var(--color-accent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+.skill-section-header {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+	margin-bottom: 0.75rem;
+}
+
+.skill-section-header .skill-emoji {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	border-radius: 14px;
+	background: var(--color-surface);
+	font-size: 1.5rem;
+	line-height: 1;
 }
 
 .skill-section-title {
 	font-family: "Work Sans", sans-serif;
-	font-size: 1.25rem;
-	font-weight: 700;
+	font-size: 1.35rem;
+	font-weight: 800;
+	line-height: 1.2;
 	color: var(--color-text);
-	margin: 0 0 0.35rem;
+	margin: 0;
 }
 
 .skill-section-descr {
-	margin: 0 0 0.75rem;
+	margin: 0 0 1rem;
 	color: var(--color-text-muted);
-	font-size: 0.9rem;
+	font-size: 0.95rem;
 }
 
 .skill-section-label {
@@ -1292,7 +1341,11 @@ main > section + section {
 	text-transform: uppercase;
 	letter-spacing: 0.05em;
 	color: var(--color-text-muted);
-	margin: 0.75rem 0 0.25rem;
+	margin: 1rem 0 0.5rem;
+}
+
+.skill-section-descr + .skill-section-label {
+	margin-top: 0;
 }
 
 .skill-section-list {
@@ -1302,6 +1355,27 @@ main > section + section {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
+}
+
+/* Keep each chip inside the card so a long one truncates instead of overflowing */
+.skill-section-list > li {
+	min-width: 0;
+	max-width: 100%;
+}
+
+@media screen and (max-width: 768px) {
+	.skill-grid {
+		column-count: 1;
+	}
+
+	.skill-section {
+		margin-bottom: 1rem;
+		padding: 1.25rem;
+	}
+
+	.skill-group-header .project-group-title {
+		font-size: 1.4rem;
+	}
 }
 
 /* Entity chip: a link to a project or job, tinted with its --chip-color
@@ -1382,13 +1456,18 @@ a.entity-chip:focus-visible {
 }
 
 .entity-chip-title {
+	flex-shrink: 0;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 
 .entity-chip-meta {
+	/* On narrow cards only the role truncates; the name stays whole */
+	min-width: 0;
 	font-weight: 400;
 	color: var(--color-text-muted);
 	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }

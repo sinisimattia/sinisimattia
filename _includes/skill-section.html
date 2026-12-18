@@ -1,5 +1,5 @@
 {%- comment %}
-	Renders one skill on the /skills/ page: heading, description, and the jobs and projects that use it. Parameters:
+	Renders one skill as a card on the /skills/ page: heading, description, and the jobs and projects that use it. Parameters:
 	skill         (required) a skill from site.data.skills.
 	show_jobs     (default true) false hides the "Experience" list.
 	show_projects (default true) false hides the "Projects" list.
@@ -37,7 +37,10 @@
 {%- endcapture -%}
 {%- assign skill_project_items = skill_project_items | strip -%}
 <section class="skill-section" id="{{ include.skill.id }}">
-	<h3 class="skill-section-title"><span class="skill-emoji" aria-hidden="true">{{ include.skill.emoji }}</span> {{ include.skill.title }}</h3>
+	<div class="skill-section-header">
+		<span class="skill-emoji" aria-hidden="true">{{ include.skill.emoji }}</span>
+		<h3 class="skill-section-title">{{ include.skill.title }}</h3>
+	</div>
 	{%- if include.skill.description and include.skill.description != "" %}
 	<p class="skill-section-descr">{{ include.skill.description }}</p>
 	{%- endif %}
