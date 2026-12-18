@@ -11,12 +11,16 @@ or hard-coded values to a page.
 |---|---|---|
 | Color | `--color-bg`, `--color-surface`, `--color-surface-raised`, `--color-divider`, `--color-border`, `--color-text`, `--color-text-muted`, `--color-link`, `--color-accent`, `--color-brand`, gradients, status colors | re-theme; dark mode redefines the same names |
 | Type | `--font-body`, `--font-mono`, `--font-display`, `--weight-heading`, `--weight-title`, `--tracking-label` | swap fonts or heading weight everywhere |
+| Type scale | `--text-label` 12, `--text-small` 14, `--text-body` 16, `--text-lede` 18, `--text-subtitle` 21, `--text-title` 24, `--text-heading` 28, `--text-display` 32 (px) | resize a role everywhere; pick a step by role, never write a raw `font-size` |
 | Shape | `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-pill` | make the site sharper or rounder |
 | Elevation | `--shadow-soft`, `--shadow-card`, `--shadow-raised` | flatten or deepen every card |
 | Space | `--space-section`, `--space-stack` | loosen or tighten page rhythm |
 | Motion | `--lift`, `--lift-sm`, `--ease` | hover behavior |
 
-Rule: a component uses a token, never a raw color, radius, shadow or font name.
+Rule: a component uses a token, never a raw color, radius, shadow, font name or
+font size. Emoji and the wordmark are the only sizes outside the scale.
+`--font-display` (Climate Crisis) is for the SNISNI wordmark only; every other
+heading uses `--font-body`.
 
 ## Page structure
 

@@ -46,10 +46,21 @@
 	/* Type */
 	--font-body: "Work Sans", sans-serif;
 	--font-mono: "Fira Code", monospace;
-	--font-display: "Climate Crisis", sans-serif;   /* wordmark and brand-card titles only */
+	--font-display: "Climate Crisis", sans-serif;   /* the SNISNI wordmark only: hard to read at other sizes */
 	--weight-heading: 800;      /* page and section headings */
 	--weight-title: 700;        /* card and item titles */
 	--tracking-label: 0.1em;    /* uppercase mono labels: eyebrows, counts, categories */
+
+	/* Type scale — eight steps (~1.15 ratio, whole pixels). Components pick a
+	   step by role; never write a raw font-size. */
+	--text-label: 0.75rem;      /* 12px  tags, counts, categories, status, eyebrows, meta */
+	--text-small: 0.875rem;     /* 14px  chips, card descriptions, compact entries */
+	--text-body: 1rem;          /* 16px  body copy */
+	--text-lede: 1.125rem;      /* 18px  page ledes, home intro */
+	--text-subtitle: 1.3125rem; /* 21px  hero descriptions, article subtitles */
+	--text-title: 1.5rem;       /* 24px  card and item titles */
+	--text-heading: 1.75rem;    /* 28px  section headings */
+	--text-display: 2rem;       /* 32px  page titles (h1) */
 
 	/* Shape */
 	--radius-sm: 6px;           /* inline code */
@@ -101,7 +112,7 @@
 
 body {
 	font-family: var(--font-body);
-	font-size: 16px;
+	font-size: var(--text-body);
 	line-height: 1.5;
 	color: var(--color-text);
 	background: var(--color-bg);
@@ -172,7 +183,7 @@ main > section + section {
 /* Typography */
 .title {
 	font-family: var(--font-body);
-	font-size: 2rem;
+	font-size: var(--text-display);
 	font-weight: var(--weight-heading);
 	color: var(--color-text);
 	line-height: 1.125;
@@ -272,7 +283,7 @@ main > section + section {
 
 .footer .pill .pill-handle {
 	font-family: var(--font-mono);
-	font-size: 0.75rem;
+	font-size: var(--text-label);
 	font-weight: 400;
 	color: var(--color-text-muted);
 }
@@ -317,7 +328,7 @@ main > section + section {
 
 /* Home introduction (content lives in _includes/intro.md) */
 .intro {
-	font-size: 1.15rem;
+	font-size: var(--text-lede);
 	color: var(--color-text);
 }
 
@@ -335,7 +346,7 @@ main > section + section {
 
 .brand-card .eyebrow {
 	font-family: var(--font-mono);
-	font-size: 0.8rem;
+	font-size: var(--text-label);
 	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
 	opacity: 0.85;
@@ -343,12 +354,12 @@ main > section + section {
 }
 
 .brand-card .card-title {
-	font-family: var(--font-display);
-	font-size: 1.75rem;
-	font-weight: normal;
+	font-family: var(--font-body);
+	font-size: var(--text-heading);
+	font-weight: var(--weight-heading);
 	color: var(--color-on-fill);
 	margin: 0 0 0.5rem;
-	line-height: 1.1;
+	line-height: 1.125;
 }
 
 .brand-card .card-emoji {
@@ -465,7 +476,7 @@ main > section + section {
 }
 
 .page-lede {
-	font-size: 1.15rem;
+	font-size: var(--text-lede);
 	max-width: 40rem;
 	margin: 0 0 1.25rem;
 }
@@ -501,7 +512,7 @@ main > section + section {
 
 .jump-link-count {
 	font-family: var(--font-mono);
-	font-size: 0.75rem;
+	font-size: var(--text-label);
 	font-weight: 500;
 	color: var(--color-text-muted);
 	background: var(--color-surface-raised);
@@ -532,7 +543,7 @@ main > section + section {
 
 .section-title {
 	font-family: var(--font-body);
-	font-size: 1.75rem;
+	font-size: var(--text-heading);
 	font-weight: var(--weight-heading);
 	line-height: 1.125;
 	color: var(--color-text);
@@ -541,7 +552,7 @@ main > section + section {
 
 .section-count {
 	font-family: var(--font-mono);
-	font-size: 0.8rem;
+	font-size: var(--text-label);
 	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
 	color: var(--color-text-muted);
@@ -550,7 +561,7 @@ main > section + section {
 
 @media screen and (max-width: 768px) {
 	.section-title {
-		font-size: 1.4rem;
+		font-size: var(--text-title);
 	}
 }
 
@@ -597,11 +608,11 @@ main > section + section {
 .experience-item.is-compact {
 	--logo-gap: 0.7rem;
 	padding-bottom: 0.9rem;
-	font-size: 0.92rem;
+	font-size: var(--text-small);
 }
 
 .experience-item.is-compact .experience-title {
-	font-size: 1.05rem;
+	font-size: var(--text-lede);
 }
 
 .experience-item.is-compact .experience-body {
@@ -626,11 +637,11 @@ main > section + section {
 
 .experience-role-title {
 	margin: 0 0 0.2rem;
-	font-size: 1rem;
+	font-size: var(--text-body);
 }
 
 .experience-item.is-compact .experience-role-title {
-	font-size: 0.95rem;
+	font-size: var(--text-small);
 }
 
 /* Logo + company + role, in the same order as the entity chips */
@@ -642,6 +653,7 @@ main > section + section {
 
 .experience-title {
 	margin: 0;
+	font-size: var(--text-title);
 	line-height: 1.2;
 }
 
@@ -793,17 +805,17 @@ main > section + section {
 }
 
 .project-card .project-meta .project-category {
-	font-size: 0.6rem;
+	font-size: var(--text-label);
 	padding: 0.1rem 0.45rem;
 }
 
 .project-card .project-meta .tag {
-	font-size: 0.62rem;
+	font-size: var(--text-label);
 	padding: 0.1rem 0.5rem;
 }
 
 .project-card .project-meta .project-status {
-	font-size: 0.66rem;
+	font-size: var(--text-label);
 	gap: 0.3rem;
 }
 
@@ -815,7 +827,7 @@ main > section + section {
 /* Category label — brand-tinted pill */
 .project-category {
 	font-family: var(--font-mono);
-	font-size: 0.7rem;
+	font-size: var(--text-label);
 	font-weight: 600;
 	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
@@ -834,7 +846,7 @@ main > section + section {
 	align-items: center;
 	gap: 0.3rem;
 	font-family: var(--font-mono);
-	font-size: 0.72rem;
+	font-size: var(--text-label);
 	font-weight: 500;
 	line-height: 1.5;
 	color: var(--color-text-muted);
@@ -871,7 +883,7 @@ a.tag:focus-visible {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.4rem;
-	font-size: 0.78rem;
+	font-size: var(--text-label);
 	font-weight: 600;
 	text-transform: capitalize;
 	color: var(--color-text-muted);
@@ -899,7 +911,7 @@ a.tag:focus-visible {
 }
 
 .project-card-title {
-	font-size: 1.5rem;
+	font-size: var(--text-title);
 	font-weight: var(--weight-title);
 	margin: 0;
 	min-width: 0;
@@ -1025,7 +1037,7 @@ a.tag:focus-visible {
 }
 
 .project-worked-as {
-	font-size: 0.9rem;
+	font-size: var(--text-small);
 	color: var(--color-text-muted);
 }
 
@@ -1082,7 +1094,7 @@ a.tag:focus-visible {
 }
 
 .project-hero-descr {
-	font-size: 1.25rem;
+	font-size: var(--text-subtitle);
 	color: var(--color-text-muted);
 	margin: 0;
 	max-width: 60ch;
@@ -1114,7 +1126,7 @@ a.tag:focus-visible {
 /* Shared meta line (date · read time) */
 .post-meta {
 	font-family: var(--font-mono);
-	font-size: 0.8rem;
+	font-size: var(--text-label);
 	color: var(--color-text-muted);
 }
 
@@ -1127,7 +1139,7 @@ a.tag:focus-visible {
 }
 
 .article-subtitle {
-	font-size: 1.25rem;
+	font-size: var(--text-subtitle);
 	color: var(--color-text-muted);
 	margin-top: -0.25rem;
 }
@@ -1192,7 +1204,7 @@ a.tag:focus-visible {
 }
 
 .post-item-title {
-	font-size: 1.5rem;
+	font-size: var(--text-title);
 	font-weight: var(--weight-title);
 	color: var(--color-text) !important;
 }
@@ -1341,7 +1353,7 @@ a.tag:focus-visible {
 
 .skill-section-title {
 	font-family: var(--font-body);
-	font-size: 1.35rem;
+	font-size: var(--text-title);
 	font-weight: var(--weight-title);
 	line-height: 1.2;
 	color: var(--color-text);
@@ -1351,12 +1363,12 @@ a.tag:focus-visible {
 .skill-section-descr {
 	margin: 0 0 1rem;
 	color: var(--color-text-muted);
-	font-size: 0.95rem;
+	font-size: var(--text-small);
 }
 
 .skill-section-label {
 	font-family: var(--font-mono);
-	font-size: 0.72rem;
+	font-size: var(--text-label);
 	font-weight: 500;
 	text-transform: uppercase;
 	letter-spacing: var(--tracking-label);
@@ -1470,7 +1482,7 @@ ul:has(> .chip-more .chip-more-toggle:not(:checked)) > .is-extra {
 	height: calc(2.25rem + 2px);
 	padding: 0 0.8rem 0 0.25rem;
 	border-radius: var(--radius-pill);
-	font-size: 0.88rem;
+	font-size: var(--text-small);
 	font-weight: 600;
 	line-height: 1.2;
 	color: var(--color-text) !important;
