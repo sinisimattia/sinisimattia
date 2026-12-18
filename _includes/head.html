@@ -22,6 +22,9 @@
 	{%- assign google_fonts = "https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979&family=Fira+Code:wght@300..700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" %}
 	<link rel="stylesheet" href="{{ google_fonts }}" media="print" onload="this.media='all'">
 	<noscript><link rel="stylesheet" href="{{ google_fonts }}"></noscript>
-	<link rel="stylesheet" href="/assets/css/app.css">
+	{%- comment %} ?v= changes on every build, so browsers fetch the new stylesheet
+	with the new pages instead of a cached old one (the host caches CSS for hours).
+	Give any future CSS or JS file the same suffix. {% endcomment %}
+	<link rel="stylesheet" href="/assets/css/app.css?v={{ site.time | date: '%s' }}">
 	{% feed_meta %}
 </head>
