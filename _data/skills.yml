@@ -7,9 +7,11 @@
 #   description  optional, one short line
 #   jobs         list of role ids from _data/experience.yml (each company's `roles`, field `id`)
 #   projects     list of project slugs (file names in _projects/, without .md)
-# `jobs` and `projects` must always be YAML lists, e.g. `[contents]`, never a bare scalar.
+#   posts        optional, list of post slugs (file names in _posts/, without the date and .md);
+#                each listed post shows this skill as a chip under its title
+# `jobs`, `projects` and `posts` must always be YAML lists, e.g. `[contents]`, never a bare scalar.
 # Integrity check (run from the repo root; expected output: ok 19 skills):
-#   ruby -ryaml -e 'e=YAML.load_file("_data/experience.yml"); jobs=e.flat_map{|c|c["roles"]}.map{|j|j["id"]}; projs=Dir["_projects/*.md"].map{|f|File.basename(f,".md")}-["_TEMPLATE"]; sk=YAML.load_file("_data/skills.yml").flat_map{|g|g["skills"]}; ids=sk.map{|s|s["id"]}; abort "dup job ids" if jobs.uniq!=jobs || jobs.include?(nil); abort "dup skill ids" if ids.uniq!=ids || ids.include?(nil); bad=sk.flat_map{|s|(s["jobs"]||[])-jobs+(s["projects"]||[])-projs}; abort "unknown refs: #{bad}" unless bad.empty?; puts "ok #{sk.size} skills"'
+#   ruby -ryaml -e 'e=YAML.load_file("_data/experience.yml"); jobs=e.flat_map{|c|c["roles"]}.map{|j|j["id"]}; projs=Dir["_projects/*.md"].map{|f|File.basename(f,".md")}-["_TEMPLATE"]; posts=Dir["_posts/*.md"].map{|f|File.basename(f,".md").sub(/\A\d{4}-\d\d-\d\d-/,"")}; sk=YAML.load_file("_data/skills.yml").flat_map{|g|g["skills"]}; ids=sk.map{|s|s["id"]}; abort "dup job ids" if jobs.uniq!=jobs || jobs.include?(nil); abort "dup skill ids" if ids.uniq!=ids || ids.include?(nil); bad=sk.flat_map{|s|(s["jobs"]||[])-jobs+(s["projects"]||[])-projs+(s["posts"]||[])-posts}; abort "unknown refs: #{bad}" unless bad.empty?; puts "ok #{sk.size} skills"'
 - title: "Languages & Frameworks"
   skills:
     - id: "javascript"
@@ -18,12 +20,14 @@
       description: "Vue, Nuxt, Svelte, Sapper, Nest, and most of the popular build tools"
       jobs: [everli, contents]
       projects: [forge, tapi-js, tic-tac-vue, voku, modulations-circle, munchkin-counter, tubeguessr, ostiacore]
+      posts: [how-to-automatically-map-json-data-to-a-typescript-object]
     - id: "php"
       emoji: "🐘"
       title: "PHP, Laravel, Symfony"
       description: "Laravel, Symfony"
       jobs: [contents, everli, donkey-commerce]
       projects: [regula]
+      posts: [what-a-good-framework-should-do]
     - id: "csharp"
       emoji: "🧰"
       title: "C#, .NET"
@@ -79,6 +83,7 @@
       description: "relational and document stores, schema design and queries"
       jobs: [contents, everli, key2, donkey-commerce]
       projects: [forge, regula, voku, tubeguessr]
+      posts: [what-a-good-framework-should-do, rebuilt-platform-from-scratch]
     - id: "seo"
       emoji: "🔍"
       title: "SEO"
@@ -99,6 +104,7 @@
       description: "modeling complex business domains"
       jobs: [contents, everli, key2, donkey-commerce]
       projects: [forge, regula, voku, tubeguessr, tapi-js, tic-tac-vue, modulations-circle, munchkin-counter]
+      posts: [rebuilt-platform-from-scratch]
     - id: "restful-api-design"
       emoji: "🔌"
       title: "RESTful API Design"
@@ -117,15 +123,18 @@
       description: "five principles for maintainable OOP"
       jobs: [contents, everli, key2, donkey-commerce]
       projects: [forge, regula, voku, tubeguessr, tapi-js, tic-tac-vue, modulations-circle, munchkin-counter]
+      posts: [anti-patterns]
     - id: "kiss"
       emoji: "💋"
       title: "KISS"
       description: "keep it simple, stupid"
       jobs: [contents, everli, key2, donkey-commerce]
       projects: [forge, regula, voku, tubeguessr, tapi-js, tic-tac-vue, modulations-circle, munchkin-counter]
+      posts: [anti-patterns]
     - id: "leadership"
       emoji: "🧑‍🤝‍🧑"
       title: "Leadership"
       description: "guiding people, projects and clients"
       jobs: [contents, everli, billover, sii-come-bill-2023, sii-come-bill-2020, foodhub, pretty-psycho-things, creact, jongo]
       projects: [agenxia, billover, jongo, ostiacore, sii-come-bill-magazine]
+      posts: [rebuilt-platform-from-scratch, writing-code-for-others]

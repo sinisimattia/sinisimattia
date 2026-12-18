@@ -1,8 +1,9 @@
 {%- comment %}
-	Renders a list of skill chips (in YAML order) for one job or one project. Renders nothing when nothing matches. Parameters:
+	Renders a list of skill chips (in YAML order) for one job, project or post. Renders nothing when nothing matches. Parameters:
 	job_id       (optional) a role id from site.data.experience (a company's `roles`); matches skills whose `jobs` contain it.
 	project_slug (optional) a project slug; matches skills whose `projects` contain it.
-	Empty strings count as absent. Pass one of the two.
+	post_slug    (optional) a post slug (page.slug); matches skills whose `posts` contain it.
+	Empty strings count as absent. Pass one of the three.
 {% endcomment -%}
 {%- capture skill_chip_items -%}
 	{%- for group in site.data.skills -%}
@@ -10,6 +11,7 @@
 			{%- assign skill_matches = false -%}
 			{%- if include.job_id and include.job_id != "" and skill.jobs contains include.job_id -%}{%- assign skill_matches = true -%}{%- endif -%}
 			{%- if include.project_slug and include.project_slug != "" and skill.projects contains include.project_slug -%}{%- assign skill_matches = true -%}{%- endif -%}
+			{%- if include.post_slug and include.post_slug != "" and skill.posts contains include.post_slug -%}{%- assign skill_matches = true -%}{%- endif -%}
 			{%- if skill_matches -%}
 				<li>{% include skill-chip.html skill=skill %}</li>
 			{%- endif -%}
