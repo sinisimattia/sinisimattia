@@ -88,6 +88,7 @@
 	/* Space */
 	--space-section: 3rem;      /* between sections of a page */
 	--space-stack: 1.25rem;     /* between cards in a list or grid */
+	--header-height: 5rem;      /* sticky header, so jumps to #anchors clear it */
 
 	/* Motion */
 	--lift: translateY(-2px);   /* hover on cards, pills and jump links */
@@ -308,7 +309,35 @@ main > section + section {
 /* Site header (header.html) — one variant everywhere: logo on the left,
    navigation on the right. */
 .site-header {
-	padding: 1.5rem 0 0.5rem;
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	padding: 1rem 0;
+	background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border-bottom: 1px solid transparent;
+}
+
+/* Once the page scrolls under it, the header gets a divider. Browsers
+   without scroll-driven animations just keep it borderless. */
+@supports (animation-timeline: scroll()) {
+	.site-header {
+		animation: site-header-divider linear both;
+		animation-timeline: scroll();
+		animation-range: 0 3rem;
+	}
+
+	@keyframes site-header-divider {
+		to {
+			border-bottom-color: var(--color-divider);
+		}
+	}
+}
+
+/* Anchored targets (#section, a skill card) land below the sticky header */
+html {
+	scroll-padding-top: var(--header-height);
 }
 
 .site-header-inner {
