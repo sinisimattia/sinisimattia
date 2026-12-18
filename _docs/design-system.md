@@ -10,7 +10,7 @@ or hard-coded values to a page.
 | Group | Tokens | Change it to… |
 |---|---|---|
 | Color · frame | `--color-bg`, `--color-surface`, `--color-surface-raised`, `--color-divider`, `--color-border`, `--color-text`, `--color-text-muted` | re-theme the neutral frame; dark mode redefines the same names |
-| Color · interactive | `--color-link` | the one color for anything clickable: links, hovers, focus, `:target` |
+| Color · interactive | `--color-link` | the one color for anything clickable: links, hovers, focus, `:target`, the logo on hover |
 | Color · content hues | `--hue-neutral`, `--hue-orange`, `--hue-blue`, matching `--gradient-*`, status colors | colors that belong to things (homepage cards, fallback fill) |
 | Type | `--font-body`, `--font-mono`, `--font-display`, `--weight-heading`, `--weight-title`, `--tracking-label` | swap fonts or heading weight everywhere |
 | Type scale | `--text-label` 12, `--text-small` 14, `--text-body` 16, `--text-lede` 18, `--text-subtitle` 21, `--text-title` 24, `--text-heading` 28, `--text-display` 32 (px) | resize a role everywhere; pick a step by role, never write a raw `font-size` |
@@ -18,7 +18,7 @@ or hard-coded values to a page.
 | Sizes | `--size-icon`, `--size-icon-lg`, `--size-tile`, `--size-logo`, `--size-logo-lg` | resize card icons, icon tiles and the logo |
 | Elevation | `--shadow-soft` (raised cards, pills), `--shadow-raised` (filled and banner cards, hover) | flatten or deepen every card |
 | Space | `--space-section`, `--space-stack` | loosen or tighten page rhythm |
-| Motion | `--lift`, `--lift-sm`, `--ease` | hover behavior |
+| Motion | `--lift`, `--lift-sm`, `--ease`, `--sweep` | hover behavior; `--sweep` times the logo's hue wipe |
 
 Rule: a component uses a token, never a raw color, radius, shadow, font name or
 font size. Icons and the logo use the `--size-*` tokens, not the type scale.
@@ -128,7 +128,7 @@ the number of parameters. Read it as `include["size"]`.
 | `tag.html` | small mono label; `variant="brand"` tints it; `href` makes it a link |
 | `experience-item.html`, `education-item.html` | timeline entries |
 | `post-list-item.html` | blog post or external link teaser (plain card) |
-| `logo.html` | the SNISNI wordmark; `size` small or large, `href`, `link=false` |
+| `logo.html` | the SNISNI wordmark; `size` small or large, `href`, `link=false`. A linked logo sweeps left to right from the text color to `--color-link` on hover and focus, and left to right back to the text color on leave, with a soft edge (CSS only, any font); instant with reduced motion |
 | `header.html`, `site-nav.html` | the site header and its self-building navigation |
 
 Parameterize a component instead of copying it. Jekyll's `include` tag can't

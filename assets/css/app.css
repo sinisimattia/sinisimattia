@@ -93,6 +93,7 @@
 	--lift: translateY(-2px);   /* hover on cards, pills and jump links */
 	--lift-sm: translateY(-1px);/* hover on small chips */
 	--ease: 0.15s ease;
+	--sweep: 0.5s cubic-bezier(0.4, 0, 0.2, 1); /* the logo's hue sweep */
 }
 
 /* Dark mode — follows the system preference. Only the tokens that sit on the
@@ -318,7 +319,17 @@ main > section + section {
 	gap: 0.75rem 2rem;
 }
 
-/* Logo (logo.html) — the SNISNI wordmark */
+/* Logo (logo.html) — the SNISNI wordmark. A linked logo sweeps from the text
+   color to the link color on hover and focus, left to right, and back to the
+   text color the same way when you leave. Two layers clipped to the text: the
+   text color underneath, and the link color on top, whose width animates.
+   - Hover: the link layer is anchored left and grows from 0, its soft edge on
+     the right leading the way.
+   - Leave: it re-anchors right (no visible change while it covers the text)
+     and shrinks to 0, its soft edge now on the left, so the text color comes
+     back in from the left.
+   The layer is 150% wide so its soft third sits outside the logo when full.
+   Works with any font. */
 .logo {
 	display: inline-block;
 	font-family: var(--font-display);
@@ -328,8 +339,34 @@ main > section + section {
 	color: var(--color-text) !important;
 }
 
-.logo.is-large {
-	font-size: var(--size-logo-lg);
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+	a.logo {
+		color: transparent !important;
+		background-image:
+			linear-gradient(90deg, transparent, var(--color-link) 33.4%),
+			linear-gradient(var(--color-text), var(--color-text));
+		background-repeat: no-repeat;
+		background-size: 0% 100%, 100% 100%;
+		background-position: right center, 0 0;
+		-webkit-background-clip: text;
+		background-clip: text;
+		transition: background-size var(--sweep);
+	}
+
+	a.logo:hover,
+	a.logo:focus-visible {
+		background-image:
+			linear-gradient(90deg, var(--color-link) 66.6%, transparent),
+			linear-gradient(var(--color-text), var(--color-text));
+		background-size: 150% 100%, 100% 100%;
+		background-position: left center, 0 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	a.logo {
+		transition: none;
+	}
 }
 
 /* Site navigation (site-nav.html): a row of links, or, when they don't fit,
