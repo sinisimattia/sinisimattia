@@ -1,0 +1,86 @@
+{%- comment -%}
+	JSON-LD structured data for Google rich results, one @graph per page:
+	  every page  WebSite (site name in results) + Person (the author, shared @id)
+	  homepage    ProfilePage about the author, with the full Person profile
+	  posts       BlogPosting (Article rich result) + BreadcrumbList Home › Blog › post
+	  projects    WebPage + BreadcrumbList Home › Projects › project
+	  other pages WebPage + BreadcrumbList Home › page
+	Include after seo-meta.html: it reads seo_title, seo_description, seo_url,
+	seo_image and seo_is_post from there.
+{%- endcomment -%}
+{%- assign site_root = "/" | absolute_url -%}
+{%- assign website_id = site_root | append: "#website" -%}
+{%- assign person_id = site.url | append: "/#person" -%}
+{%- assign crumb_parent_title = nil -%}
+{%- assign crumb_parent_url = nil -%}
+{%- if seo_is_post -%}
+	{%- assign crumb_parent_title = "Blog" -%}{%- assign crumb_parent_url = "/blog/" -%}
+{%- elsif page.collection == "projects" -%}
+	{%- assign crumb_parent_title = "Projects" -%}{%- assign crumb_parent_url = "/projects/" -%}
+{%- endif -%}
+	<script type="application/ld+json">
+	{
+	"@context": "https://schema.org",
+	"@graph": [
+	{
+		"@type": "WebSite",
+		"@id": {{ website_id | jsonify }},
+		"url": {{ site_root | jsonify }},
+		"name": {{ site.title | jsonify }},
+		"alternateName": {{ site.author.name | jsonify }},
+		"description": {{ site.description | jsonify }},
+		"inLanguage": {{ site.lang | default: "en" | jsonify }},
+		"publisher": { "@id": {{ person_id | jsonify }} }
+	},
+	{%- if page.home %}
+	{% include schema-person.html full=true %},
+	{
+		"@type": "ProfilePage",
+		"@id": {{ seo_url | jsonify }},
+		"url": {{ seo_url | jsonify }},
+		"name": {{ seo_title | jsonify }},
+		"description": {{ seo_description | jsonify }},
+		"isPartOf": { "@id": {{ website_id | jsonify }} },
+		"mainEntity": { "@id": {{ person_id | jsonify }} }
+	}
+	{%- else %}
+	{% include schema-person.html %},
+	{% include schema-breadcrumbs.html url=seo_url title=seo_title parent_title=crumb_parent_title parent_url=crumb_parent_url %},
+	{%- if seo_is_post %}
+	{%- assign post_author = page.author | default: site.author.name %}
+	{
+		"@type": "BlogPosting",
+		"@id": {{ seo_url | append: "#article" | jsonify }},
+		"headline": {{ page.title | jsonify }},
+		"description": {{ seo_description | jsonify }},
+		"image": [{{ seo_image | jsonify }}],
+		"datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+		"dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+		{%- if post_author == site.author.name %}
+		"author": { "@type": "Person", "@id": {{ person_id | jsonify }}, "name": {{ site.author.name | jsonify }}, "url": {{ site_root | jsonify }} },
+		{%- else %}
+		"author": { "@type": "Person", "name": {{ post_author | jsonify }} },
+		{%- endif %}
+		"publisher": { "@id": {{ person_id | jsonify }} },
+		"mainEntityOfPage": {{ seo_url | jsonify }},
+		"isPartOf": { "@id": {{ website_id | jsonify }} },
+		{%- if page.tags.size > 0 %}
+		"keywords": {{ page.tags | join: ", " | jsonify }},
+		{%- endif %}
+		"inLanguage": {{ site.lang | default: "en" | jsonify }}
+	}
+	{%- else %}
+	{
+		"@type": "WebPage",
+		"@id": {{ seo_url | jsonify }},
+		"url": {{ seo_url | jsonify }},
+		"name": {{ seo_title | jsonify }},
+		"description": {{ seo_description | jsonify }},
+		"isPartOf": { "@id": {{ website_id | jsonify }} },
+		"breadcrumb": { "@id": {{ seo_url | append: "#breadcrumb" | jsonify }} }
+	}
+	{%- endif %}
+	{%- endif %}
+	]
+	}
+	</script>

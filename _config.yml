@@ -18,7 +18,6 @@ title_separator: " — "
 # Plugins
 plugins:
   - jekyll-feed
-  - jekyll-seo-tag
 
 # Collections
 # Projects each get their own presentation page; an explicit permalink is

@@ -1,0 +1,62 @@
+{%- comment -%}
+	schema.org Person node for the site author, as one JSON object (no trailing comma).
+	Every page refers to the author by the same @id (site URL + "/#person").
+
+	Params:
+	  full  true → the whole profile (job, links, current employers, schools, skills),
+	        built from _config.yml author, _data/contact.yml, experience.yml,
+	        education.yml and skills.yml. Otherwise only @id, name and url.
+{%- endcomment -%}
+{%- assign person_id = site.url | append: "/#person" -%}
+{
+	"@type": "Person",
+	"@id": {{ person_id | jsonify }},
+	"name": {{ site.author.name | jsonify }},
+	"url": {{ "/" | absolute_url | jsonify }}
+	{%- if include.full %},
+	"alternateName": {{ site.title | jsonify }},
+	"jobTitle": {{ site.author.title | jsonify }},
+	"description": {{ site.author.tagline | jsonify }},
+	"email": {{ "mailto:" | append: site.author.email | jsonify }},
+	"sameAs": [
+		{%- assign link_count = 0 -%}
+		{%- for link in site.data.contact -%}
+			{%- assign link_scheme = link.url | slice: 0, 4 -%}
+			{%- if link_scheme == "http" -%}
+				{%- if link_count > 0 %},{% endif %}
+		{{ link.url | jsonify }}
+				{%- assign link_count = link_count | plus: 1 -%}
+			{%- endif -%}
+		{%- endfor %}
+	],
+	"worksFor": [
+		{%- assign work_count = 0 -%}
+		{%- for company in site.data.experience -%}
+			{%- assign is_current = false -%}
+			{%- for role in company.roles -%}
+				{%- if role.end == nil or role.end == "" -%}{%- assign is_current = true -%}{%- endif -%}
+			{%- endfor -%}
+			{%- if is_current -%}
+				{%- if work_count > 0 %},{% endif %}
+		{ "@type": "Organization", "name": {{ company.title | jsonify }}{% if company.url %}, "url": {{ company.url | jsonify }}{% endif %} }
+				{%- assign work_count = work_count | plus: 1 -%}
+			{%- endif -%}
+		{%- endfor %}
+	],
+	"alumniOf": [
+		{%- for school in site.data.education %}
+		{ "@type": "EducationalOrganization", "name": {{ school.title | jsonify }}{% if school.url %}, "url": {{ school.url | jsonify }}{% endif %} }{% unless forloop.last %},{% endunless %}
+		{%- endfor %}
+	],
+	"knowsAbout": [
+		{%- assign skill_count = 0 -%}
+		{%- for group in site.data.skills -%}
+			{%- for skill in group.skills -%}
+				{%- if skill_count > 0 %},{% endif %}
+		{{ skill.title | jsonify }}
+				{%- assign skill_count = skill_count | plus: 1 -%}
+			{%- endfor -%}
+		{%- endfor %}
+	]
+	{%- endif %}
+}
