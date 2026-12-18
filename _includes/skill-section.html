@@ -1,5 +1,5 @@
 {%- comment %}
-	Renders one skill as a card on the /skills/ page: heading, description, and the jobs and projects that use it. Parameters:
+	Renders one skill as a raised card (card.html) on the /skills/ page: heading, description, and the jobs and projects that use it. Parameters:
 	skill         (required) a skill from site.data.skills.
 	show_jobs     (default true) false hides the "Experience" list.
 	show_projects (default true) false hides the "Projects" list.
@@ -66,14 +66,7 @@
 	{%- endif -%}
 {%- endcapture -%}
 {%- assign skill_project_items = skill_project_items | strip -%}
-<section class="skill-section" id="{{ include.skill.id }}"{% if include.order %} style="order: {{ include.order }}"{% endif %}>
-	<div class="skill-section-header">
-		<span class="skill-emoji" aria-hidden="true">{{ include.skill.emoji }}</span>
-		<h3 class="skill-section-title">{{ include.skill.title }}</h3>
-	</div>
-	{%- if include.skill.description and include.skill.description != "" %}
-	<p class="skill-section-descr">{{ include.skill.description }}</p>
-	{%- endif %}
+{%- capture skill_body -%}
 	{%- if skill_job_items != "" %}
 	<h4 class="skill-section-label">Experience</h4>
 	<ul class="chip-list">{{ skill_job_items }}</ul>
@@ -82,4 +75,7 @@
 	<h4 class="skill-section-label">Projects</h4>
 	<ul class="chip-list">{{ skill_project_items }}</ul>
 	{%- endif %}
-</section>
+{%- endcapture -%}
+{%- assign skill_style = nil -%}
+{%- if include.order -%}{%- capture skill_style %}order: {{ include.order }}{% endcapture -%}{%- endif -%}
+{% include card.html tag="section" id=include.skill.id class="skill-section" style=skill_style icon=include.skill.emoji title=include.skill.title text=include.skill.description body=skill_body %}

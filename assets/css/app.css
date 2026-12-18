@@ -75,11 +75,15 @@
 	--radius-md: 12px;          /* images, code blocks, icon tiles */
 	--radius-lg: 20px;          /* cards and heroes */
 	--radius-pill: 999px;       /* chips, pills, badges */
+	--size-icon: 1.5rem;        /* emoji/icon in a tile (skill cards) */
+	--size-icon-lg: 2.5rem;     /* free-standing emoji on large cards */
+	--size-tile: 3rem;          /* square tile behind an icon */
+	--size-logo: 2rem;          /* SNISNI wordmark (logo.html), small */
+	--size-logo-lg: clamp(3.125rem, 12vw, 6.875rem); /* wordmark, large */
 
 	/* Elevation */
-	--shadow-soft: 0 10px 25px -20px var(--color-shadow);     /* pills, bordered cards */
-	--shadow-card: 0 14px 30px -20px var(--color-shadow);     /* project cards */
-	--shadow-raised: 0 20px 30px -15px var(--color-shadow);   /* brand cards, project hero */
+	--shadow-soft: 0 10px 25px -20px var(--color-shadow);     /* pills, raised cards */
+	--shadow-raised: 0 20px 30px -15px var(--color-shadow);   /* filled and banner cards, project hero, card hover */
 
 	/* Space */
 	--space-section: 3rem;      /* between sections of a page */
@@ -246,11 +250,6 @@ main > section + section {
 	color: inherit;
 }
 
-/* Skill emoji (used by skill-section) */
-.skill-emoji {
-	font-size: 1.1rem;
-}
-
 /* Footer */
 .footer {
 	background: linear-gradient(to bottom, var(--color-surface), transparent);
@@ -261,7 +260,7 @@ main > section + section {
 	margin-bottom: 0.75rem;
 }
 
-/* Pills sit on the light footer, so flip the brand-card pill (white-on-translucent)
+/* Pills sit on the light footer, so flip the filled-card pill (white-on-translucent)
    to a readable dark-text variant while keeping the same shape and hover lift. */
 .footer .pill {
 	background: var(--color-surface-raised);
@@ -305,32 +304,195 @@ main > section + section {
 	margin-top: 0.75rem;
 }
 
-/* Site header (shared wordmark) */
+/* Site header (header.html) — one variant everywhere: logo on the left,
+   navigation on the right. */
 .site-header {
-	text-align: center;
-	padding-bottom: 1rem;
+	padding: 1.5rem 0 0.5rem;
 }
 
-.site-title {
+.site-header-inner {
+	position: relative; /* anchors the collapsed menu panel to the content width */
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 2rem;
+}
+
+/* Logo (logo.html) — the SNISNI wordmark */
+.logo {
 	display: inline-block;
 	font-family: var(--font-display);
+	font-size: var(--size-logo);
 	font-weight: normal;
 	line-height: 1.1;
 	color: var(--color-text) !important;
 }
 
-.site-header--large .site-title {
-	font-size: clamp(50px, 12vw, 110px);
+.logo.is-large {
+	font-size: var(--size-logo-lg);
 }
 
-.site-header--small .site-title {
-	font-size: 32px;
+/* Site navigation (site-nav.html): a row of links, or, when they don't fit,
+   a Menu button that opens them as a panel under the header. */
+.site-nav {
+	--nav-pad-x: 0.85rem;
+	flex: 0 1 auto;
+	min-width: 0;
 }
 
-.site-subtitle {
-	margin-top: 0.5rem;
-	color: var(--color-text-muted);
+.site-nav-toggle,
+.site-nav-button {
+	display: none;
+}
+
+.site-nav-list {
+	display: flex;
+	flex-wrap: nowrap; /* one row or the Menu button, never two rows */
+	gap: 0.25rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.site-nav-link {
+	display: block;
+	padding: 0.4rem var(--nav-pad-x);
+	border-radius: var(--radius-pill);
 	font-weight: 600;
+	white-space: nowrap;
+	color: var(--color-text-muted) !important;
+	transition:
+		color var(--ease),
+		background var(--ease);
+}
+
+.site-nav-link:hover,
+.site-nav-link:focus-visible {
+	color: var(--color-link) !important;
+}
+
+.site-nav-link.is-active {
+	color: var(--color-text) !important;
+	background: var(--color-surface);
+}
+
+/* Collapsed navigation: site-nav.html's script adds .is-collapsed whenever
+   the links don't fit on one row beside the logo, at any screen width. */
+/* The checkbox stays focusable for keyboards but is visually hidden;
+   the label is the button people see and tap. */
+.site-nav.is-collapsed .site-nav-toggle {
+	display: block;
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.site-nav.is-collapsed .site-nav-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2.75rem; /* comfortable tap target */
+	padding: 0 1rem;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-pill);
+	font-weight: 600;
+	color: var(--color-text);
+	cursor: pointer;
+	user-select: none;
+	transition: border-color var(--ease), color var(--ease);
+}
+
+.site-nav.is-collapsed .site-nav-toggle:focus-visible + .site-nav-button {
+	outline: 2px solid var(--color-link);
+	outline-offset: 2px;
+}
+
+.site-nav.is-collapsed .site-nav-toggle:checked + .site-nav-button {
+	border-color: var(--color-link);
+	color: var(--color-link);
+}
+
+/* Three bars that turn into an × when open */
+.site-nav.is-collapsed .site-nav-icon,
+.site-nav.is-collapsed .site-nav-icon::before,
+.site-nav.is-collapsed .site-nav-icon::after {
+	display: block;
+	width: 1rem;
+	height: 2px;
+	border-radius: var(--radius-pill);
+	background: currentColor;
+	transition: transform var(--ease), background var(--ease);
+}
+
+.site-nav.is-collapsed .site-nav-icon {
+	position: relative;
+}
+
+.site-nav.is-collapsed .site-nav-icon::before,
+.site-nav.is-collapsed .site-nav-icon::after {
+	content: "";
+	position: absolute;
+	left: 0;
+}
+
+.site-nav.is-collapsed .site-nav-icon::before {
+	transform: translateY(-5px);
+}
+
+.site-nav.is-collapsed .site-nav-icon::after {
+	transform: translateY(5px);
+}
+
+.site-nav.is-collapsed .site-nav-toggle:checked + .site-nav-button .site-nav-icon {
+	background: transparent;
+}
+
+.site-nav.is-collapsed .site-nav-toggle:checked + .site-nav-button .site-nav-icon::before {
+	transform: rotate(45deg);
+}
+
+.site-nav.is-collapsed .site-nav-toggle:checked + .site-nav-button .site-nav-icon::after {
+	transform: rotate(-45deg);
+}
+
+/* The panel: full-width under the header, over the page */
+.site-nav.is-collapsed .site-nav-list {
+	display: none;
+	position: absolute;
+	z-index: 10;
+	top: 100%;
+	left: 1.5rem;
+	right: 1.5rem;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 0.5rem;
+	background: var(--color-surface-raised);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-raised);
+}
+
+.site-nav.is-collapsed .site-nav-toggle:checked ~ .site-nav-list {
+	display: flex;
+}
+
+.site-nav.is-collapsed .site-nav-link {
+	padding: 0.75rem 1rem;
+	border-radius: var(--radius-md);
+}
+
+/* Without JavaScript nothing collapses, so on small screens the links drop
+   under the logo and wrap rather than run off the edge. */
+@media screen and (max-width: 768px) {
+	html:not(.js) .site-header-inner {
+		flex-wrap: wrap;
+	}
+
+	html:not(.js) .site-nav-list {
+		flex-wrap: wrap;
+	}
 }
 
 /* Home introduction (content lives in _includes/intro.md) */
@@ -339,68 +501,250 @@ main > section + section {
 	color: var(--color-text);
 }
 
-/* Branded section cards */
-.brand-card {
+/* Card (card.html) — the one card shape. The base owns radius, padding,
+   surface, border, shadow, hover lift and the :target highlight; variants
+   change the surface, sizes change padding and title size. Specializations
+   (brand-card, skill-section, project-card) only add what is theirs. */
+.card {
+	--card-pad: 1.5rem;
+	position: relative;
 	display: flex;
 	flex-direction: column;
-	height: 100%;
+	min-width: 0;
+	border: 1px solid transparent;
 	border-radius: var(--radius-lg);
-	padding: 2rem;
-	box-shadow: var(--shadow-raised);
-	color: var(--color-on-fill);
+	color: var(--color-text);
 	overflow: hidden;
+	scroll-margin-top: 1.5rem; /* breathing room when reached via #id */
+	transition:
+		border-color var(--ease),
+		box-shadow var(--ease),
+		transform var(--ease);
 }
 
-.brand-card .eyebrow {
+.card.is-raised {
+	background: var(--color-surface-raised);
+	border-color: var(--color-border);
+	box-shadow: var(--shadow-soft);
+}
+
+.card.is-outline {
+	border-color: var(--color-border);
+}
+
+.card.is-filled {
+	background: var(--card-fill, var(--brand, var(--hue-neutral)));
+	color: var(--color-on-fill);
+	box-shadow: var(--shadow-raised);
+}
+
+/* Banner: the image under a tint of the thing's own --brand */
+.card.is-banner {
+	background-color: var(--brand, var(--hue-neutral));
+	background-image:
+		linear-gradient(
+			135deg,
+			color-mix(in srgb, var(--brand, var(--hue-neutral)) 60%, transparent),
+			color-mix(in srgb, var(--brand, var(--hue-neutral)) 38%, transparent)
+		),
+		var(--banner);
+	background-size: cover;
+	background-position: center;
+}
+
+.card.is-plain {
+	--card-pad: 0;
+	border: 0;
+	border-radius: 0;
+	overflow: visible;
+}
+
+.card.is-compact {
+	--card-pad: 1.25rem;
+}
+
+.card.is-large {
+	--card-pad: 2rem;
+}
+
+.card.is-lift:hover {
+	transform: var(--lift);
+	box-shadow: var(--shadow-raised);
+}
+
+/* Arriving from a link to the card's id highlights it */
+.card:target {
+	border-color: var(--color-link);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 20%, transparent);
+}
+
+.card-media {
+	display: block;
+}
+
+.card-media img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.card.is-plain .card-media img {
+	border-radius: var(--radius-md);
+	margin-bottom: 0.75rem;
+}
+
+.card-content {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding: var(--card-pad);
+}
+
+.card-content > :last-child {
+	margin-bottom: 0;
+}
+
+.card-head {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+	margin-bottom: 0.75rem;
+}
+
+.card.is-icon-top .card-head {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.75rem;
+	margin-bottom: 0.5rem;
+}
+
+.card.is-plain .card-head {
+	margin-bottom: 0.25rem;
+}
+
+.card-heading {
+	min-width: 0;
+}
+
+.card-icon {
+	flex: none;
+	font-size: var(--size-icon-lg);
+	line-height: 1;
+}
+
+.card-icon.is-tile {
+	display: grid;
+	place-items: center;
+	width: var(--size-tile);
+	height: var(--size-tile);
+	border-radius: var(--radius-md);
+	background: var(--color-surface);
+	font-size: var(--size-icon);
+	object-fit: contain;
+}
+
+.card-eyebrow {
 	font-family: var(--font-mono);
 	font-size: var(--text-label);
 	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
-	opacity: 0.85;
-	margin-bottom: 0.5rem;
+	color: var(--color-text-muted);
+	margin: 0 0 0.5rem;
 }
 
-.brand-card .card-title {
+.card.is-filled .card-eyebrow {
+	color: inherit;
+	opacity: 0.85;
+}
+
+.card-title {
 	font-family: var(--font-body);
+	font-size: var(--text-title);
+	font-weight: var(--weight-title);
+	line-height: 1.2;
+	color: inherit;
+	margin: 0;
+}
+
+.card.is-large .card-title {
 	font-size: var(--text-heading);
 	font-weight: var(--weight-heading);
-	color: var(--color-on-fill);
-	margin: 0 0 0.5rem;
 	line-height: 1.125;
 }
 
-.brand-card .card-emoji {
-	font-size: 2.5rem;
-	line-height: 1;
-	margin-bottom: 0.75rem;
+.card-title a {
+	color: inherit !important;
 }
 
-.brand-card p {
-	margin: 0 0 1.5rem;
+.card-title a:hover,
+.card-title a:focus-visible {
+	color: var(--color-link) !important;
+}
+
+.card.is-filled .card-title a:hover {
+	color: inherit !important;
+	opacity: 0.85;
+}
+
+.card-meta {
+	margin: 0 0 0.5rem;
+}
+
+.card-meta > * {
+	margin: 0;
+}
+
+.card-text {
+	margin: 0 0 1rem;
+}
+
+.card.is-filled .card-text {
 	opacity: 0.95;
 }
 
-.brand-card .card-body {
-	flex: 1 1 auto;
+.card-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin-top: auto;
+	padding-top: 0.5rem;
 }
 
-/* Variant = content hue (_data/extras.yml, career.yml `variant`) */
-.brand-card.is-neutral {
-	--card-hue: var(--hue-neutral);
-	background-image: var(--gradient-neutral);
+/* A filled card's solid pill takes the card's hue as its text color */
+.card.is-filled .pill.is-solid {
+	background: var(--color-on-fill);
+	color: var(--card-hue, var(--brand, var(--hue-neutral))) !important;
+	border-color: var(--color-on-fill);
 }
 
-.brand-card.is-orange {
-	--card-hue: var(--hue-orange);
-	background-image: var(--gradient-orange);
+@media screen and (max-width: 768px) {
+	.card {
+		--card-pad: 1.25rem;
+	}
+
+	.card.is-large {
+		--card-pad: 1.5rem;
+	}
+
+	.card.is-unwrap-mobile {
+		--card-pad: 0;
+		background: none;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		overflow: visible;
+	}
 }
 
-.brand-card.is-blue {
-	--card-hue: var(--hue-blue);
-	background-image: var(--gradient-blue);
+/* Brand card (brand-card.html): filled cards side by side in .columns */
+.brand-card {
+	height: 100%;
 }
 
-/* Pill button used inside brand cards */
+/* Pill button — white-on-translucent, for filled cards */
 .pill {
 	display: inline-flex;
 	align-items: center;
@@ -419,12 +763,6 @@ main > section + section {
 .pill:hover {
 	background: color-mix(in srgb, var(--color-on-fill) 30%, transparent);
 	transform: var(--lift);
-}
-
-.brand-card .pill.is-solid {
-	background: var(--color-on-fill);
-	color: var(--card-hue, var(--hue-neutral)) !important;
-	border-color: var(--color-on-fill);
 }
 
 /* Pill variants for light backgrounds (project cards), driven by --brand.
@@ -713,20 +1051,14 @@ main > section + section {
 /* --brand is the project's brand_color, set inline; components fall back to
    the neutral hue (fills) or muted text when a project has none. */
 .project-card {
-	position: relative;
-	display: flex;
 	min-height: 280px;
-	border-radius: var(--radius-lg);
-	overflow: hidden;
-	box-shadow: var(--shadow-card);
 }
 
-.project-card.has-no-banner {
-	background: var(--color-surface);
+/* No banner and no color: a raised card with a stripe in the muted color */
+.project-card.is-raised {
 	border-left: 5px solid var(--brand, var(--color-text-muted));
 }
 
-.project-card.has-banner,
 .project-hero.has-banner {
 	background-color: var(--brand, var(--hue-neutral));
 	background-image:
@@ -743,7 +1075,6 @@ main > section + section {
 
 
 /* No banner but a brand color: fill with the brand color */
-.project-card.has-brand-bg,
 .project-hero.has-brand-bg {
 	background: var(--brand, var(--hue-neutral));
 	color: var(--color-on-fill);
@@ -1174,12 +1505,6 @@ a.tag:focus-visible {
 	list-style: none;
 }
 
-.post-item + .post-item {
-	margin-top: 2rem;
-	padding-top: 2rem;
-	border-top: 1px solid var(--color-divider);
-}
-
 /* Article-list page: 2-column card grid */
 .post-grid {
 	display: grid;
@@ -1188,37 +1513,10 @@ a.tag:focus-visible {
 	max-width: none;
 }
 
-.post-grid .post-item + .post-item {
-	margin-top: 0;
-	padding-top: 0;
-	border-top: 0;
-}
-
 @media screen and (max-width: 768px) {
 	.post-grid {
 		grid-template-columns: 1fr;
 	}
-}
-
-.post-item-teaser {
-	display: block;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 16 / 9;
-	object-fit: cover;
-	border-radius: var(--radius-md);
-	margin-bottom: 0.75rem;
-}
-
-.post-item-title {
-	font-size: var(--text-title);
-	font-weight: var(--weight-title);
-	color: var(--color-text) !important;
-}
-
-.post-item-excerpt {
-	margin-top: 0.5rem;
-	color: var(--color-text);
 }
 
 /* Syntax highlighting — Rouge base16.dark; .content pre owns the container box */
@@ -1323,56 +1621,6 @@ a.tag:focus-visible {
 	min-width: 0;
 }
 
-.skill-section {
-	padding: 1.5rem;
-	background: var(--color-surface-raised);
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius-lg);
-	box-shadow: var(--shadow-soft);
-	scroll-margin-top: 1.5rem; /* breathing room when reached via a chip */
-	transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-/* Arriving from a skill chip (/skills/#id) highlights the card. */
-.skill-section:target {
-	border-color: var(--color-link);
-	box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 20%, transparent);
-}
-
-.skill-section-header {
-	display: flex;
-	align-items: center;
-	gap: 0.85rem;
-	margin-bottom: 0.75rem;
-}
-
-.skill-section-header .skill-emoji {
-	flex: none;
-	display: grid;
-	place-items: center;
-	width: 3rem;
-	height: 3rem;
-	border-radius: var(--radius-md);
-	background: var(--color-surface);
-	font-size: 1.5rem;
-	line-height: 1;
-}
-
-.skill-section-title {
-	font-family: var(--font-body);
-	font-size: var(--text-title);
-	font-weight: var(--weight-title);
-	line-height: 1.2;
-	color: var(--color-text);
-	margin: 0;
-}
-
-.skill-section-descr {
-	margin: 0 0 1rem;
-	color: var(--color-text-muted);
-	font-size: var(--text-small);
-}
-
 .skill-section-label {
 	font-family: var(--font-mono);
 	font-size: var(--text-label);
@@ -1383,7 +1631,14 @@ a.tag:focus-visible {
 	margin: 1rem 0 0.5rem;
 }
 
-.skill-section-descr + .skill-section-label {
+/* Skill card (skill-section.html): a raised card whose description is small
+   and muted, followed by labelled chip lists */
+.skill-section .card-text {
+	color: var(--color-text-muted);
+	font-size: var(--text-small);
+}
+
+.skill-section .card-body > .skill-section-label:first-child {
 	margin-top: 0;
 }
 
@@ -1409,15 +1664,12 @@ a.tag:focus-visible {
 	.skill-grid {
 		display: flex;
 		flex-direction: column;
+		align-items: stretch; /* full-width cards, not sized to their content */
 		gap: 1rem;
 	}
 
 	.skill-grid-column {
 		display: contents;
-	}
-
-	.skill-section {
-		padding: 1.25rem;
 	}
 }
 
@@ -1428,11 +1680,11 @@ ul:has(> .chip-more .chip-more-toggle:not(:checked)) > .is-extra {
 	display: none;
 }
 
-.skill-section:target .is-extra {
+.card:target .is-extra {
 	display: list-item !important;
 }
 
-.skill-section:target .chip-more {
+.card:target .chip-more {
 	display: none;
 }
 

@@ -1,0 +1,16 @@
+{%- comment %}
+	The SNISNI wordmark, the site's identity. Parameters (all optional):
+	size   "small" (default, header) | "large" (hero-sized)
+	href   where it links (default: the homepage); link=false renders plain text
+	class  extra classes
+	On the page it links to, the link is marked aria-current="page".
+{% endcomment -%}
+{%- assign logo_size = include.size | default: "small" -%}
+{%- assign logo_href = include.href | default: "/" -%}
+{%- assign logo_url = logo_href | relative_url -%}
+{%- capture logo_class %}logo is-{{ logo_size }}{% if include.class %} {{ include.class }}{% endif %}{% endcapture -%}
+{%- if include.link == false -%}
+<span class="{{ logo_class }}">{{ site.title }}</span>
+{%- else -%}
+<a class="{{ logo_class }}" href="{{ logo_url }}"{% if page.url == logo_href %} aria-current="page"{% endif %}>{{ site.title }}</a>
+{%- endif -%}

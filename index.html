@@ -2,11 +2,10 @@
 layout: default
 home: true
 ---
+{%- capture intro -%}{%- include intro.md -%}{%- endcapture -%}
+{%- capture intro_body -%}<div class="intro content">{{ intro | markdownify }}</div>{%- endcapture -%}
 <section>
-	<div class="intro content">
-		{%- capture intro -%}{%- include intro.md -%}{%- endcapture -%}
-		{{ intro | markdownify }}
-	</div>
+	{% include card.html tag="div" variant="outline" size="large" unwrap_mobile=true title=site.author.tagline level=1 body=intro_body %}
 </section>
 
 <section>

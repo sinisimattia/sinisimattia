@@ -1,6 +1,10 @@
-<header class="section container site-header site-header--{{ include.size | default: 'large' }}">
-	<a href="{{ '/' | relative_url }}" class="site-title">{{ site.title }}</a>
-	{%- if page.home %}
-	<p class="site-subtitle">{{ site.author.tagline }}</p>
-	{%- endif %}
+{%- comment %}
+	The one site header on every page: the logo (logo.html, links home) and the
+	site navigation (site-nav.html), which lists top-level pages automatically.
+{% endcomment -%}
+<header class="site-header">
+	<div class="container site-header-inner">
+		{% include logo.html %}
+		{% include site-nav.html %}
+	</div>
 </header>

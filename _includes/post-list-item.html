@@ -1,21 +1,24 @@
 {%- comment -%}
-Single card component used by both the blog list and the "Further reading" section.
-Pass post=<post> for an internal article, or link=<hash> for an external link.
+	A blog teaser as a plain card (no surface), used by the blog list and the
+	"Further reading" section. Renders an <li>, so place it in a list.
+	Pass post=<post> for an internal article, or link=<hash> (url, title, image,
+	description) for an external link, which opens in a new tab.
 {%- endcomment -%}
 {%- if include.link -%}
-	{%- assign url = include.link.url -%}
-	{%- assign title = include.link.title -%}
-	{%- assign teaser = include.link.image -%}
-	{%- assign description = include.link.description -%}
+	{%- assign post_item_url = include.link.url -%}
+	{%- assign post_item_title = include.link.title -%}
+	{%- assign post_item_label = include.link.title | append: " ↗" -%}
+	{%- assign post_item_image = include.link.image -%}
+	{%- assign post_item_text = include.link.description -%}
+	{%- assign post_item_external = true -%}
+	{%- capture post_item_meta %}<p class="post-meta">{{ include.link.url | split: '//' | last | split: '/' | first }}</p>{% endcapture -%}
 {%- else -%}
-	{%- assign url = include.post.url -%}
-	{%- assign title = include.post.title -%}
-	{%- assign teaser = include.post.header.teaser -%}
-	{%- assign description = include.post.description -%}
+	{%- assign post_item_url = include.post.url -%}
+	{%- assign post_item_title = include.post.title -%}
+	{%- assign post_item_label = include.post.title -%}
+	{%- assign post_item_image = include.post.header.teaser -%}
+	{%- assign post_item_text = include.post.description -%}
+	{%- assign post_item_external = false -%}
+	{%- capture post_item_meta %}{% include post-meta.html post=include.post %}{% endcapture -%}
 {%- endif -%}
-<li class="post-item">
-	{% if teaser %}<a href="{{ url }}"{% if include.link %} target="_blank" rel="noopener"{% endif %}><img class="post-item-teaser" src="{{ teaser }}" alt="{{ title }}" width="1600" height="900" loading="lazy" decoding="async"></a>{% endif %}
-	<a class="post-item-title" href="{{ url }}"{% if include.link %} target="_blank" rel="noopener"{% endif %}>{{ title }}{% if include.link %} ↗{% endif %}</a>
-	{% if include.link %}<p class="post-meta">{{ url | split: '//' | last | split: '/' | first }}</p>{% else %}{% include post-meta.html post=include.post %}{% endif %}
-	{% if description %}<p class="post-item-excerpt">{{ description }}</p>{% endif %}
-</li>
+{% include card.html tag="li" variant="plain" media=post_item_image media_alt=post_item_title href=post_item_url external=post_item_external title=post_item_label meta=post_item_meta text=post_item_text %}
