@@ -5,7 +5,8 @@
 	class  extra classes
 	On the page it links to, the link is marked aria-current="page".
 {% endcomment -%}
-{%- assign logo_size = include.size | default: "small" -%}
+{%- comment %} include["size"], not include.size: that is the parameter count {% endcomment -%}
+{%- assign logo_size = include["size"] | default: "small" -%}
 {%- assign logo_href = include.href | default: "/" -%}
 {%- assign logo_url = logo_href | relative_url -%}
 {%- capture logo_class %}logo is-{{ logo_size }}{% if include.class %} {{ include.class }}{% endif %}{% endcapture -%}
