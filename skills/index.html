@@ -23,11 +23,7 @@ header_size: small  # "small" or "large"; overrides the layout default in _layou
 			<h2 class="project-group-title">{{ group.title }}</h2>
 			<span class="project-group-count">{{ group.skills.size }} {% if group.skills.size == 1 %}skill{% else %}skills{% endif %}</span>
 		</header>
-		<div class="skill-grid">
-			{%- for skill in group.skills %}
-			{% include skill-section.html skill=skill %}
-			{%- endfor %}
-		</div>
+		{% include skill-grid.html skills=group.skills %}
 	</div>
 	{%- endfor %}
 </section>

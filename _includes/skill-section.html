@@ -3,8 +3,14 @@
 	skill         (required) a skill from site.data.skills.
 	show_jobs     (default true) false hides the "Experience" list.
 	show_projects (default true) false hides the "Projects" list.
-	A list with no matches is omitted together with its sub-heading.
+	jobs_limit     (default 4) jobs shown before the rest fold behind a "+N more" chip.
+	projects_limit (default 6) the same for projects.
+	order          (optional) CSS `order` for the card (skill-grid.html restores data order on mobile).
+	A list with no matches is omitted together with its sub-heading. A list only
+	folds when at least two chips would be hidden (never "+1 more").
 {% endcomment -%}
+{%- assign jobs_limit = include.jobs_limit | default: 4 | plus: 0 -%}
+{%- assign projects_limit = include.projects_limit | default: 6 | plus: 0 -%}
 {%- assign show_jobs = true -%}
 {%- if include.show_jobs == false or include.show_jobs == "false" -%}{%- assign show_jobs = false -%}{%- endif -%}
 {%- assign show_projects = true -%}
@@ -12,6 +18,18 @@
 {%- capture skill_job_items -%}
 	{%- if show_jobs -%}
 		{%- include experience-index.html -%}
+		{%- assign skill_job_total = 0 -%}
+		{%- for skill_job_key in xp_role_keys -%}
+			{%- assign skill_job_parts = skill_job_key | split: "|" -%}
+			{%- assign skill_job_ci = skill_job_parts[1] | plus: 0 -%}
+			{%- assign skill_job_ri = skill_job_parts[2] | plus: 0 -%}
+			{%- assign skill_job_role = site.data.experience[skill_job_ci].roles[skill_job_ri] -%}
+			{%- if include.skill.jobs contains skill_job_role.id -%}{%- assign skill_job_total = skill_job_total | plus: 1 -%}{%- endif -%}
+		{%- endfor -%}
+		{%- assign skill_job_fold = false -%}
+		{%- assign skill_job_hidden = skill_job_total | minus: jobs_limit -%}
+		{%- if skill_job_hidden > 1 -%}{%- assign skill_job_fold = true -%}{%- endif -%}
+		{%- assign skill_job_count = 0 -%}
 		{%- for skill_job_key in xp_role_keys -%}
 			{%- assign skill_job_parts = skill_job_key | split: "|" -%}
 			{%- assign skill_job_ci = skill_job_parts[1] | plus: 0 -%}
@@ -19,24 +37,36 @@
 			{%- assign skill_job_company = site.data.experience[skill_job_ci] -%}
 			{%- assign skill_job_role = skill_job_company.roles[skill_job_ri] -%}
 			{%- if include.skill.jobs contains skill_job_role.id -%}
-				<li>{% include experience-chip.html company=skill_job_company role=skill_job_role %}</li>
+				{%- assign skill_job_count = skill_job_count | plus: 1 -%}
+				<li{% if skill_job_fold and skill_job_count > jobs_limit %} class="is-extra"{% endif %}>{% include experience-chip.html company=skill_job_company role=skill_job_role %}</li>
 			{%- endif -%}
 		{%- endfor -%}
+		{%- if skill_job_fold -%}{% include chip-more.html count=skill_job_hidden noun="jobs" %}{%- endif -%}
 	{%- endif -%}
 {%- endcapture -%}
 {%- assign skill_job_items = skill_job_items | strip -%}
 {%- capture skill_project_items -%}
 	{%- if show_projects -%}
 		{%- assign skill_projects_sorted = site.projects | sort_natural: "title" -%}
+		{%- assign skill_project_total = 0 -%}
+		{%- for project in skill_projects_sorted -%}
+			{%- if include.skill.projects contains project.slug -%}{%- assign skill_project_total = skill_project_total | plus: 1 -%}{%- endif -%}
+		{%- endfor -%}
+		{%- assign skill_project_fold = false -%}
+		{%- assign skill_project_hidden = skill_project_total | minus: projects_limit -%}
+		{%- if skill_project_hidden > 1 -%}{%- assign skill_project_fold = true -%}{%- endif -%}
+		{%- assign skill_project_count = 0 -%}
 		{%- for project in skill_projects_sorted -%}
 			{%- if include.skill.projects contains project.slug -%}
-				<li>{% include project-chip.html project=project %}</li>
+				{%- assign skill_project_count = skill_project_count | plus: 1 -%}
+				<li{% if skill_project_fold and skill_project_count > projects_limit %} class="is-extra"{% endif %}>{% include project-chip.html project=project %}</li>
 			{%- endif -%}
 		{%- endfor -%}
+		{%- if skill_project_fold -%}{% include chip-more.html count=skill_project_hidden noun="projects" %}{%- endif -%}
 	{%- endif -%}
 {%- endcapture -%}
 {%- assign skill_project_items = skill_project_items | strip -%}
-<section class="skill-section" id="{{ include.skill.id }}">
+<section class="skill-section" id="{{ include.skill.id }}"{% if include.order %} style="order: {{ include.order }}"{% endif %}>
 	<div class="skill-section-header">
 		<span class="skill-emoji" aria-hidden="true">{{ include.skill.emoji }}</span>
 		<h3 class="skill-section-title">{{ include.skill.title }}</h3>
