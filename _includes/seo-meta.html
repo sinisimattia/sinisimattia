@@ -5,7 +5,8 @@
 
 	Sets these variables for the rest of <head> (structured-data.html reads them):
 	  seo_title        page title as shown in social cards
-	  seo_description  page.description, else the excerpt, else site.description
+	  seo_description  page.seo_description (search and social only, not shown on the page),
+	                   else page.description, else the excerpt, else site.description
 	  seo_url          absolute canonical URL
 	  seo_image        absolute image URL: page.image, else header.image, else the site preview
 	  seo_is_post      true on blog posts
@@ -16,7 +17,7 @@
 	{%- assign seo_title = page.title | default: site.title -%}
 {%- endif -%}
 
-{%- assign seo_description = page.description | strip -%}
+{%- assign seo_description = page.seo_description | default: page.description | strip -%}
 {%- if seo_description == "" and page.excerpt -%}
 	{%- assign seo_description = page.excerpt | strip_html | normalize_whitespace | truncate: 160 -%}
 {%- endif -%}
