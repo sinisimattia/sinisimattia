@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<article class="article project-page" style="--brand: {{ page.brand_color | default: 'var(--color-brand)' }}">
+<article class="article project-page"{% if page.brand_color %} style="--brand: {{ page.brand_color }}"{% endif %}>
 	<header class="project-hero{% if page.banner %} has-banner is-filled{% elsif page.brand_color %} has-brand-bg is-filled{% endif %}"{% if page.banner %} style="--banner: url('{{ page.banner }}')"{% endif %}>
 		<div class="project-hero-inner">
 			<div class="project-hero-heading">
@@ -13,7 +13,7 @@ layout: default
 			<p class="project-meta">
 				{% if page.category %}<span class="project-category">{{ page.category }}</span>{% endif %}
 				{% if page.status %}<span class="project-status is-{{ page.status }}">{{ page.status }}</span>{% endif %}
-				{% for tag in page.tags %}<span class="project-tag">{{ tag }}</span>{% endfor %}
+				{% for tag in page.tags %}{% include tag.html label=tag variant="brand" %}{% endfor %}
 			</p>
 			{% endif %}
 			{% include skill-chips.html project_slug=page.slug %}
@@ -50,5 +50,6 @@ layout: default
 		</div>
 	</header>
 	<div class="content article-body">{{ content }}</div>
-	<p class="article-back"><a href="{{ '/projects' | relative_url }}">← All projects</a></p>
+	{%- assign back_href = '/projects/' | relative_url %}
+	{% include more-link.html href=back_href label="All projects" back=true %}
 </article>

@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Experience"
+nav_order: 3  # position in the site navigation (_includes/site-nav.html)
 description: "Where I've worked, newest first."
-header_size: small  # "small" or "large"; overrides the layout default in _layouts/default.html
 ---
 <section>
 	{%- include experience-index.html %}
@@ -19,13 +19,10 @@ header_size: small  # "small" or "large"; overrides the layout default in _layou
 		{%- if is_main %}{% assign main_keys = main_keys | push: ci %}{% else %}{% assign short_keys = short_keys | push: ci %}{% endif %}
 	{%- endfor %}
 
-	<header class="projects-header">
-		<h1 class="title">Experience</h1>
-		<p class="projects-lede">{{ page.description }}</p>
-	</header>
+	{% include page-header.html title=page.title lede=page.description %}
 
-	<section class="experience-group">
-		<h2 class="project-group-title">Main roles</h2>
+	<section class="page-section" id="main-roles">
+		{% include section-header.html title="Main roles" count=main_keys.size noun="company" nouns="companies" %}
 		<ol class="experience-list">
 			{%- for ci in main_keys %}
 			{%- assign company = site.data.experience[ci] %}
@@ -34,8 +31,8 @@ header_size: small  # "small" or "large"; overrides the layout default in _layou
 		</ol>
 	</section>
 
-	<section class="experience-group">
-		<h2 class="project-group-title">Freelance &amp; short engagements</h2>
+	<section class="page-section" id="freelance">
+		{% include section-header.html title="Freelance &amp; short engagements" count=short_keys.size noun="client" %}
 		<ul class="experience-list is-compact">
 			{%- for ci in short_keys %}
 			{%- assign company = site.data.experience[ci] %}
@@ -46,8 +43,8 @@ header_size: small  # "small" or "large"; overrides the layout default in _layou
 
 	{%- assign schools = site.data.education | sort: "start" | reverse %}
 	{%- if schools.size > 0 %}
-	<section class="experience-group" id="education">
-		<h2 class="project-group-title">Education</h2>
+	<section class="page-section" id="education">
+		{% include section-header.html title="Education" count=schools.size noun="school" %}
 		<ul class="experience-list is-compact">
 			{%- for school in schools %}
 			{% include education-item.html school=school %}
@@ -57,9 +54,9 @@ header_size: small  # "small" or "large"; overrides the layout default in _layou
 	{%- endif %}
 
 	{%- if site.data.languages.size > 0 %}
-	<section class="experience-group" id="languages">
-		<h2 class="project-group-title">Languages</h2>
-		<ul class="skill-section-list">
+	<section class="page-section" id="languages">
+		{% include section-header.html title="Languages" count=site.data.languages.size noun="language" %}
+		<ul class="chip-list">
 			{%- for language in site.data.languages %}
 			<li>{% include entity-chip.html title=language.title meta=language.level emoji=language.emoji %}</li>
 			{%- endfor %}

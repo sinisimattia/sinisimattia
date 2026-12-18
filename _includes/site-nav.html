@@ -1,0 +1,58 @@
+{%- comment %}
+	Site navigation, built from the site's top-level pages, so a new page shows
+	up here without editing this file. A page is listed when it:
+	  - lives one level deep (its URL looks like /something/),
+	  - has a `title`, and
+	  - doesn't set `nav: false` in its front matter.
+	When the links don't fit on one row beside the logo, at any width, a small
+	script folds them behind a Menu button (.is-collapsed in the CSS).
+	Order: pages with `nav_order` first (lowest number first), then the rest A–Z
+	by title. The link for the current page, or any page under it (a post under
+	/blog/), is marked active.
+{% endcomment -%}
+{%- assign nav_candidates = site.pages | where_exp: "p", "p.title" | where_exp: "p", "p.nav != false" -%}
+{%- assign nav_top = "" | split: "" -%}
+{%- for p in nav_candidates -%}
+	{%- assign nav_parts = p.url | split: "/" -%}
+	{%- assign nav_last = p.url | slice: -1, 1 -%}
+	{%- if nav_parts.size == 2 and nav_last == "/" -%}{%- assign nav_top = nav_top | push: p -%}{%- endif -%}
+{%- endfor -%}
+{%- assign nav_ordered = nav_top | where_exp: "p", "p.nav_order" | sort: "nav_order" -%}
+{%- assign nav_rest = nav_top | where_exp: "p", "p.nav_order == nil" | sort_natural: "title" -%}
+{%- assign nav_pages = nav_ordered | concat: nav_rest -%}
+{%- if nav_pages.size > 0 %}
+<nav class="site-nav" aria-label="Main">
+	{%- comment %} The Menu button is a checkbox and label, so once collapsed it
+	opens and closes without JavaScript; it's hidden while the links fit. {% endcomment %}
+	<input class="site-nav-toggle" type="checkbox" id="site-nav-toggle" aria-controls="site-nav-list">
+	<label class="site-nav-button" for="site-nav-toggle">
+		<span class="site-nav-icon" aria-hidden="true"></span>
+		<span>Menu</span>
+	</label>
+	<ul class="site-nav-list" id="site-nav-list">
+		{%- for p in nav_pages %}
+		{%- assign nav_url = p.url | relative_url %}
+		{%- assign nav_prefix = page.url | slice: 0, p.url.size %}
+		<li><a class="site-nav-link{% if nav_prefix == p.url %} is-active{% endif %}" href="{{ nav_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.nav_title | default: p.title }}</a></li>
+		{%- endfor %}
+	</ul>
+</nav>
+<script>
+	/* Collapse the nav into the Menu button whenever its links don't fit on one
+	   row. Measured with the row expanded, so it reopens when space comes back. */
+	(function () {
+		document.documentElement.classList.add("js");
+		var nav = document.querySelector(".site-nav");
+		var list = nav && nav.querySelector(".site-nav-list");
+		if (!list) return;
+		function update() {
+			nav.classList.remove("is-collapsed");
+			if (list.scrollWidth > nav.clientWidth + 1) nav.classList.add("is-collapsed");
+		}
+		update();
+		if ("ResizeObserver" in window) new ResizeObserver(update).observe(nav.parentElement);
+		else window.addEventListener("resize", update);
+		if (document.fonts) document.fonts.ready.then(update);
+	})();
+</script>
+{%- endif %}

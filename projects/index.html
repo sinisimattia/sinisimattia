@@ -1,8 +1,8 @@
 ---
 layout: default
 title: "Projects"
+nav_order: 1  # position in the site navigation (_includes/site-nav.html)
 description: "Things I've built for clients, for myself, and a few just for fun — some of them are even finished."
-header_size: small  # "small" or "large"; overrides the layout default in _layouts/default.html
 ---
 <section>
 	{%- comment %}Order by status (planned → active → deprecated), alphabetical within each group.{% endcomment %}
@@ -14,29 +14,24 @@ header_size: small  # "small" or "large"; overrides the layout default in _layou
 	{%- comment %}Group by category; group_by keeps first-appearance order, so both the groups and the projects within them follow the status order above.{% endcomment %}
 	{%- assign groups = projects | group_by: "category" %}
 
-	<header class="projects-header">
-		<h1 class="title">Projects</h1>
-		{%- if page.description %}
-		<p class="projects-lede">{{ page.description }}</p>
-		{%- endif %}
-		<nav class="projects-jump" aria-label="Project categories">
-			{%- for group in groups %}
-			<a class="projects-jump-link" href="#{{ group.name | slugify }}">{{ group.name | capitalize }} <span class="projects-jump-count">{{ group.size }}</span></a>
-			{%- endfor %}
-		</nav>
-	</header>
+	{%- capture jump %}
+		{%- for group in groups %}
+			{%- assign group_href = group.name | slugify | prepend: "#" %}
+			{%- assign group_label = group.name | capitalize %}
+			{% include jump-link.html href=group_href label=group_label count=group.size %}
+		{%- endfor %}
+	{%- endcapture %}
+	{% include page-header.html title=page.title lede=page.description jump=jump label="Project categories" %}
 
 	{%- for group in groups %}
-	<div class="project-group" id="{{ group.name | slugify }}">
-		<header class="project-group-header">
-			<h2 class="project-group-title">{{ group.name | capitalize }}</h2>
-			<span class="project-group-count">{{ group.size }} {% if group.size == 1 %}project{% else %}projects{% endif %}</span>
-		</header>
+	{%- assign group_label = group.name | capitalize %}
+	<section class="page-section" id="{{ group.name | slugify }}">
+		{% include section-header.html title=group_label count=group.size noun="project" %}
 		<div class="project-list">
 			{%- for project in group.items %}
 			{% include project-card.html project=project show_category=false %}
 			{%- endfor %}
 		</div>
-	</div>
+	</section>
 	{%- endfor %}
 </section>

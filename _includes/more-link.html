@@ -1,0 +1,9 @@
+{%- comment %}
+	A standalone navigation link closing a section or page: "View all projects →",
+	"← All articles". Parameters:
+	href   (required) target URL, already resolved (e.g. via relative_url).
+	label  (required) text without the arrow.
+	back   (optional) true puts a ← before the label; default is → after it.
+	align  (optional) "end" right-aligns it; default is start.
+{% endcomment -%}
+<p class="more-link{% if include.align == 'end' %} is-end{% endif %}"><a href="{{ include.href }}">{% if include.back %}← {{ include.label }}{% else %}{{ include.label }} →{% endif %}</a></p>

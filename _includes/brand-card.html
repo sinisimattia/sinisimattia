@@ -1,17 +1,23 @@
-<div class="brand-card {{ include.item.variant }}">
-	<div class="card-body">
-		<div class="card-emoji">{{ include.item.emoji }}</div>
-		<p class="eyebrow">{{ include.item.eyebrow }}</p>
-		<h3 class="card-title">{{ include.item.title }}</h3>
-		<p>{{ include.item.description }}</p>
-	</div>
-	{%- if include.item.cta %}
+{%- comment %}
+	A filled card for a homepage section (data in _data/extras.yml and
+	_data/career.yml). Parameters:
+	item (required) a data entry: variant ("is-neutral", "is-orange", "is-blue",
+	     i.e. a content hue), emoji, eyebrow, title, description, and either cta
+	     (label, url, solid) or links (a list of name and url).
+	The variant picks the matching --gradient-* fill and --hue-* pill color.
+{% endcomment -%}
+{%- assign brand_hue = include.item.variant | default: "is-neutral" | remove_first: "is-" -%}
+{%- capture brand_fill %}var(--gradient-{{ brand_hue }}){% endcapture -%}
+{%- capture brand_pill %}var(--hue-{{ brand_hue }}){% endcapture -%}
+{%- capture brand_actions -%}
+	{%- if include.item.cta -%}
 	<a class="pill{% if include.item.cta.solid %} is-solid{% endif %}" href="{{ include.item.cta.url }}">{{ include.item.cta.label }}</a>
-	{%- elsif include.item.links %}
+	{%- elsif include.item.links -%}
 	<ul class="pill-list">
 		{%- for link in include.item.links %}
 		<li><a class="pill" href="{{ link.url }}">{{ link.name }}</a></li>
 		{%- endfor %}
 	</ul>
-	{%- endif %}
-</div>
+	{%- endif -%}
+{%- endcapture -%}
+{% include card.html variant="filled" size="large" class="brand-card" fill=brand_fill hue=brand_pill icon=include.item.emoji icon_tile=false icon_top=true eyebrow=include.item.eyebrow title=include.item.title text=include.item.description actions=brand_actions %}

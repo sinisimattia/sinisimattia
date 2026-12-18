@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{% include page-header.html title=page.title lede=page.description %}
 <ul class="post-list post-grid">
 	{% for post in site.posts %}{% include post-list-item.html post=post %}{% endfor %}
 </ul>

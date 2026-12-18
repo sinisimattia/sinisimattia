@@ -1,0 +1,7 @@
+{%- comment %}
+	One chip in a page-header.html jump nav. Parameters:
+	href   (required) target, usually "#section-id".
+	label  (required) visible text.
+	count  (optional) number shown in a small mono badge.
+{% endcomment -%}
+<a class="jump-link" href="{{ include.href }}">{{ include.label }}{% if include.count %} <span class="jump-link-count">{{ include.count }}</span>{% endif %}</a>

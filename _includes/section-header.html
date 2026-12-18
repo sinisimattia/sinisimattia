@@ -1,0 +1,20 @@
+{%- comment %}
+	Heading row of a page section: title on the left, an optional mono count on
+	the right, a divider underneath. Put it first inside <section class="page-section">.
+	Parameters:
+	title  (required) the heading text.
+	count  (optional) number of items; omitted means no count is shown.
+	noun   (optional, default "item") singular label for the count, e.g. "project".
+	nouns  (optional, default noun + "s") plural label, e.g. "entries".
+	level  (optional, default 2) heading level, 2–4.
+{% endcomment -%}
+{%- assign section_level = include.level | default: 2 -%}
+{%- assign section_noun = include.noun | default: "item" -%}
+{%- assign section_nouns = section_noun | append: "s" -%}
+{%- if include.nouns -%}{%- assign section_nouns = include.nouns -%}{%- endif -%}
+<header class="section-header">
+	<h{{ section_level }} class="section-title">{{ include.title }}</h{{ section_level }}>
+	{%- if include.count != nil and include.count != "" %}
+	<span class="section-count">{{ include.count }} {% if include.count == 1 %}{{ section_noun }}{% else %}{{ section_nouns }}{% endif %}</span>
+	{%- endif %}
+</header>

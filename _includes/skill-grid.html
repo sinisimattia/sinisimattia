@@ -1,0 +1,52 @@
+{%- comment %}
+	Masonry of skill cards (skill-section.html) in two fixed columns, one on mobile.
+	Each card goes to whichever column is shorter so far, judged by an estimate of
+	its height (heading, description and the chip rows left after folding). The
+	split happens at build time, so expanding a card's "+N more" only pushes down
+	the cards below it in its own column; nothing jumps across. On mobile the
+	columns dissolve (display: contents) and each card's `order` restores the
+	data order. Parameters:
+	skills          (required) list of skills, e.g. a group's `skills` from site.data.skills.
+	jobs_limit      (default 4) passed to skill-section.html.
+	projects_limit  (default 6) passed to skill-section.html.
+{% endcomment -%}
+{%- assign grid_jobs_limit = include.jobs_limit | default: 4 | plus: 0 -%}
+{%- assign grid_projects_limit = include.projects_limit | default: 6 | plus: 0 -%}
+{%- assign grid_left = 0 -%}
+{%- assign grid_right = 0 -%}
+{%- assign grid_sides = "" | split: "" -%}
+{%- for skill in include.skills -%}
+	{%- assign grid_jobs = skill.jobs.size | default: 0 -%}
+	{%- assign grid_jobs_shown = grid_jobs -%}
+	{%- assign grid_jobs_over = grid_jobs | minus: grid_jobs_limit -%}
+	{%- if grid_jobs_over > 1 -%}{%- assign grid_jobs_shown = grid_jobs_limit | plus: 1 -%}{%- endif -%}
+	{%- assign grid_projects = skill.projects.size | default: 0 -%}
+	{%- assign grid_projects_shown = grid_projects -%}
+	{%- assign grid_projects_over = grid_projects | minus: grid_projects_limit -%}
+	{%- if grid_projects_over > 1 -%}{%- assign grid_projects_shown = grid_projects_limit | plus: 1 -%}{%- endif -%}
+	{%- comment %}Job chips are wide (about one per row); project chips fit about two per row.{% endcomment -%}
+	{%- assign grid_weight = grid_projects_shown | plus: 1 | divided_by: 2 | plus: grid_jobs_shown | plus: 3 -%}
+	{%- if grid_jobs > 0 -%}{%- assign grid_weight = grid_weight | plus: 1 -%}{%- endif -%}
+	{%- if grid_projects > 0 -%}{%- assign grid_weight = grid_weight | plus: 1 -%}{%- endif -%}
+	{%- if skill.description and skill.description != "" -%}{%- assign grid_weight = grid_weight | plus: 1 -%}{%- endif -%}
+	{%- if grid_left <= grid_right -%}
+		{%- assign grid_sides = grid_sides | push: "L" -%}
+		{%- assign grid_left = grid_left | plus: grid_weight -%}
+	{%- else -%}
+		{%- assign grid_sides = grid_sides | push: "R" -%}
+		{%- assign grid_right = grid_right | plus: grid_weight -%}
+	{%- endif -%}
+{%- endfor -%}
+{%- assign grid_columns = "L,R" | split: "," -%}
+<div class="skill-grid">
+	{%- for grid_side in grid_columns %}
+	<div class="skill-grid-column">
+		{%- for skill in include.skills %}
+		{%- assign grid_i = forloop.index0 %}
+		{%- if grid_sides[grid_i] == grid_side %}
+		{% include skill-section.html skill=skill order=forloop.index jobs_limit=grid_jobs_limit projects_limit=grid_projects_limit %}
+		{%- endif %}
+		{%- endfor %}
+	</div>
+	{%- endfor %}
+</div>

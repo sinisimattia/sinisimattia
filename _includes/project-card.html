@@ -2,7 +2,8 @@
 	Pass show_skills=true to render the project's skill chips in the meta column (opt-in, off by default).{% endcomment -%}
 {%- assign card_category = include.project.category -%}
 {%- if include.show_category == false %}{% assign card_category = nil %}{% endif -%}
-<article class="project-card{% if include.project.banner %} has-banner is-filled{% elsif include.project.brand_color %} has-brand-bg is-filled{% else %} has-no-banner{% endif %}" style="--brand: {{ include.project.brand_color | default: 'var(--color-brand)' }}{% if include.project.banner %}; --banner: url('{{ include.project.banner }}'){% endif %}">
+{%- comment %} Outer shape comes from the .card base: banner, filled (brand color) or raised. {% endcomment -%}
+<article class="card project-card{% if include.project.banner %} is-banner is-filled{% elsif include.project.brand_color %} is-filled{% else %} is-raised{% endif %}" style="{% if include.project.brand_color %}--brand: {{ include.project.brand_color }};{% endif %}{% if include.project.banner %} --banner: url('{{ include.project.banner }}'){% endif %}">
 	<div class="project-card-body">
 		<div class="project-card-main">
 			<div class="project-card-heading">
@@ -23,7 +24,7 @@
 			<p class="project-meta">
 				{% if card_category %}<span class="project-category">{{ card_category }}</span>{% endif %}
 				{% if include.project.status %}<span class="project-status is-{{ include.project.status }}">{{ include.project.status }}</span>{% endif %}
-				{% for tag in include.project.tags %}<span class="project-tag">{{ tag }}</span>{% endfor %}
+				{% for tag in include.project.tags %}{% include tag.html label=tag variant="brand" %}{% endfor %}
 			</p>
 			{{ card_skills }}
 		</aside>

@@ -1,0 +1,95 @@
+{%- comment %}
+	Shared card. Owns the shape (radius, surface, border, shadow, hover lift,
+	:target highlight); every slot renders only when given. Wrappers
+	(brand-card, skill-section, post-list-item) map their data onto it.
+
+	Variant and size
+	variant   "raised" (default: white, bordered) | "filled" (solid hue or
+	          gradient, white text) | "banner" (image under a --brand tint, white
+	          text) | "plain" (no surface or padding, e.g. blog teasers)
+	size      "compact" | "large" (optional)
+	lift      true adds a hover lift
+	unwrap_mobile  true drops the surface, border and padding on small screens
+	          (≤ 768px), so the content gets the full width
+
+	Color (CSS values, usually tokens; assign first, include can't take filters)
+	fill      background for "filled", e.g. "var(--gradient-orange)"; defaults to
+	          brand, then --hue-neutral
+	hue       solid color for things on the fill, like a solid pill's text
+	brand     the thing's own color: tints "banner" and "filled"
+
+	Slots
+	media      image URL: a top image, or the background for "banner"
+	media_alt  alt text (defaults to the title)
+	icon       emoji (or icon_image for an image URL)
+	icon_tile  false drops the tile behind the icon (default true)
+	icon_top   true puts the icon above the eyebrow and title instead of beside
+	eyebrow    small mono label above the title
+	title      heading text; level (default 3) sets h2–h4
+	href       makes the title (and media) a link; external=true opens a new tab
+	text       one paragraph of plain text under the title
+	meta       captured HTML right under the title (dates, tags)
+	body       captured HTML after the text (lists, chips, anything)
+	actions    captured HTML pinned to the bottom (pills, buttons)
+
+	Element and hooks
+	tag     wrapping element (default "article"; "li" inside lists)
+	id      element id, also the :target anchor
+	class   extra classes for the specialization, e.g. "skill-section"
+	style   extra inline style, e.g. "order: 3"
+{% endcomment -%}
+{%- assign card_tag = include.tag | default: "article" -%}
+{%- assign card_variant = include.variant | default: "raised" -%}
+{%- assign card_level = include.level | default: 3 -%}
+{%- comment %} include.size would be the parameter count when size isn't passed {% endcomment -%}
+{%- assign card_size = include["size"] -%}
+{%- assign card_alt = include.media_alt | default: include.title -%}
+{%- assign card_target = "" -%}
+{%- if include.external -%}{%- capture card_target %} target="_blank" rel="noopener"{% endcapture -%}{%- endif -%}
+{%- capture card_style -%}
+	{%- if include.brand and include.brand != "" %}--brand: {{ include.brand }}; {% endif -%}
+	{%- if include.fill and include.fill != "" %}--card-fill: {{ include.fill }}; {% endif -%}
+	{%- if include.hue and include.hue != "" %}--card-hue: {{ include.hue }}; {% endif -%}
+	{%- if card_variant == "banner" and include.media %}--banner: url('{{ include.media }}'); {% endif -%}
+	{{- include.style -}}
+{%- endcapture -%}
+{%- assign card_style = card_style | strip -%}
+{%- assign card_body = include.body | strip -%}
+{%- assign card_meta = include.meta | strip -%}
+{%- assign card_actions = include.actions | strip -%}
+<{{ card_tag }} class="card is-{{ card_variant }}{% if card_variant == 'banner' %} is-filled{% endif %}{% if card_size %} is-{{ card_size }}{% endif %}{% if include.lift %} is-lift{% endif %}{% if include.unwrap_mobile %} is-unwrap-mobile{% endif %}{% if include.icon_top %} is-icon-top{% endif %}{% if include.class %} {{ include.class }}{% endif %}"{% if include.id %} id="{{ include.id }}"{% endif %}{% if card_style != "" %} style="{{ card_style }}"{% endif %}>
+	{%- if include.media and card_variant != "banner" %}
+	{% if include.href %}<a class="card-media" href="{{ include.href }}"{{ card_target }} tabindex="-1" aria-hidden="true">{% else %}<div class="card-media">{% endif %}<img src="{{ include.media }}" alt="{{ card_alt }}" width="1600" height="900" loading="lazy" decoding="async">{% if include.href %}</a>{% else %}</div>{% endif %}
+	{%- endif %}
+	<div class="card-content">
+		{%- if include.icon or include.icon_image or include.eyebrow or include.title %}
+		<div class="card-head">
+			{%- if include.icon_image %}
+			<img class="card-icon{% if include.icon_tile != false %} is-tile{% endif %}" src="{{ include.icon_image }}" alt="" aria-hidden="true">
+			{%- elsif include.icon %}
+			<span class="card-icon{% if include.icon_tile != false %} is-tile{% endif %}" aria-hidden="true">{{ include.icon }}</span>
+			{%- endif %}
+			{%- if include.eyebrow or include.title %}
+			<div class="card-heading">
+				{%- if include.eyebrow %}<p class="card-eyebrow">{{ include.eyebrow }}</p>{% endif %}
+				{%- if include.title %}
+				<h{{ card_level }} class="card-title">{% if include.href %}<a href="{{ include.href }}"{{ card_target }}>{{ include.title }}</a>{% else %}{{ include.title }}{% endif %}</h{{ card_level }}>
+				{%- endif %}
+			</div>
+			{%- endif %}
+		</div>
+		{%- endif %}
+		{%- if card_meta != "" %}
+		<div class="card-meta">{{ card_meta }}</div>
+		{%- endif %}
+		{%- if include.text and include.text != "" %}
+		<p class="card-text">{{ include.text }}</p>
+		{%- endif %}
+		{%- if card_body != "" %}
+		<div class="card-body">{{ card_body }}</div>
+		{%- endif %}
+		{%- if card_actions != "" %}
+		<div class="card-actions">{{ card_actions }}</div>
+		{%- endif %}
+	</div>
+</{{ card_tag }}>

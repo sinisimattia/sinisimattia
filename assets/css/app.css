@@ -1,9 +1,14 @@
 /* Fonts are loaded non-render-blocking via <link> in _includes/head.html. */
 
-/* Color tokens — named for what they're used for, never for what they look
-   like. Raw color values live only here: components reference the tokens, and
-   dark mode redefines the same names below, so no component needs its own
-   dark-mode rule. */
+/* Color tokens — three layers, each with one job. Raw color values live only
+   here; components reference the tokens, and dark mode redefines the same
+   names below, so no component needs its own dark-mode rule.
+   1. Neutral frame — text, surfaces, rules. Quiet, so content colors stand out.
+   2. Interactive — one color (--color-link) for everything clickable: links,
+      hovers, focus rings, the card you jumped to.
+   3. Content hues — colors that belong to things (a project's brand_color, a
+      homepage card), never to the site. There is no site brand color: the
+      SNISNI wordmark is the identity. */
 :root {
 	color-scheme: light dark;
 
@@ -11,33 +16,84 @@
 	--color-bg: #fff;                    /* page background */
 	--color-surface: #f5f5f5;            /* panels and chips on the page */
 	--color-surface-raised: #fff;        /* elements sitting on a surface */
-	--color-divider: #f5f5f5;            /* rules between stacked items */
+	--color-divider: #ebebeb;            /* rules between stacked items; visible on bg and surface */
 	--color-border: rgba(0, 0, 0, 0.1);  /* outlines on raised elements */
 	--color-shadow: rgba(0, 0, 0, 0.5);
 
 	/* Text on the page */
 	--color-text: #1a1a1a;
 	--color-text-muted: #6b6b6b;         /* meta, counts, subtitles; ≥ 4.5:1 on bg and surface */
+
+	/* 2. Interactive — the only color that means "you can click this" */
 	--color-link: #004cff;
-	--color-accent: #c7006d;             /* emphasis on the page: hovers, rules */
 
 	/* Code blocks — dark in both modes */
 	--color-code-bg: #1a1a1a;
 	--color-code-text: #f5f5f5;
 
-	/* Fills — brand-colored backgrounds, identical in both modes, so anything
-	   placed on them uses --color-on-fill */
-	--color-brand: #c7006d;              /* site brand; default project --brand */
+	/* 3. Content hues — fills for homepage cards and the fallback for anything
+	   without its own brand_color. Identical in both modes, so anything placed
+	   on them uses --color-on-fill. Add a hue here to give a card a new color. */
 	--color-on-fill: #fff;
-	--gradient-brand: linear-gradient(135deg, var(--color-brand), #ff6600);
-	--gradient-link: linear-gradient(135deg, #004cff, #00b4d8);
-	--color-neutral: #2e2e2e;
-	--gradient-neutral: linear-gradient(135deg, var(--color-neutral), #6b6b6b);
+	--hue-neutral: #2e2e2e;              /* default fill when a thing has no color */
+	--hue-orange: #cc4a00;
+	--hue-blue: #004cff;
+	--gradient-neutral: linear-gradient(135deg, var(--hue-neutral), #6b6b6b);
+	--gradient-orange: linear-gradient(135deg, var(--hue-orange), #ff8a3d);
+	--gradient-blue: linear-gradient(135deg, var(--hue-blue), #00b4d8);
 
 	/* Project status dots */
 	--color-status-active: #2f9e5c;
 	--color-status-planned: #e0a008;
 	--color-status-deprecated: #b03636;
+}
+
+/* Design tokens — everything that isn't a color. Change a value here and every
+   component follows; components never hard-code these. */
+:root {
+	/* Type */
+	--font-body: "Work Sans", sans-serif;
+	--font-mono: "Fira Code", monospace;
+	--font-display: "Climate Crisis", sans-serif;   /* the SNISNI wordmark only: hard to read at other sizes */
+	--weight-heading: 800;      /* page and section headings */
+	--weight-title: 700;        /* card and item titles */
+	--tracking-label: 0.1em;    /* uppercase mono labels: eyebrows, counts, categories */
+
+	/* Type scale — eight steps (~1.15 ratio, whole pixels). Components pick a
+	   step by role; never write a raw font-size. */
+	--text-label: 0.75rem;      /* 12px  tags, counts, categories, status, eyebrows, meta */
+	--text-small: 0.875rem;     /* 14px  chips, card descriptions, compact entries */
+	--text-body: 1rem;          /* 16px  body copy */
+	--text-lede: 1.125rem;      /* 18px  page ledes, home intro */
+	--text-subtitle: 1.3125rem; /* 21px  hero descriptions, article subtitles */
+	--text-title: 1.5rem;       /* 24px  card and item titles */
+	--text-heading: 1.75rem;    /* 28px  section headings */
+	--text-display: 2rem;       /* 32px  page titles (h1) */
+
+	/* Shape */
+	--radius-sm: 6px;           /* inline code */
+	--radius-md: 12px;          /* images, code blocks, icon tiles */
+	--radius-lg: 20px;          /* cards and heroes */
+	--radius-pill: 999px;       /* chips, pills, badges */
+	--size-icon: 1.5rem;        /* emoji/icon in a tile (skill cards) */
+	--size-icon-lg: 2.5rem;     /* free-standing emoji on large cards */
+	--size-tile: 3rem;          /* square tile behind an icon */
+	--size-logo: 2rem;          /* SNISNI wordmark (logo.html), small */
+	--size-logo-lg: clamp(3.125rem, 12vw, 6.875rem); /* wordmark, large */
+
+	/* Elevation */
+	--shadow-soft: 0 10px 25px -20px var(--color-shadow);     /* pills, raised cards */
+	--shadow-raised: 0 20px 30px -15px var(--color-shadow);   /* filled and banner cards, project hero, card hover */
+
+	/* Space */
+	--space-section: 3rem;      /* between sections of a page */
+	--space-stack: 1.25rem;     /* between cards in a list or grid */
+
+	/* Motion */
+	--lift: translateY(-2px);   /* hover on cards, pills and jump links */
+	--lift-sm: translateY(-1px);/* hover on small chips */
+	--ease: 0.15s ease;
+	--sweep: 0.5s cubic-bezier(0.4, 0, 0.2, 1); /* the logo's hue sweep */
 }
 
 /* Dark mode — follows the system preference. Only the tokens that sit on the
@@ -54,7 +110,6 @@
 		--color-text: #ececec;
 		--color-text-muted: #a3a3a3;
 		--color-link: #7aa2ff;
-		--color-accent: #ff4fa3;
 
 		--color-code-bg: #1f1f1f;
 	}
@@ -68,8 +123,8 @@
 }
 
 body {
-	font-family: "Work Sans", sans-serif;
-	font-size: 16px;
+	font-family: var(--font-body);
+	font-size: var(--text-body);
 	line-height: 1.5;
 	color: var(--color-text);
 	background: var(--color-bg);
@@ -134,14 +189,14 @@ h6 {
 
 /* Breathing room between stacked sections */
 main > section + section {
-	margin-top: 3.5rem;
+	margin-top: var(--space-section);
 }
 
 /* Typography */
 .title {
-	font-family: "Work Sans", sans-serif;
-	font-size: 2rem;
-	font-weight: 700;
+	font-family: var(--font-body);
+	font-size: var(--text-display);
+	font-weight: var(--weight-heading);
 	color: var(--color-text);
 	line-height: 1.125;
 	margin-bottom: 0.5em;
@@ -164,13 +219,13 @@ main > section + section {
 .content img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
+	border-radius: var(--radius-md);
 }
 
 .content blockquote {
 	margin: 1.5em 0;
 	padding: 0.5em 1.25em;
-	border-left: 4px solid var(--color-accent);
+	border-left: 4px solid var(--color-divider);
 	color: var(--color-text-muted);
 }
 
@@ -178,16 +233,16 @@ main > section + section {
 	background: var(--color-code-bg);
 	color: var(--color-code-text);
 	padding: 1rem 1.25rem;
-	border-radius: 12px;
+	border-radius: var(--radius-md);
 	overflow-x: auto;
 }
 
 .content code {
-	font-family: "Fira Code", monospace;
+	font-family: var(--font-mono);
 	font-size: 0.85em;
 	background: var(--color-surface);
 	padding: 0.15em 0.4em;
-	border-radius: 6px;
+	border-radius: var(--radius-sm);
 }
 
 .content pre code {
@@ -196,30 +251,29 @@ main > section + section {
 	color: inherit;
 }
 
-/* Skill emoji (used by skill-section) */
-.skill-emoji {
-	font-size: 1.1rem;
-}
-
 /* Footer */
 .footer {
 	background: linear-gradient(to bottom, var(--color-surface), transparent);
 	margin-top: 1.5rem;
 }
 
-/* Pills sit on the light footer, so flip the brand-card pill (white-on-translucent)
+.footer .section-title {
+	margin-bottom: 0.75rem;
+}
+
+/* Pills sit on the light footer, so flip the filled-card pill (white-on-translucent)
    to a readable dark-text variant while keeping the same shape and hover lift. */
 .footer .pill {
 	background: var(--color-surface-raised);
 	color: var(--color-text) !important;
 	border-color: var(--color-border);
-	box-shadow: 0 10px 25px -20px var(--color-shadow);
+	box-shadow: var(--shadow-soft);
 }
 
 .footer .pill:hover {
 	background: var(--color-surface-raised);
-	border-color: var(--color-accent);
-	color: var(--color-accent) !important;
+	border-color: var(--color-link);
+	color: var(--color-link) !important;
 }
 
 /* Stacked label inside the contact pill: name over a small gray handle */
@@ -235,8 +289,8 @@ main > section + section {
 }
 
 .footer .pill .pill-handle {
-	font-family: "Fira Code", monospace;
-	font-size: 0.75rem;
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
 	font-weight: 400;
 	color: var(--color-text-muted);
 }
@@ -251,153 +305,514 @@ main > section + section {
 	margin-top: 0.75rem;
 }
 
-/* Site header (shared wordmark) */
+/* Site header (header.html) — one variant everywhere: logo on the left,
+   navigation on the right. */
 .site-header {
-	text-align: center;
-	padding-bottom: 1rem;
+	padding: 1.5rem 0 0.5rem;
 }
 
-.site-title {
+.site-header-inner {
+	position: relative; /* anchors the collapsed menu panel to the content width */
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem 2rem;
+}
+
+/* Logo (logo.html) — the SNISNI wordmark. A linked logo sweeps from the text
+   color to the link color on hover and focus: the text is painted with a
+   gradient three times its width (text color in the first third, a soft
+   blend in the middle third, link color in the last) and hovering slides it
+   from the first third to the last; leaving slides it back. Solid at rest and
+   at the end; the blend only shows while it moves. Works with any font. */
+.logo {
 	display: inline-block;
-	font-family: "Climate Crisis", sans-serif;
+	font-family: var(--font-display);
+	font-size: var(--size-logo);
 	font-weight: normal;
 	line-height: 1.1;
 	color: var(--color-text) !important;
 }
 
-.site-header--large .site-title {
-	font-size: clamp(50px, 12vw, 110px);
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+	a.logo {
+		color: transparent !important;
+		background-image: linear-gradient(90deg, var(--color-text) 33.4%, var(--color-link) 66.6%);
+		background-size: 300% 100%;
+		background-position: 0 0;
+		-webkit-background-clip: text;
+		background-clip: text;
+		transition: background-position var(--sweep);
+	}
+
+	a.logo:hover,
+	a.logo:focus-visible {
+		background-position: 100% 0;
+	}
 }
 
-.site-header--small .site-title {
-	font-size: 32px;
+@media (prefers-reduced-motion: reduce) {
+	a.logo {
+		transition: none;
+	}
 }
 
-.site-subtitle {
-	margin-top: 0.5rem;
-	color: var(--color-text-muted);
+/* Site navigation (site-nav.html): a row of links, or, when they don't fit,
+   a Menu button that opens them as a panel under the header. */
+.site-nav {
+	--nav-pad-x: 0.85rem;
+	flex: 0 1 auto;
+	min-width: 0;
+}
+
+.site-nav-toggle,
+.site-nav-button {
+	display: none;
+}
+
+.site-nav-list {
+	display: flex;
+	flex-wrap: nowrap; /* one row or the Menu button, never two rows */
+	gap: 0.25rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.site-nav-link {
+	display: block;
+	padding: 0.4rem var(--nav-pad-x);
+	border-radius: var(--radius-pill);
 	font-weight: 600;
+	white-space: nowrap;
+	color: var(--color-text-muted) !important;
+	transition:
+		color var(--ease),
+		background var(--ease);
+}
+
+.site-nav-link:hover,
+.site-nav-link:focus-visible {
+	color: var(--color-link) !important;
+}
+
+.site-nav-link.is-active {
+	color: var(--color-text) !important;
+	background: var(--color-surface);
+}
+
+/* Collapsed navigation: site-nav.html's script adds .is-collapsed whenever
+   the links don't fit on one row beside the logo, at any screen width. */
+/* The checkbox stays focusable for keyboards but is visually hidden;
+   the label is the button people see and tap. */
+.site-nav.is-collapsed .site-nav-toggle {
+	display: block;
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.site-nav.is-collapsed .site-nav-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2.75rem; /* comfortable tap target */
+	padding: 0 1rem;
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-pill);
+	font-weight: 600;
+	color: var(--color-text);
+	cursor: pointer;
+	user-select: none;
+	transition: border-color var(--ease), color var(--ease);
+}
+
+.site-nav.is-collapsed .site-nav-toggle:focus-visible + .site-nav-button {
+	outline: 2px solid var(--color-link);
+	outline-offset: 2px;
+}
+
+.site-nav.is-collapsed .site-nav-toggle:checked + .site-nav-button {
+	border-color: var(--color-link);
+	color: var(--color-link);
+}
+
+/* Three bars that turn into an × when open */
+.site-nav.is-collapsed .site-nav-icon,
+.site-nav.is-collapsed .site-nav-icon::before,
+.site-nav.is-collapsed .site-nav-icon::after {
+	display: block;
+	width: 1rem;
+	height: 2px;
+	border-radius: var(--radius-pill);
+	background: currentColor;
+	transition: transform var(--ease), background var(--ease);
+}
+
+.site-nav.is-collapsed .site-nav-icon {
+	position: relative;
+}
+
+.site-nav.is-collapsed .site-nav-icon::before,
+.site-nav.is-collapsed .site-nav-icon::after {
+	content: "";
+	position: absolute;
+	left: 0;
+}
+
+.site-nav.is-collapsed .site-nav-icon::before {
+	transform: translateY(-5px);
+}
+
+.site-nav.is-collapsed .site-nav-icon::after {
+	transform: translateY(5px);
+}
+
+.site-nav.is-collapsed .site-nav-toggle:checked + .site-nav-button .site-nav-icon {
+	background: transparent;
+}
+
+.site-nav.is-collapsed .site-nav-toggle:checked + .site-nav-button .site-nav-icon::before {
+	transform: rotate(45deg);
+}
+
+.site-nav.is-collapsed .site-nav-toggle:checked + .site-nav-button .site-nav-icon::after {
+	transform: rotate(-45deg);
+}
+
+/* The panel: full-width under the header, over the page */
+.site-nav.is-collapsed .site-nav-list {
+	display: none;
+	position: absolute;
+	z-index: 10;
+	top: 100%;
+	left: 1.5rem;
+	right: 1.5rem;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: 0.5rem;
+	background: var(--color-surface-raised);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-raised);
+}
+
+.site-nav.is-collapsed .site-nav-toggle:checked ~ .site-nav-list {
+	display: flex;
+}
+
+.site-nav.is-collapsed .site-nav-link {
+	padding: 0.75rem 1rem;
+	border-radius: var(--radius-md);
+}
+
+/* Without JavaScript nothing collapses, so on small screens the links drop
+   under the logo and wrap rather than run off the edge. */
+@media screen and (max-width: 768px) {
+	html:not(.js) .site-header-inner {
+		flex-wrap: wrap;
+	}
+
+	html:not(.js) .site-nav-list {
+		flex-wrap: wrap;
+	}
 }
 
 /* Home introduction (content lives in _includes/intro.md) */
 .intro {
-	font-size: 1.15rem;
+	font-size: var(--text-lede);
 	color: var(--color-text);
 }
 
-/* Branded section cards */
-.brand-card {
+/* Card (card.html) — the one card shape. The base owns radius, padding,
+   surface, border, shadow, hover lift and the :target highlight; variants
+   change the surface, sizes change padding and title size. Specializations
+   (brand-card, skill-section, project-card) only add what is theirs. */
+.card {
+	--card-pad: 1.5rem;
+	position: relative;
 	display: flex;
 	flex-direction: column;
-	height: 100%;
-	border-radius: 20px;
-	padding: 2rem;
-	box-shadow: 0 20px 30px -15px var(--color-shadow);
-	color: var(--color-on-fill);
+	min-width: 0;
+	border: 1px solid transparent;
+	border-radius: var(--radius-lg);
+	color: var(--color-text);
 	overflow: hidden;
+	scroll-margin-top: 1.5rem; /* breathing room when reached via #id */
+	transition:
+		border-color var(--ease),
+		box-shadow var(--ease),
+		transform var(--ease);
 }
 
-.brand-card .eyebrow {
-	font-family: "Fira Code", monospace;
-	font-size: 0.8rem;
-	letter-spacing: 0.15em;
-	text-transform: uppercase;
-	opacity: 0.85;
-	margin-bottom: 0.5rem;
+.card.is-raised {
+	background: var(--color-surface-raised);
+	border-color: var(--color-border);
+	box-shadow: var(--shadow-soft);
 }
 
-.brand-card .card-title {
-	font-family: "Climate Crisis", sans-serif;
-	font-size: 1.75rem;
-	font-weight: normal;
+.card.is-outline {
+	border-color: var(--color-border);
+}
+
+.card.is-filled {
+	background: var(--card-fill, var(--brand, var(--hue-neutral)));
 	color: var(--color-on-fill);
-	margin: 0 0 0.5rem;
-	line-height: 1.1;
+	box-shadow: var(--shadow-raised);
 }
 
-.brand-card .card-emoji {
-	font-size: 2.5rem;
-	line-height: 1;
+/* Banner: the image under a tint of the thing's own --brand */
+.card.is-banner {
+	background-color: var(--brand, var(--hue-neutral));
+	background-image:
+		linear-gradient(
+			135deg,
+			color-mix(in srgb, var(--brand, var(--hue-neutral)) 60%, transparent),
+			color-mix(in srgb, var(--brand, var(--hue-neutral)) 38%, transparent)
+		),
+		var(--banner);
+	background-size: cover;
+	background-position: center;
+}
+
+.card.is-plain {
+	--card-pad: 0;
+	border: 0;
+	border-radius: 0;
+	overflow: visible;
+}
+
+.card.is-compact {
+	--card-pad: 1.25rem;
+}
+
+.card.is-large {
+	--card-pad: 2rem;
+}
+
+.card.is-lift:hover {
+	transform: var(--lift);
+	box-shadow: var(--shadow-raised);
+}
+
+/* Arriving from a link to the card's id highlights it */
+.card:target {
+	border-color: var(--color-link);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 20%, transparent);
+}
+
+.card-media {
+	display: block;
+}
+
+.card-media img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.card.is-plain .card-media img {
+	border-radius: var(--radius-md);
 	margin-bottom: 0.75rem;
 }
 
-.brand-card p {
-	margin: 0 0 1.5rem;
+.card-content {
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding: var(--card-pad);
+}
+
+.card-content > :last-child {
+	margin-bottom: 0;
+}
+
+.card-head {
+	display: flex;
+	align-items: center;
+	gap: 0.85rem;
+	margin-bottom: 0.75rem;
+}
+
+.card.is-icon-top .card-head {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.75rem;
+	margin-bottom: 0.5rem;
+}
+
+.card.is-plain .card-head {
+	margin-bottom: 0.25rem;
+}
+
+.card-heading {
+	min-width: 0;
+}
+
+.card-icon {
+	flex: none;
+	font-size: var(--size-icon-lg);
+	line-height: 1;
+}
+
+.card-icon.is-tile {
+	display: grid;
+	place-items: center;
+	width: var(--size-tile);
+	height: var(--size-tile);
+	border-radius: var(--radius-md);
+	background: var(--color-surface);
+	font-size: var(--size-icon);
+	object-fit: contain;
+}
+
+.card-eyebrow {
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+	color: var(--color-text-muted);
+	margin: 0 0 0.5rem;
+}
+
+.card.is-filled .card-eyebrow {
+	color: inherit;
+	opacity: 0.85;
+}
+
+.card-title {
+	font-family: var(--font-body);
+	font-size: var(--text-title);
+	font-weight: var(--weight-title);
+	line-height: 1.2;
+	color: inherit;
+	margin: 0;
+}
+
+.card.is-large .card-title {
+	font-size: var(--text-heading);
+	font-weight: var(--weight-heading);
+	line-height: 1.125;
+}
+
+.card-title a {
+	color: inherit !important;
+}
+
+.card-title a:hover,
+.card-title a:focus-visible {
+	color: var(--color-link) !important;
+}
+
+.card.is-filled .card-title a:hover {
+	color: inherit !important;
+	opacity: 0.85;
+}
+
+.card-meta {
+	margin: 0 0 0.5rem;
+}
+
+.card-meta > * {
+	margin: 0;
+}
+
+.card-text {
+	margin: 0 0 1rem;
+}
+
+.card.is-filled .card-text {
 	opacity: 0.95;
 }
 
-.brand-card .card-body {
-	flex: 1 1 auto;
+.card-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
+	margin-top: auto;
+	padding-top: 0.5rem;
 }
 
-.brand-card.is-primary {
-	background-image: var(--gradient-brand);
+/* A filled card's solid pill takes the card's hue as its text color */
+.card.is-filled .pill.is-solid {
+	background: var(--color-on-fill);
+	color: var(--card-hue, var(--brand, var(--hue-neutral))) !important;
+	border-color: var(--color-on-fill);
 }
 
-.brand-card.is-link {
-	background-image: var(--gradient-link);
+@media screen and (max-width: 768px) {
+	.card {
+		--card-pad: 1.25rem;
+	}
+
+	.card.is-large {
+		--card-pad: 1.5rem;
+	}
+
+	.card.is-unwrap-mobile {
+		--card-pad: 0;
+		background: none;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		overflow: visible;
+	}
 }
 
-.brand-card.is-neutral {
-	background-image: var(--gradient-neutral);
+/* Brand card (brand-card.html): filled cards side by side in .columns */
+.brand-card {
+	height: 100%;
 }
 
-/* Pill button used inside brand cards */
+/* Pill button — white-on-translucent, for filled cards */
 .pill {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.4rem;
 	padding: 0.55rem 1.1rem;
-	border-radius: 999px;
+	border-radius: var(--radius-pill);
 	font-weight: 600;
 	background: color-mix(in srgb, var(--color-on-fill) 18%, transparent);
 	color: var(--color-on-fill) !important;
 	border: 1px solid color-mix(in srgb, var(--color-on-fill) 35%, transparent);
 	transition:
-		background 0.15s ease,
-		transform 0.15s ease;
+		background var(--ease),
+		transform var(--ease);
 }
 
 .pill:hover {
 	background: color-mix(in srgb, var(--color-on-fill) 30%, transparent);
-	transform: translateY(-2px);
-}
-
-.brand-card.is-primary .pill.is-solid {
-	background: var(--color-on-fill);
-	color: var(--color-brand) !important;
-	border-color: var(--color-on-fill);
-}
-
-.brand-card.is-neutral .pill.is-solid {
-	background: var(--color-on-fill);
-	color: var(--color-neutral) !important;
-	border-color: var(--color-on-fill);
+	transform: var(--lift);
 }
 
 /* Pill variants for light backgrounds (project cards), driven by --brand.
    The bare .pill is white-on-translucent and only reads on colored cards. */
 .pill.is-brand {
-	background: var(--brand, var(--color-brand));
+	background: var(--brand, var(--hue-neutral));
 	color: var(--color-on-fill) !important;
-	border-color: var(--brand, var(--color-brand));
+	border-color: var(--brand, var(--hue-neutral));
 }
 
 .pill.is-brand:hover {
 	filter: brightness(0.92);
-	transform: translateY(-2px);
+	transform: var(--lift);
 }
 
 .pill.is-ghost {
 	background: transparent;
-	color: var(--brand, var(--color-brand)) !important;
-	border-color: var(--brand, var(--color-brand));
+	color: var(--brand, var(--color-text)) !important;
+	border-color: var(--brand, var(--color-border));
 }
 
 .pill.is-ghost:hover {
-	background: var(--brand, var(--color-brand));
+	background: var(--brand, var(--hue-neutral));
 	color: var(--color-on-fill) !important;
-	transform: translateY(-2px);
+	transform: var(--lift);
 }
 
 .pill-list {
@@ -419,139 +834,125 @@ main > section + section {
 .project-list {
 	display: flex;
 	flex-direction: column;
-	gap: 1.5rem;
+	gap: var(--space-stack);
 }
 
-/* Projects page heading — title, a one-line lede (the page description) and
-   jump chips to each category group, sharing the groups' light surface. */
-.projects-lede {
-	font-size: 1.15rem;
+/* Page header (page-header.html) — h1, an optional lede and optional jump
+   links to the page's sections. Shared by every index page. */
+.page-header {
+	margin-bottom: var(--space-section);
+}
+
+.page-lede {
+	font-size: var(--text-lede);
 	max-width: 40rem;
 	margin: 0 0 1.25rem;
 }
 
-.projects-jump {
+.jump-nav {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.6rem;
 }
 
-.projects-jump-link {
+.jump-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
 	padding: 0.45rem 0.55rem 0.45rem 1rem;
-	border-radius: 999px;
+	border-radius: var(--radius-pill);
 	background: var(--color-surface);
 	color: var(--color-text) !important;
 	font-weight: 600;
 	transition:
-		color 0.15s ease,
-		transform 0.15s ease;
+		color var(--ease),
+		transform var(--ease);
 }
 
-.projects-jump-link:hover {
-	color: var(--color-accent) !important;
-	transform: translateY(-2px);
+.jump-link:not(:has(.jump-link-count)) {
+	padding-right: 1rem;
 }
 
-.projects-jump-count {
-	font-family: "Fira Code", monospace;
-	font-size: 0.75rem;
+.jump-link:hover {
+	color: var(--color-link) !important;
+	transform: var(--lift);
+}
+
+.jump-link-count {
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
 	font-weight: 500;
 	color: var(--color-text-muted);
 	background: var(--color-surface-raised);
-	border-radius: 999px;
+	border-radius: var(--radius-pill);
 	padding: 0.05rem 0.5rem;
 }
 
-/* Projects page — one group per category. Each group is enclosed in a light
-   panel holding its heading row (name + mono count) and cards, so section
-   breaks read at a glance between the full-bleed colored cards. The panel
-   radius is the card radius (20px) plus the padding, keeping corners concentric. */
-.project-group {
-	--group-pad: 1.25rem;
-	margin-top: 2.5rem;
-	scroll-margin-top: 1.5rem; /* breathing room when reached via a jump chip */
-	padding: var(--group-pad);
-	background: var(--color-surface);
-	border-radius: calc(20px + var(--group-pad));
+/* Page section (section-header.html) — no panel: the heading row sits on the
+   page with a mono count on the right and a divider underneath, and the
+   section's content (cards, lists, chips) follows. Used on every page. */
+.page-section {
+	scroll-margin-top: 1.5rem; /* breathing room when reached via a jump link */
 }
 
-.project-group + .project-group {
-	margin-top: 2.5rem;
+.page-section + .page-section {
+	margin-top: var(--space-section);
 }
 
-.project-group-header {
+.section-header {
 	display: flex;
 	align-items: baseline;
 	justify-content: space-between;
 	gap: 1rem;
-	padding: 0.5rem 0.75rem 0;
-	margin-bottom: 1.25rem;
+	padding-bottom: 0.75rem;
+	margin-bottom: var(--space-stack);
+	border-bottom: 2px solid var(--color-divider);
 }
 
-.project-group-title {
-	font-size: 1.75rem;
-	font-weight: 800;
+.section-title {
+	font-family: var(--font-body);
+	font-size: var(--text-heading);
+	font-weight: var(--weight-heading);
 	line-height: 1.125;
 	color: var(--color-text);
 	margin: 0;
 }
 
-.project-group-count {
-	font-family: "Fira Code", monospace;
-	font-size: 0.8rem;
-	letter-spacing: 0.15em;
+.section-count {
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
+	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
 	color: var(--color-text-muted);
 	white-space: nowrap;
 }
 
-/* Bannerless cards default to the light surface; lift them off the panel. */
-.project-group .project-card.has-no-banner {
-	background: var(--color-surface-raised);
-}
-
 @media screen and (max-width: 768px) {
-	.project-group {
-		--group-pad: 0.75rem;
-	}
-
-	.project-group-header {
-		padding: 0.5rem 0.5rem 0;
-	}
-
-	.project-group-title {
-		font-size: 1.4rem;
+	.section-title {
+		font-size: var(--text-title);
 	}
 }
 
-.projects-viewall {
+/* More link (more-link.html) — "View all projects →", "← All articles" */
+.more-link {
 	margin: 1.5rem 0 0;
-	text-align: right;
 	font-weight: 600;
 }
 
-.projects-viewall a {
+.more-link.is-end {
+	text-align: right;
+}
+
+.more-link a {
 	color: var(--color-link);
 }
 
-
-.projects-viewall a:hover {
+.more-link a:hover {
 	text-decoration: underline !important;
 }
 
 /* Experience page — job entries, newest first. Main roles get the full row;
    shorter engagements use the compact one-line form. */
-.experience-group {
-	margin-top: 2.5rem;
-}
-
-.experience-group .project-group-title {
-	margin-bottom: 1.25rem;
-}
-
 .experience-list {
 	list-style: none;
 	padding: 0;
@@ -575,11 +976,11 @@ main > section + section {
 .experience-item.is-compact {
 	--logo-gap: 0.7rem;
 	padding-bottom: 0.9rem;
-	font-size: 0.92rem;
+	font-size: var(--text-small);
 }
 
 .experience-item.is-compact .experience-title {
-	font-size: 1.05rem;
+	font-size: var(--text-lede);
 }
 
 .experience-item.is-compact .experience-body {
@@ -604,11 +1005,11 @@ main > section + section {
 
 .experience-role-title {
 	margin: 0 0 0.2rem;
-	font-size: 1rem;
+	font-size: var(--text-body);
 }
 
 .experience-item.is-compact .experience-role-title {
-	font-size: 0.95rem;
+	font-size: var(--text-small);
 }
 
 /* Logo + company + role, in the same order as the entity chips */
@@ -620,6 +1021,7 @@ main > section + section {
 
 .experience-title {
 	margin: 0;
+	font-size: var(--text-title);
 	line-height: 1.2;
 }
 
@@ -671,29 +1073,24 @@ main > section + section {
 	margin: 0.5rem 0 0;
 }
 
+/* --brand is the project's brand_color, set inline; components fall back to
+   the neutral hue (fills) or muted text when a project has none. */
 .project-card {
-	--brand: var(--color-brand);
-	position: relative;
-	display: flex;
 	min-height: 280px;
-	border-radius: 20px;
-	overflow: hidden;
-	box-shadow: 0 14px 30px -20px var(--color-shadow);
 }
 
-.project-card.has-no-banner {
-	background: var(--color-surface);
-	border-left: 5px solid var(--brand);
+/* No banner and no color: a raised card with a stripe in the muted color */
+.project-card.is-raised {
+	border-left: 5px solid var(--brand, var(--color-text-muted));
 }
 
-.project-card.has-banner,
 .project-hero.has-banner {
-	background-color: var(--brand);
+	background-color: var(--brand, var(--hue-neutral));
 	background-image:
 		linear-gradient(
 			135deg,
-			color-mix(in srgb, var(--brand) 60%, transparent),
-			color-mix(in srgb, var(--brand) 38%, transparent)
+			color-mix(in srgb, var(--brand, var(--hue-neutral)) 60%, transparent),
+			color-mix(in srgb, var(--brand, var(--hue-neutral)) 38%, transparent)
 		),
 		var(--banner);
 	background-size: cover;
@@ -703,9 +1100,8 @@ main > section + section {
 
 
 /* No banner but a brand color: fill with the brand color */
-.project-card.has-brand-bg,
 .project-hero.has-brand-bg {
-	background: var(--brand);
+	background: var(--brand, var(--hue-neutral));
 	color: var(--color-on-fill);
 }
 
@@ -771,17 +1167,17 @@ main > section + section {
 }
 
 .project-card .project-meta .project-category {
-	font-size: 0.6rem;
+	font-size: var(--text-label);
 	padding: 0.1rem 0.45rem;
 }
 
-.project-card .project-meta .project-tag {
-	font-size: 0.62rem;
+.project-card .project-meta .tag {
+	font-size: var(--text-label);
 	padding: 0.1rem 0.5rem;
 }
 
 .project-card .project-meta .project-status {
-	font-size: 0.66rem;
+	font-size: var(--text-label);
 	gap: 0.3rem;
 }
 
@@ -792,31 +1188,49 @@ main > section + section {
 
 /* Category label — brand-tinted pill */
 .project-category {
-	font-family: "Fira Code", monospace;
-	font-size: 0.7rem;
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
 	font-weight: 600;
-	letter-spacing: 0.1em;
+	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
-	color: var(--brand, var(--color-brand));
-	background: color-mix(in srgb, var(--brand, var(--color-brand)) 12%, transparent);
-	border: 1px solid color-mix(in srgb, var(--brand, var(--color-brand)) 35%, transparent);
-	border-radius: 999px;
+	color: var(--brand, var(--color-text-muted));
+	background: color-mix(in srgb, var(--brand, var(--color-text-muted)) 12%, transparent);
+	border: 1px solid color-mix(in srgb, var(--brand, var(--color-text-muted)) 35%, transparent);
+	border-radius: var(--radius-pill);
 	padding: 0.25rem 0.7rem;
 }
 
-/* Tag chip — a soft, borderless, lowercase pill, so it reads as a different
-   kind of label from the outlined uppercase category pill */
-.project-tag {
-	font-family: "Fira Code", monospace;
-	font-size: 0.72rem;
+/* Tag (tag.html) — a soft, borderless, lowercase mono pill, so it reads as a
+   different kind of label from the outlined uppercase category pill. Neutral
+   by default; .is-brand tints it with the thing's own --brand; a linked tag
+   turns the interactive blue on hover. */
+.tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
 	font-weight: 500;
-	color: var(--brand, var(--color-brand));
-	background: color-mix(in srgb, var(--brand, var(--color-brand)) 12%, transparent);
-	border-radius: 999px;
+	line-height: 1.5;
+	color: var(--color-text-muted);
+	background: var(--color-surface);
+	border-radius: var(--radius-pill);
 	padding: 0.2rem 0.65rem;
+	text-decoration: none;
+	transition: color var(--ease);
 }
 
-/* Skill chips — links to /skills/, styled like .project-tag */
+.tag.is-brand {
+	color: var(--brand, var(--color-text-muted));
+	background: color-mix(in srgb, var(--brand, var(--color-text-muted)) 12%, transparent);
+}
+
+a.tag:hover,
+a.tag:focus-visible {
+	color: var(--color-link);
+}
+
+/* Tag lists (skill-chips.html) */
 .skill-chips {
 	display: flex;
 	flex-wrap: wrap;
@@ -826,30 +1240,13 @@ main > section + section {
 	padding: 0;
 }
 
-.skill-chip {
-	display: inline-block;
-	font-family: "Fira Code", monospace;
-	font-size: 0.72rem;
-	font-weight: 500;
-	color: var(--color-text-muted);
-	background: var(--color-surface);
-	border-radius: 999px;
-	padding: 0.2rem 0.65rem;
-	text-decoration: none;
-}
-
-.skill-chip:hover,
-.skill-chip:focus-visible {
-	color: var(--color-accent);
-}
-
 /* Status indicator — a color-coded dot + label */
 .project-status {
 	--status-color: var(--color-text-muted);
 	display: inline-flex;
 	align-items: center;
 	gap: 0.4rem;
-	font-size: 0.78rem;
+	font-size: var(--text-label);
 	font-weight: 600;
 	text-transform: capitalize;
 	color: var(--color-text-muted);
@@ -859,7 +1256,7 @@ main > section + section {
 	content: "";
 	width: 0.55rem;
 	height: 0.55rem;
-	border-radius: 999px;
+	border-radius: var(--radius-pill);
 	background: var(--status-color);
 	box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-color) 22%, transparent);
 }
@@ -877,8 +1274,8 @@ main > section + section {
 }
 
 .project-card-title {
-	font-size: 1.5rem;
-	font-weight: 700;
+	font-size: var(--text-title);
+	font-weight: var(--weight-title);
 	margin: 0;
 	min-width: 0;
 }
@@ -888,7 +1285,7 @@ main > section + section {
 }
 
 .project-card-title a:hover {
-	color: var(--brand) !important;
+	color: var(--brand, var(--color-text)) !important;
 }
 
 .project-card-descr {
@@ -929,16 +1326,22 @@ main > section + section {
 	color: var(--color-on-fill);
 }
 
-.is-filled .project-tag {
+.is-filled .tag {
 	color: var(--color-on-fill);
 	background: color-mix(in srgb, var(--color-on-fill) 20%, transparent);
+}
+
+.is-filled a.tag:hover,
+.is-filled a.tag:focus-visible {
+	color: var(--color-on-fill);
+	background: color-mix(in srgb, var(--color-on-fill) 32%, transparent);
 }
 
 /* Primary action flips to solid white (brand text) for contrast;
    the secondary action becomes a white outline. */
 .is-filled .pill.is-brand {
 	background: var(--color-on-fill);
-	color: var(--brand) !important;
+	color: var(--brand, var(--color-text)) !important;
 	border-color: var(--color-on-fill);
 }
 
@@ -954,7 +1357,7 @@ main > section + section {
 
 .is-filled .pill.is-ghost:hover {
 	background: var(--color-on-fill);
-	color: var(--brand) !important;
+	color: var(--brand, var(--color-text)) !important;
 }
 
 @media screen and (max-width: 768px) {
@@ -997,7 +1400,7 @@ main > section + section {
 }
 
 .project-worked-as {
-	font-size: 0.9rem;
+	font-size: var(--text-small);
 	color: var(--color-text-muted);
 }
 
@@ -1024,9 +1427,9 @@ main > section + section {
 	justify-content: flex-end;
 	min-height: 520px;
 	padding: 2.5rem;
-	border-radius: 20px;
+	border-radius: var(--radius-lg);
 	overflow: hidden;
-	box-shadow: 0 18px 36px -22px var(--color-shadow);
+	box-shadow: var(--shadow-raised);
 }
 
 .project-hero-inner {
@@ -1054,7 +1457,7 @@ main > section + section {
 }
 
 .project-hero-descr {
-	font-size: 1.25rem;
+	font-size: var(--text-subtitle);
 	color: var(--color-text-muted);
 	margin: 0;
 	max-width: 60ch;
@@ -1085,8 +1488,8 @@ main > section + section {
 
 /* Shared meta line (date · read time) */
 .post-meta {
-	font-family: "Fira Code", monospace;
-	font-size: 0.8rem;
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
 	color: var(--color-text-muted);
 }
 
@@ -1099,7 +1502,7 @@ main > section + section {
 }
 
 .article-subtitle {
-	font-size: 1.25rem;
+	font-size: var(--text-subtitle);
 	color: var(--color-text-muted);
 	margin-top: -0.25rem;
 }
@@ -1107,20 +1510,17 @@ main > section + section {
 .article-image {
 	width: 100%;
 	height: auto;
-	border-radius: 12px;
+	border-radius: var(--radius-md);
 	margin: 0.5rem 0 2rem;
 }
 
-.article-back {
-	margin-top: 3rem;
-	font-weight: 600;
+.article > .more-link {
+	margin-top: var(--space-section);
 }
 
 /* Further reading */
 .further-reading {
-	margin-top: 3rem;
-	padding-top: 2rem;
-	border-top: 1px solid var(--color-divider);
+	margin-top: var(--space-section);
 }
 
 /* Post list */
@@ -1128,12 +1528,6 @@ main > section + section {
 	margin: 0;
 	padding: 0;
 	list-style: none;
-}
-
-.post-item + .post-item {
-	margin-top: 2rem;
-	padding-top: 2rem;
-	border-top: 1px solid var(--color-divider);
 }
 
 /* Article-list page: 2-column card grid */
@@ -1144,37 +1538,10 @@ main > section + section {
 	max-width: none;
 }
 
-.post-grid .post-item + .post-item {
-	margin-top: 0;
-	padding-top: 0;
-	border-top: 0;
-}
-
 @media screen and (max-width: 768px) {
 	.post-grid {
 		grid-template-columns: 1fr;
 	}
-}
-
-.post-item-teaser {
-	display: block;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 16 / 9;
-	object-fit: cover;
-	border-radius: 12px;
-	margin-bottom: 0.75rem;
-}
-
-.post-item-title {
-	font-size: 1.5rem;
-	font-weight: 700;
-	color: var(--color-text) !important;
-}
-
-.post-item-excerpt {
-	margin-top: 0.5rem;
-	color: var(--color-text);
 }
 
 /* Syntax highlighting — Rouge base16.dark; .content pre owns the container box */
@@ -1261,47 +1628,128 @@ main > section + section {
 }
 .highlight { background: transparent; }
 
-/* Skills page — one section per skill inside a .project-group panel */
-.skill-section {
-	padding: 1.25rem 0;
-	scroll-margin-top: 1.5rem; /* breathing room when reached via a chip */
+/* Skills page — no panel around a category: its heading row sits on the page
+   and each skill is its own card in a two-column masonry (one column on mobile).
+   skill-grid.html splits the cards into two fixed columns at build time, so a
+   card growing ("+N more") never moves cards across columns. */
+.skill-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-stack);
+	align-items: start;
 }
 
-.skill-section + .skill-section {
-	border-top: 1px solid var(--color-border);
-}
-
-.skill-section-title {
-	font-family: "Work Sans", sans-serif;
-	font-size: 1.25rem;
-	font-weight: 700;
-	color: var(--color-text);
-	margin: 0 0 0.35rem;
-}
-
-.skill-section-descr {
-	margin: 0 0 0.75rem;
-	color: var(--color-text-muted);
-	font-size: 0.9rem;
+.skill-grid-column {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-stack);
+	min-width: 0;
 }
 
 .skill-section-label {
-	font-family: "Fira Code", monospace;
-	font-size: 0.72rem;
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
 	font-weight: 500;
 	text-transform: uppercase;
-	letter-spacing: 0.05em;
+	letter-spacing: var(--tracking-label);
 	color: var(--color-text-muted);
-	margin: 0.75rem 0 0.25rem;
+	margin: 1rem 0 0.5rem;
 }
 
-.skill-section-list {
+/* Skill card (skill-section.html): a raised card whose description is small
+   and muted, followed by labelled chip lists */
+.skill-section .card-text {
+	color: var(--color-text-muted);
+	font-size: var(--text-small);
+}
+
+.skill-section .card-body > .skill-section-label:first-child {
+	margin-top: 0;
+}
+
+/* Chip list — a wrapping row of entity chips (skill cards, languages) */
+.chip-list {
 	list-style: none;
 	margin: 0;
 	padding: 0;
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
+}
+
+/* Keep each chip inside the card so a long one truncates instead of overflowing */
+.chip-list > li {
+	min-width: 0;
+	max-width: 100%;
+}
+
+@media screen and (max-width: 768px) {
+	/* One column: the column wrappers dissolve and each card's inline
+	   `order` puts the skills back in data order. */
+	.skill-grid {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch; /* full-width cards, not sized to their content */
+		gap: 1rem;
+	}
+
+	.skill-grid-column {
+		display: contents;
+	}
+}
+
+/* Folding chip lists (chip-more.html): a list ending in a "+N more" chip hides
+   its li.is-extra items until that chip's checkbox is checked. Lists stay fully
+   open without :has() support, and on a card reached via /skills/#id. */
+ul:has(> .chip-more .chip-more-toggle:not(:checked)) > .is-extra {
+	display: none;
+}
+
+.card:target .is-extra {
+	display: list-item !important;
+}
+
+.card:target .chip-more {
+	display: none;
+}
+
+.entity-chip.chip-more-chip {
+	position: relative;
+	cursor: pointer;
+	padding: 0 0.9rem;
+	font-weight: 600;
+	color: var(--color-text-muted) !important;
+	background: transparent;
+	border-style: dashed;
+	border-color: var(--color-border);
+	user-select: none;
+}
+
+.entity-chip.chip-more-chip:hover,
+.entity-chip.chip-more-chip:has(.chip-more-toggle:focus-visible) {
+	color: var(--color-link) !important;
+	border-color: var(--color-link);
+	transform: var(--lift-sm);
+}
+
+.entity-chip.chip-more-chip:has(.chip-more-toggle:focus-visible) {
+	outline: 2px solid var(--color-link);
+	outline-offset: 2px;
+}
+
+/* The checkbox stays focusable for keyboards but is visually hidden */
+.chip-more-toggle {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	pointer-events: none;
+}
+
+.chip-more-toggle:checked ~ .is-more,
+.chip-more-toggle:not(:checked) ~ .is-less {
+	display: none;
 }
 
 /* Entity chip: a link to a project or job, tinted with its --chip-color
@@ -1317,8 +1765,8 @@ main > section + section {
 	   so chips with and without a logo line up. */
 	height: calc(2.25rem + 2px);
 	padding: 0 0.8rem 0 0.25rem;
-	border-radius: 999px;
-	font-size: 0.88rem;
+	border-radius: var(--radius-pill);
+	font-size: var(--text-small);
 	font-weight: 600;
 	line-height: 1.2;
 	color: var(--color-text) !important;
@@ -1326,8 +1774,8 @@ main > section + section {
 	background: color-mix(in srgb, var(--chip-color) 12%, var(--color-surface-raised));
 	border: 1px solid color-mix(in srgb, var(--chip-color) 40%, transparent);
 	transition:
-		border-color 0.15s ease,
-		transform 0.15s ease;
+		border-color var(--ease),
+		transform var(--ease);
 }
 
 .entity-chip:not(:has(.entity-logo)) {
@@ -1337,7 +1785,7 @@ main > section + section {
 a.entity-chip:hover,
 a.entity-chip:focus-visible {
 	border-color: var(--chip-color);
-	transform: translateY(-1px);
+	transform: var(--lift-sm);
 }
 
 /* Logo circle, filled with the inherited --chip-color (entity-logo.html) */
@@ -1382,13 +1830,18 @@ a.entity-chip:focus-visible {
 }
 
 .entity-chip-title {
+	flex-shrink: 0;
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 
 .entity-chip-meta {
+	/* On narrow cards only the role truncates; the name stays whole */
+	min-width: 0;
 	font-weight: 400;
 	color: var(--color-text-muted);
 	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }

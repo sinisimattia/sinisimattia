@@ -2,11 +2,10 @@
 layout: default
 home: true
 ---
+{%- capture intro -%}{%- include intro.md -%}{%- endcapture -%}
+{%- capture intro_body -%}<div class="intro content">{{ intro | markdownify }}</div>{%- endcapture -%}
 <section>
-	<div class="intro content">
-		{%- capture intro -%}{%- include intro.md -%}{%- endcapture -%}
-		{{ intro | markdownify }}
-	</div>
+	{% include card.html tag="div" variant="outline" size="large" unwrap_mobile=true title=site.author.tagline level=1 body=intro_body %}
 </section>
 
 <section>
@@ -24,21 +23,22 @@ home: true
 {%- assign ordered = planned | concat: active | concat: deprecated %}
 {%- assign featured = ordered | where: "featured", true %}
 {%- if featured.size > 0 %}
-<section>
-	<h2 class="title">Featured Projects</h2>
+<section class="page-section">
+	{% include section-header.html title="Featured projects" %}
 	<div class="project-list">
 		{%- for project in featured %}
 		{% include project-card.html project=project %}
 		{%- endfor %}
 	</div>
 	{%- if site.projects.size > 0 %}
-	<p class="projects-viewall"><a href="{{ '/projects' | relative_url }}">View all projects →</a></p>
+	{%- assign more_href = '/projects/' | relative_url %}
+	{% include more-link.html href=more_href label="View all projects" align="end" %}
 	{%- endif %}
 </section>
 {%- endif %}
 
-<section>
-	<h2 class="title">Extras</h2>
+<section class="page-section">
+	{% include section-header.html title="Extras" %}
 	<div class="columns">
 		{%- for item in site.data.extras %}
 		<div class="column">{% include brand-card.html item=item %}</div>

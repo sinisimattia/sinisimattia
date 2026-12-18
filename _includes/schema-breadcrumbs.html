@@ -1,0 +1,23 @@
+{%- comment -%}
+	schema.org BreadcrumbList node, as one JSON object (no trailing comma):
+	Home › [parent] › current page. Its @id is the page URL + "#breadcrumb".
+
+	Params:
+	  url           required, absolute URL of the current page
+	  title         required, name of the current page
+	  parent_title  optional, middle crumb (e.g. "Blog")
+	  parent_url    optional, its path (e.g. "/blog/"); both parent params or neither
+{%- endcomment -%}
+{
+	"@type": "BreadcrumbList",
+	"@id": {{ include.url | append: "#breadcrumb" | jsonify }},
+	"itemListElement": [
+		{ "@type": "ListItem", "position": 1, "name": "Home", "item": {{ "/" | absolute_url | jsonify }} },
+		{%- if include.parent_title and include.parent_url %}
+		{ "@type": "ListItem", "position": 2, "name": {{ include.parent_title | jsonify }}, "item": {{ include.parent_url | absolute_url | jsonify }} },
+		{ "@type": "ListItem", "position": 3, "name": {{ include.title | jsonify }}, "item": {{ include.url | jsonify }} }
+		{%- else %}
+		{ "@type": "ListItem", "position": 2, "name": {{ include.title | jsonify }}, "item": {{ include.url | jsonify }} }
+		{%- endif %}
+	]
+}

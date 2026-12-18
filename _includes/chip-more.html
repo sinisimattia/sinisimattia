@@ -1,0 +1,10 @@
+{%- comment %}
+	Last item of a chip list (<ul>) that folds its overflow: a "+N more" chip that
+	reveals the list's `li.is-extra` items, then reads "Show less". CSS-only: the
+	checkbox inside hides the siblings via `ul:has(> .chip-more .chip-more-toggle:not(:checked))`
+	in app.css; without :has() support every chip simply stays visible.
+	Parameters:
+	count  (required) how many items are folded, shown as "+N more".
+	noun   (optional) what they are, for screen readers, e.g. "projects".
+{% endcomment -%}
+<li class="chip-more"><label class="entity-chip chip-more-chip"><input class="chip-more-toggle" type="checkbox" aria-label="Show {{ include.count }} more {{ include.noun | default: 'items' }}"><span class="chip-more-label is-more" aria-hidden="true">+{{ include.count }} more</span><span class="chip-more-label is-less" aria-hidden="true">Show less</span></label></li>

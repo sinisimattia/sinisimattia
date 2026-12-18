@@ -1,0 +1,11 @@
+{%- comment %}
+	Small mono label: a project tag, a job type, a skill link. Parameters:
+	label    (required) the text.
+	href     (optional) makes the tag a link (hover turns it the accent color).
+	emoji    (optional) shown before the label, hidden from screen readers.
+	variant  (optional) "brand" tints it with the surrounding --brand color;
+	         default is neutral gray. On filled cards and heroes (.is-filled)
+	         every tag switches to white automatically.
+{% endcomment -%}
+{%- assign tag_el = "span" -%}{%- if include.href and include.href != "" -%}{%- assign tag_el = "a" -%}{%- endif -%}
+<{{ tag_el }} class="tag{% if include.variant %} is-{{ include.variant }}{% endif %}"{% if tag_el == "a" %} href="{{ include.href }}"{% endif %}>{% if include.emoji %}<span aria-hidden="true">{{ include.emoji }}</span> {% endif %}{{ include.label }}</{{ tag_el }}>
