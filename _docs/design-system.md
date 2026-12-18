@@ -128,7 +128,7 @@ the number of parameters. Read it as `include["size"]`.
 | `tag.html` | small mono label; `variant="brand"` tints it; `href` makes it a link |
 | `experience-item.html`, `education-item.html` | timeline entries |
 | `post-list-item.html` | blog post or external link teaser (plain card) |
-| `logo.html` | the SNISNI wordmark; `size` small or large, `href`, `link=false`. A linked logo sweeps left to right from the text color to `--color-link` on hover and focus, and left to right back to the text color on leave, with a soft edge (CSS only, any font); instant with reduced motion |
+| `logo.html` | the SNISNI wordmark; `size` small or large, `href`, `link=false`. A linked logo sweeps from the text color to `--color-link` on hover and focus, and back on leave, with a soft edge (CSS only, any font); instant with reduced motion |
 | `header.html`, `site-nav.html` | the site header and its self-building navigation |
 
 Parameterize a component instead of copying it. Jekyll's `include` tag can't

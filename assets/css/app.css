@@ -320,16 +320,11 @@ main > section + section {
 }
 
 /* Logo (logo.html) — the SNISNI wordmark. A linked logo sweeps from the text
-   color to the link color on hover and focus, left to right, and back to the
-   text color the same way when you leave. Two layers clipped to the text: the
-   text color underneath, and the link color on top, whose width animates.
-   - Hover: the link layer is anchored left and grows from 0, its soft edge on
-     the right leading the way.
-   - Leave: it re-anchors right (no visible change while it covers the text)
-     and shrinks to 0, its soft edge now on the left, so the text color comes
-     back in from the left.
-   The layer is 150% wide so its soft third sits outside the logo when full.
-   Works with any font. */
+   color to the link color on hover and focus: the text is painted with a
+   gradient three times its width (text color in the first third, a soft
+   blend in the middle third, link color in the last) and hovering slides it
+   from the first third to the last; leaving slides it back. Solid at rest and
+   at the end; the blend only shows while it moves. Works with any font. */
 .logo {
 	display: inline-block;
 	font-family: var(--font-display);
@@ -342,24 +337,17 @@ main > section + section {
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
 	a.logo {
 		color: transparent !important;
-		background-image:
-			linear-gradient(90deg, transparent, var(--color-link) 33.4%),
-			linear-gradient(var(--color-text), var(--color-text));
-		background-repeat: no-repeat;
-		background-size: 0% 100%, 100% 100%;
-		background-position: right center, 0 0;
+		background-image: linear-gradient(90deg, var(--color-text) 33.4%, var(--color-link) 66.6%);
+		background-size: 300% 100%;
+		background-position: 0 0;
 		-webkit-background-clip: text;
 		background-clip: text;
-		transition: background-size var(--sweep);
+		transition: background-position var(--sweep);
 	}
 
 	a.logo:hover,
 	a.logo:focus-visible {
-		background-image:
-			linear-gradient(90deg, var(--color-link) 66.6%, transparent),
-			linear-gradient(var(--color-text), var(--color-text));
-		background-size: 150% 100%, 100% 100%;
-		background-position: left center, 0 0;
+		background-position: 100% 0;
 	}
 }
 
