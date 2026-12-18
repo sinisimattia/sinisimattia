@@ -82,7 +82,7 @@
 	--size-logo-lg: clamp(3.125rem, 12vw, 6.875rem); /* wordmark, large */
 
 	/* Elevation */
-	--shadow-soft: 0 10px 25px -20px var(--color-shadow);     /* pills, raised cards */
+	--shadow-soft: 0 10px 25px -20px var(--color-shadow);     /* raised cards */
 	--shadow-raised: 0 20px 30px -15px var(--color-shadow);   /* filled and banner cards, project hero, card hover */
 
 	/* Space */
@@ -91,7 +91,7 @@
 	--header-height: 5rem;      /* sticky header, so jumps to #anchors clear it */
 
 	/* Motion */
-	--lift: translateY(-2px);   /* hover on cards, pills and jump links */
+	--lift: translateY(-2px);   /* hover on cards and buttons */
 	--lift-sm: translateY(-1px);/* hover on small chips */
 	--ease: 0.15s ease;
 	--sweep: 0.5s cubic-bezier(0.4, 0, 0.2, 1); /* the logo's hue sweep */
@@ -262,50 +262,6 @@ main > section + section {
 	margin-bottom: 0.75rem;
 }
 
-/* Pills sit on the light footer, so flip the filled-card pill (white-on-translucent)
-   to a readable dark-text variant while keeping the same shape and hover lift. */
-.footer .pill {
-	background: var(--color-surface-raised);
-	color: var(--color-text) !important;
-	border-color: var(--color-border);
-	box-shadow: var(--shadow-soft);
-}
-
-.footer .pill:hover {
-	background: var(--color-surface-raised);
-	border-color: var(--color-link);
-	color: var(--color-link) !important;
-}
-
-/* Stacked label inside the contact pill: name over a small gray handle */
-.footer .pill .pill-text {
-	display: flex;
-	flex-direction: column;
-	line-height: 1.2;
-	text-align: left;
-}
-
-.footer .pill .pill-name {
-	font-weight: 600;
-}
-
-.footer .pill .pill-handle {
-	font-family: var(--font-mono);
-	font-size: var(--text-label);
-	font-weight: 400;
-	color: var(--color-text-muted);
-}
-
-/* Utility: Text */
-.has-text-weight-semibold {
-	font-weight: 600;
-}
-
-/* Utility: Spacing */
-.mt-3 {
-	margin-top: 0.75rem;
-}
-
 /* Site header (header.html) — one variant everywhere: logo on the left,
    navigation on the right. */
 .site-header {
@@ -338,6 +294,12 @@ main > section + section {
 /* Anchored targets (#section, a skill card) land below the sticky header */
 html {
 	scroll-padding-top: var(--header-height);
+}
+
+/* …but things inside the header are always in view: cancel that padding for
+   them, or focusing one (the Menu toggle, a nav link) would scroll the page */
+.site-header * {
+	scroll-margin-top: calc(-1 * var(--header-height));
 }
 
 .site-header-inner {
@@ -395,7 +357,7 @@ html {
 }
 
 .site-nav-toggle,
-.site-nav-button {
+.site-nav:not(.is-collapsed) .site-nav-button {
 	display: none;
 }
 
@@ -443,21 +405,6 @@ html {
 	pointer-events: none;
 }
 
-.site-nav.is-collapsed .site-nav-button {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	min-height: 2.75rem; /* comfortable tap target */
-	padding: 0 1rem;
-	border: 1px solid var(--color-border);
-	border-radius: var(--radius-pill);
-	font-weight: 600;
-	color: var(--color-text);
-	cursor: pointer;
-	user-select: none;
-	transition: border-color var(--ease), color var(--ease);
-}
-
 .site-nav.is-collapsed .site-nav-toggle:focus-visible + .site-nav-button {
 	outline: 2px solid var(--color-link);
 	outline-offset: 2px;
@@ -465,7 +412,7 @@ html {
 
 .site-nav.is-collapsed .site-nav-toggle:checked + .site-nav-button {
 	border-color: var(--color-link);
-	color: var(--color-link);
+	color: var(--color-link) !important;
 }
 
 /* Three bars that turn into an × when open */
@@ -767,13 +714,6 @@ html {
 	padding-top: 0.5rem;
 }
 
-/* A filled card's solid pill takes the card's hue as its text color */
-.card.is-filled .pill.is-solid {
-	background: var(--color-on-fill);
-	color: var(--card-hue, var(--brand, var(--hue-neutral))) !important;
-	border-color: var(--color-on-fill);
-}
-
 @media screen and (max-width: 768px) {
 	.card {
 		--card-pad: 1.25rem;
@@ -798,63 +738,120 @@ html {
 	height: 100%;
 }
 
-/* Pill button — white-on-translucent, for filled cards */
-.pill {
+/* Button (button.html) — the one button. Two variants, both pill-shaped:
+   primary (solid) and secondary (outlined). On light surfaces they use the
+   text color and turn the interactive blue on hover; inside a filled card
+   (.is-filled) they turn white, and a primary button's text takes the card's
+   hue. Specializations (jump-link, contact-link, site-nav-button) only adjust
+   their content. */
+.button {
+	--button-ink: var(--color-text);         /* fill or outline color */
+	--button-on-ink: var(--color-bg);        /* text on a primary fill */
+	--button-hover: var(--color-link);
+	--button-on-hover: var(--color-on-fill);
 	display: inline-flex;
 	align-items: center;
-	gap: 0.4rem;
-	padding: 0.55rem 1.1rem;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 2.75rem; /* comfortable tap target */
+	padding: 0.4rem 1.1rem;
+	border: 1px solid var(--button-ink);
 	border-radius: var(--radius-pill);
 	font-weight: 600;
-	background: color-mix(in srgb, var(--color-on-fill) 18%, transparent);
-	color: var(--color-on-fill) !important;
-	border: 1px solid color-mix(in srgb, var(--color-on-fill) 35%, transparent);
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	user-select: none;
 	transition:
 		background var(--ease),
+		border-color var(--ease),
+		color var(--ease),
+		opacity var(--ease),
 		transform var(--ease);
 }
 
-.pill:hover {
-	background: color-mix(in srgb, var(--color-on-fill) 30%, transparent);
+.button:hover,
+.button:focus-visible {
 	transform: var(--lift);
 }
 
-/* Pill variants for light backgrounds (project cards), driven by --brand.
-   The bare .pill is white-on-translucent and only reads on colored cards. */
-.pill.is-brand {
-	background: var(--brand, var(--hue-neutral));
-	color: var(--color-on-fill) !important;
-	border-color: var(--brand, var(--hue-neutral));
+.button.is-primary {
+	background: var(--button-ink);
+	color: var(--button-on-ink) !important;
 }
 
-.pill.is-brand:hover {
-	filter: brightness(0.92);
-	transform: var(--lift);
+.button.is-primary:hover,
+.button.is-primary:focus-visible {
+	background: var(--button-hover);
+	border-color: var(--button-hover);
+	color: var(--button-on-hover) !important;
 }
 
-.pill.is-ghost {
+.button.is-secondary {
 	background: transparent;
-	color: var(--brand, var(--color-text)) !important;
-	border-color: var(--brand, var(--color-border));
+	border-color: color-mix(in srgb, var(--button-ink) 25%, transparent);
+	color: var(--button-ink) !important;
 }
 
-.pill.is-ghost:hover {
-	background: var(--brand, var(--hue-neutral));
-	color: var(--color-on-fill) !important;
-	transform: var(--lift);
+.button.is-secondary:hover,
+.button.is-secondary:focus-visible {
+	border-color: var(--button-hover);
+	color: var(--button-hover) !important;
 }
 
-.pill-list {
-	list-style: none !important;
-	padding: 0 !important;
-	margin: 0 !important;
+/* On a filled surface: white, with the card's hue as the primary's text */
+.is-filled .button {
+	--button-ink: var(--color-on-fill);
+	--button-on-ink: var(--card-hue, var(--brand, var(--hue-neutral)));
+}
+
+.is-filled .button.is-primary:hover,
+.is-filled .button.is-primary:focus-visible {
+	background: var(--button-ink);
+	border-color: var(--button-ink);
+	color: var(--button-on-ink) !important;
+	opacity: 0.9;
+}
+
+.is-filled .button.is-secondary {
+	background: color-mix(in srgb, var(--color-on-fill) 12%, transparent);
+	border-color: color-mix(in srgb, var(--color-on-fill) 50%, transparent);
+}
+
+.is-filled .button.is-secondary:hover,
+.is-filled .button.is-secondary:focus-visible {
+	background: var(--button-ink);
+	border-color: var(--button-ink);
+	color: var(--button-on-ink) !important;
+}
+
+/* A wrapping row of buttons (footer contacts, card link lists) */
+.button-list {
+	list-style: none;
+	margin: 0.75rem 0 0;
+	padding: 0;
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.6rem;
 }
 
-.pill-list li + li {
-	margin-top: 0 !important;
+/* Contact link (contact-card.html): emoji, then the name over a small handle */
+.contact-link-text {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.2;
+	text-align: left;
+}
+
+.contact-link-handle {
+	font-family: var(--font-mono);
+	font-size: var(--text-label);
+	font-weight: 400;
+	color: var(--color-text-muted);
+}
+
+.contact-link:hover .contact-link-handle {
+	color: inherit;
 }
 
 /* Project cards — one per row. When a banner exists it becomes the card
@@ -884,27 +881,9 @@ html {
 	gap: 0.6rem;
 }
 
-.jump-link {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.5rem;
-	padding: 0.45rem 0.55rem 0.45rem 1rem;
-	border-radius: var(--radius-pill);
-	background: var(--color-surface);
-	color: var(--color-text) !important;
-	font-weight: 600;
-	transition:
-		color var(--ease),
-		transform var(--ease);
-}
-
-.jump-link:not(:has(.jump-link-count)) {
-	padding-right: 1rem;
-}
-
-.jump-link:hover {
-	color: var(--color-link) !important;
-	transform: var(--lift);
+/* Jump link (jump-link.html): a secondary button with an optional count */
+.jump-link:has(.jump-link-count) {
+	padding-right: 0.5rem;
 }
 
 .jump-link-count {
@@ -912,7 +891,7 @@ html {
 	font-size: var(--text-label);
 	font-weight: 500;
 	color: var(--color-text-muted);
-	background: var(--color-surface-raised);
+	background: var(--color-surface);
 	border-radius: var(--radius-pill);
 	padding: 0.05rem 0.5rem;
 }
@@ -1368,27 +1347,6 @@ a.tag:focus-visible {
 
 /* Primary action flips to solid white (brand text) for contrast;
    the secondary action becomes a white outline. */
-.is-filled .pill.is-brand {
-	background: var(--color-on-fill);
-	color: var(--brand, var(--color-text)) !important;
-	border-color: var(--color-on-fill);
-}
-
-.is-filled .pill.is-brand:hover {
-	filter: none;
-	opacity: 0.9;
-}
-
-.is-filled .pill.is-ghost {
-	color: var(--color-on-fill) !important;
-	border-color: color-mix(in srgb, var(--color-on-fill) 70%, transparent);
-}
-
-.is-filled .pill.is-ghost:hover {
-	background: var(--color-on-fill);
-	color: var(--brand, var(--color-text)) !important;
-}
-
 @media screen and (max-width: 768px) {
 	.project-card {
 		min-height: 240px;
@@ -1492,12 +1450,11 @@ a.tag:focus-visible {
 	max-width: 60ch;
 }
 
-.project-hero-cta {
+.project-hero-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem;
 	margin-top: 1.25rem;
-}
-
-.project-page-cta {
-	margin: 1rem 0 1.5rem;
 }
 
 /* Screen reader only */

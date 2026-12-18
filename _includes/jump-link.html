@@ -1,7 +1,8 @@
 {%- comment %}
-	One chip in a page-header.html jump nav. Parameters:
+	One jump link in a page-header.html nav: a secondary button. Parameters:
 	href   (required) target, usually "#section-id".
 	label  (required) visible text.
 	count  (optional) number shown in a small mono badge.
 {% endcomment -%}
-<a class="jump-link" href="{{ include.href }}">{{ include.label }}{% if include.count %} <span class="jump-link-count">{{ include.count }}</span>{% endif %}</a>
+{%- capture jump_label %}{{ include.label }}{% if include.count %} <span class="jump-link-count">{{ include.count }}</span>{% endif %}{% endcapture -%}
+{% include button.html href=include.href label=jump_label variant="secondary" class="jump-link" %}

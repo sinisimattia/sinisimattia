@@ -1,7 +1,12 @@
-<a class="pill" href="{{ include.link.url }}"{% if include.link.url contains 'http' %} target="_blank" rel="noopener"{% endif %}>
-	<span class="pill-emoji">{{ include.link.emoji }}</span>
-	<span class="pill-text">
-		<span class="pill-name">{{ include.link.name }}</span>
-		<span class="pill-handle">{{ include.link.handle }}</span>
-	</span>
-</a>
+{%- comment %}
+	A contact link in the footer: a secondary button with an emoji and the
+	network's name over its handle. Parameters:
+	link (required) an entry of _data/contact.yml (url, emoji, name, handle).
+{% endcomment -%}
+{%- assign contact_external = false -%}
+{%- if include.link.url contains "http" -%}{%- assign contact_external = true -%}{%- endif -%}
+{%- capture contact_label -%}
+<span class="contact-link-emoji" aria-hidden="true">{{ include.link.emoji }}</span>
+<span class="contact-link-text"><span class="contact-link-name">{{ include.link.name }}</span><span class="contact-link-handle">{{ include.link.handle }}</span></span>
+{%- endcapture -%}
+{% include button.html href=include.link.url label=contact_label variant="secondary" class="contact-link" external=contact_external %}

@@ -12,9 +12,9 @@
 			</div>
 			<p class="project-card-descr">{{ include.project.description }}</p>
 			<div class="project-card-actions">
-				<a class="pill is-brand" href="{{ include.project.url }}">View project →</a>
-				{% if include.project.external_url %}<a class="pill is-ghost" href="{{ include.project.external_url }}" target="_blank" rel="noopener">Visit site ↗</a>{% endif %}
-				{% if include.project.repo_url %}<a class="pill is-ghost" href="{{ include.project.repo_url }}" target="_blank" rel="noopener">Source ↗</a>{% endif %}
+				{% include button.html href=include.project.url label="View project →" %}
+				{% if include.project.external_url %}{% include button.html href=include.project.external_url label="Visit site ↗" variant="secondary" external=true %}{% endif %}
+				{% if include.project.repo_url %}{% include button.html href=include.project.repo_url label="Source ↗" variant="secondary" external=true %}{% endif %}
 			</div>
 		</div>
 		{%- capture card_skills -%}{% if include.show_skills == true %}{% include skill-chips.html project_slug=include.project.slug %}{% endif %}{%- endcapture -%}

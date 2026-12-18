@@ -1,0 +1,13 @@
+{%- comment %}
+	The one button (a link styled as a button). Parameters:
+	href      (required) where it goes.
+	label     (required) text, or captured HTML (e.g. an emoji and two lines).
+	variant   "primary" (default; solid) | "secondary" (outlined).
+	external  true opens in a new tab (target="_blank" rel="noopener").
+	class     extra classes for a specialization, e.g. "jump-link".
+	On light surfaces buttons use the text color and turn the interactive blue
+	on hover; inside a filled card (.is-filled) they turn white, and a primary
+	button's text takes the card's hue. No per-page button styles.
+{% endcomment -%}
+{%- assign button_variant = include.variant | default: "primary" -%}
+<a class="button is-{{ button_variant }}{% if include.class %} {{ include.class }}{% endif %}" href="{{ include.href }}"{% if include.external %} target="_blank" rel="noopener"{% endif %}>{{ include.label }}</a>

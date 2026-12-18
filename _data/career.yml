@@ -9,7 +9,6 @@
   cta:
     label: "Browse skills →"
     url: "/skills/"
-    solid: true
 - variant: "is-neutral"
   emoji: "💼"
   eyebrow: "Where I've worked"
@@ -18,4 +17,3 @@
   cta:
     label: "See experience →"
     url: "/experience/"
-    solid: true

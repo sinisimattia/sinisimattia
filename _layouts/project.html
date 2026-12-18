@@ -45,8 +45,12 @@ layout: default
 			{%- endcapture -%}
 			{%- assign worked_as_links = worked_as_links | strip -%}
 			{% if worked_as_links != "" %}<p class="project-worked-as">Worked on as {{ worked_as_links }}</p>{% endif %}
-			{% if page.external_url %}<a class="pill is-brand project-hero-cta" href="{{ page.external_url }}" target="_blank" rel="noopener">Visit site ↗</a>{% endif %}
-				{% if page.repo_url %}<a class="pill is-ghost project-hero-cta" href="{{ page.repo_url }}" target="_blank" rel="noopener">Source ↗</a>{% endif %}
+			{%- capture hero_actions -%}
+				{% if page.external_url %}{% include button.html href=page.external_url label="Visit site ↗" external=true %}{% endif %}
+				{% if page.repo_url %}{% include button.html href=page.repo_url label="Source ↗" variant="secondary" external=true %}{% endif %}
+			{%- endcapture -%}
+			{%- assign hero_actions = hero_actions | strip -%}
+			{% if hero_actions != "" %}<div class="project-hero-actions">{{ hero_actions }}</div>{% endif %}
 		</div>
 	</header>
 	<div class="content article-body">{{ content }}</div>

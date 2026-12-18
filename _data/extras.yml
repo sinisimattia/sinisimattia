@@ -6,7 +6,6 @@
   cta:
     label: "Read the blog →"
     url: "/blog"
-    solid: true
 - variant: "is-blue"
   emoji: "📷"
   eyebrow: "Behind the lens"
@@ -15,4 +14,3 @@
   cta:
     label: "View on Pexels →"
     url: "https://www.pexels.com/@mattia-sinisi-173186222/"
-    solid: false

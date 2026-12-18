@@ -3,19 +3,22 @@
 	_data/career.yml). Parameters:
 	item (required) a data entry: variant ("is-neutral", "is-orange", "is-blue",
 	     i.e. a content hue), emoji, eyebrow, title, description, and either cta
-	     (label, url, solid) or links (a list of name and url).
-	The variant picks the matching --gradient-* fill and --hue-* pill color.
+	     (label, url: a primary button) or links (a list of name and url:
+	     secondary buttons).
+	The variant picks the matching --gradient-* fill and --hue-* button color.
 {% endcomment -%}
 {%- assign brand_hue = include.item.variant | default: "is-neutral" | remove_first: "is-" -%}
 {%- capture brand_fill %}var(--gradient-{{ brand_hue }}){% endcapture -%}
 {%- capture brand_pill %}var(--hue-{{ brand_hue }}){% endcapture -%}
 {%- capture brand_actions -%}
 	{%- if include.item.cta -%}
-	<a class="pill{% if include.item.cta.solid %} is-solid{% endif %}" href="{{ include.item.cta.url }}">{{ include.item.cta.label }}</a>
+	{%- assign brand_external = false -%}
+	{%- if include.item.cta.url contains "://" -%}{%- assign brand_external = true -%}{%- endif -%}
+	{% include button.html href=include.item.cta.url label=include.item.cta.label external=brand_external %}
 	{%- elsif include.item.links -%}
-	<ul class="pill-list">
+	<ul class="button-list">
 		{%- for link in include.item.links %}
-		<li><a class="pill" href="{{ link.url }}">{{ link.name }}</a></li>
+		<li>{% include button.html href=link.url label=link.name variant="secondary" %}</li>
 		{%- endfor %}
 	</ul>
 	{%- endif -%}
