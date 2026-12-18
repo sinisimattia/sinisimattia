@@ -1,9 +1,14 @@
 /* Fonts are loaded non-render-blocking via <link> in _includes/head.html. */
 
-/* Color tokens — named for what they're used for, never for what they look
-   like. Raw color values live only here: components reference the tokens, and
-   dark mode redefines the same names below, so no component needs its own
-   dark-mode rule. */
+/* Color tokens — three layers, each with one job. Raw color values live only
+   here; components reference the tokens, and dark mode redefines the same
+   names below, so no component needs its own dark-mode rule.
+   1. Neutral frame — text, surfaces, rules. Quiet, so content colors stand out.
+   2. Interactive — one color (--color-link) for everything clickable: links,
+      hovers, focus rings, the card you jumped to.
+   3. Content hues — colors that belong to things (a project's brand_color, a
+      homepage card), never to the site. There is no site brand color: the
+      SNISNI wordmark is the identity. */
 :root {
 	color-scheme: light dark;
 
@@ -11,28 +16,31 @@
 	--color-bg: #fff;                    /* page background */
 	--color-surface: #f5f5f5;            /* panels and chips on the page */
 	--color-surface-raised: #fff;        /* elements sitting on a surface */
-	--color-divider: #f5f5f5;            /* rules between stacked items */
+	--color-divider: #ebebeb;            /* rules between stacked items; visible on bg and surface */
 	--color-border: rgba(0, 0, 0, 0.1);  /* outlines on raised elements */
 	--color-shadow: rgba(0, 0, 0, 0.5);
 
 	/* Text on the page */
 	--color-text: #1a1a1a;
 	--color-text-muted: #6b6b6b;         /* meta, counts, subtitles; ≥ 4.5:1 on bg and surface */
+
+	/* 2. Interactive — the only color that means "you can click this" */
 	--color-link: #004cff;
-	--color-accent: #c7006d;             /* emphasis on the page: hovers, rules */
 
 	/* Code blocks — dark in both modes */
 	--color-code-bg: #1a1a1a;
 	--color-code-text: #f5f5f5;
 
-	/* Fills — brand-colored backgrounds, identical in both modes, so anything
-	   placed on them uses --color-on-fill */
-	--color-brand: #c7006d;              /* site brand; default project --brand */
+	/* 3. Content hues — fills for homepage cards and the fallback for anything
+	   without its own brand_color. Identical in both modes, so anything placed
+	   on them uses --color-on-fill. Add a hue here to give a card a new color. */
 	--color-on-fill: #fff;
-	--gradient-brand: linear-gradient(135deg, var(--color-brand), #ff6600);
-	--gradient-link: linear-gradient(135deg, #004cff, #00b4d8);
-	--color-neutral: #2e2e2e;
-	--gradient-neutral: linear-gradient(135deg, var(--color-neutral), #6b6b6b);
+	--hue-neutral: #2e2e2e;              /* default fill when a thing has no color */
+	--hue-orange: #cc4a00;
+	--hue-blue: #004cff;
+	--gradient-neutral: linear-gradient(135deg, var(--hue-neutral), #6b6b6b);
+	--gradient-orange: linear-gradient(135deg, #9a3412, var(--hue-orange));
+	--gradient-blue: linear-gradient(135deg, var(--hue-blue), #00b4d8);
 
 	/* Project status dots */
 	--color-status-active: #2f9e5c;
@@ -97,7 +105,6 @@
 		--color-text: #ececec;
 		--color-text-muted: #a3a3a3;
 		--color-link: #7aa2ff;
-		--color-accent: #ff4fa3;
 
 		--color-code-bg: #1f1f1f;
 	}
@@ -213,7 +220,7 @@ main > section + section {
 .content blockquote {
 	margin: 1.5em 0;
 	padding: 0.5em 1.25em;
-	border-left: 4px solid var(--color-accent);
+	border-left: 4px solid var(--color-divider);
 	color: var(--color-text-muted);
 }
 
@@ -265,8 +272,8 @@ main > section + section {
 
 .footer .pill:hover {
 	background: var(--color-surface-raised);
-	border-color: var(--color-accent);
-	color: var(--color-accent) !important;
+	border-color: var(--color-link);
+	color: var(--color-link) !important;
 }
 
 /* Stacked label inside the contact pill: name over a small gray handle */
@@ -377,16 +384,20 @@ main > section + section {
 	flex: 1 1 auto;
 }
 
-.brand-card.is-primary {
-	background-image: var(--gradient-brand);
-}
-
-.brand-card.is-link {
-	background-image: var(--gradient-link);
-}
-
+/* Variant = content hue (_data/extras.yml, career.yml `variant`) */
 .brand-card.is-neutral {
+	--card-hue: var(--hue-neutral);
 	background-image: var(--gradient-neutral);
+}
+
+.brand-card.is-orange {
+	--card-hue: var(--hue-orange);
+	background-image: var(--gradient-orange);
+}
+
+.brand-card.is-blue {
+	--card-hue: var(--hue-blue);
+	background-image: var(--gradient-blue);
 }
 
 /* Pill button used inside brand cards */
@@ -410,24 +421,18 @@ main > section + section {
 	transform: var(--lift);
 }
 
-.brand-card.is-primary .pill.is-solid {
+.brand-card .pill.is-solid {
 	background: var(--color-on-fill);
-	color: var(--color-brand) !important;
-	border-color: var(--color-on-fill);
-}
-
-.brand-card.is-neutral .pill.is-solid {
-	background: var(--color-on-fill);
-	color: var(--color-neutral) !important;
+	color: var(--card-hue, var(--hue-neutral)) !important;
 	border-color: var(--color-on-fill);
 }
 
 /* Pill variants for light backgrounds (project cards), driven by --brand.
    The bare .pill is white-on-translucent and only reads on colored cards. */
 .pill.is-brand {
-	background: var(--brand, var(--color-brand));
+	background: var(--brand, var(--hue-neutral));
 	color: var(--color-on-fill) !important;
-	border-color: var(--brand, var(--color-brand));
+	border-color: var(--brand, var(--hue-neutral));
 }
 
 .pill.is-brand:hover {
@@ -437,12 +442,12 @@ main > section + section {
 
 .pill.is-ghost {
 	background: transparent;
-	color: var(--brand, var(--color-brand)) !important;
-	border-color: var(--brand, var(--color-brand));
+	color: var(--brand, var(--color-text)) !important;
+	border-color: var(--brand, var(--color-border));
 }
 
 .pill.is-ghost:hover {
-	background: var(--brand, var(--color-brand));
+	background: var(--brand, var(--hue-neutral));
 	color: var(--color-on-fill) !important;
 	transform: var(--lift);
 }
@@ -506,7 +511,7 @@ main > section + section {
 }
 
 .jump-link:hover {
-	color: var(--color-accent) !important;
+	color: var(--color-link) !important;
 	transform: var(--lift);
 }
 
@@ -705,8 +710,9 @@ main > section + section {
 	margin: 0.5rem 0 0;
 }
 
+/* --brand is the project's brand_color, set inline; components fall back to
+   the neutral hue (fills) or muted text when a project has none. */
 .project-card {
-	--brand: var(--color-brand);
 	position: relative;
 	display: flex;
 	min-height: 280px;
@@ -717,17 +723,17 @@ main > section + section {
 
 .project-card.has-no-banner {
 	background: var(--color-surface);
-	border-left: 5px solid var(--brand);
+	border-left: 5px solid var(--brand, var(--color-text-muted));
 }
 
 .project-card.has-banner,
 .project-hero.has-banner {
-	background-color: var(--brand);
+	background-color: var(--brand, var(--hue-neutral));
 	background-image:
 		linear-gradient(
 			135deg,
-			color-mix(in srgb, var(--brand) 60%, transparent),
-			color-mix(in srgb, var(--brand) 38%, transparent)
+			color-mix(in srgb, var(--brand, var(--hue-neutral)) 60%, transparent),
+			color-mix(in srgb, var(--brand, var(--hue-neutral)) 38%, transparent)
 		),
 		var(--banner);
 	background-size: cover;
@@ -739,7 +745,7 @@ main > section + section {
 /* No banner but a brand color: fill with the brand color */
 .project-card.has-brand-bg,
 .project-hero.has-brand-bg {
-	background: var(--brand);
+	background: var(--brand, var(--hue-neutral));
 	color: var(--color-on-fill);
 }
 
@@ -831,16 +837,17 @@ main > section + section {
 	font-weight: 600;
 	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
-	color: var(--brand, var(--color-brand));
-	background: color-mix(in srgb, var(--brand, var(--color-brand)) 12%, transparent);
-	border: 1px solid color-mix(in srgb, var(--brand, var(--color-brand)) 35%, transparent);
+	color: var(--brand, var(--color-text-muted));
+	background: color-mix(in srgb, var(--brand, var(--color-text-muted)) 12%, transparent);
+	border: 1px solid color-mix(in srgb, var(--brand, var(--color-text-muted)) 35%, transparent);
 	border-radius: var(--radius-pill);
 	padding: 0.25rem 0.7rem;
 }
 
 /* Tag (tag.html) — a soft, borderless, lowercase mono pill, so it reads as a
    different kind of label from the outlined uppercase category pill. Neutral
-   by default; .is-brand tints it with --brand; a linked tag turns accent on hover. */
+   by default; .is-brand tints it with the thing's own --brand; a linked tag
+   turns the interactive blue on hover. */
 .tag {
 	display: inline-flex;
 	align-items: center;
@@ -858,13 +865,13 @@ main > section + section {
 }
 
 .tag.is-brand {
-	color: var(--brand, var(--color-brand));
-	background: color-mix(in srgb, var(--brand, var(--color-brand)) 12%, transparent);
+	color: var(--brand, var(--color-text-muted));
+	background: color-mix(in srgb, var(--brand, var(--color-text-muted)) 12%, transparent);
 }
 
 a.tag:hover,
 a.tag:focus-visible {
-	color: var(--color-accent);
+	color: var(--color-link);
 }
 
 /* Tag lists (skill-chips.html) */
@@ -922,7 +929,7 @@ a.tag:focus-visible {
 }
 
 .project-card-title a:hover {
-	color: var(--brand) !important;
+	color: var(--brand, var(--color-text)) !important;
 }
 
 .project-card-descr {
@@ -978,7 +985,7 @@ a.tag:focus-visible {
    the secondary action becomes a white outline. */
 .is-filled .pill.is-brand {
 	background: var(--color-on-fill);
-	color: var(--brand) !important;
+	color: var(--brand, var(--color-text)) !important;
 	border-color: var(--color-on-fill);
 }
 
@@ -994,7 +1001,7 @@ a.tag:focus-visible {
 
 .is-filled .pill.is-ghost:hover {
 	background: var(--color-on-fill);
-	color: var(--brand) !important;
+	color: var(--brand, var(--color-text)) !important;
 }
 
 @media screen and (max-width: 768px) {
@@ -1328,8 +1335,8 @@ a.tag:focus-visible {
 
 /* Arriving from a skill chip (/skills/#id) highlights the card. */
 .skill-section:target {
-	border-color: var(--color-accent);
-	box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 20%, transparent);
+	border-color: var(--color-link);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-link) 20%, transparent);
 }
 
 .skill-section-header {
@@ -1443,13 +1450,13 @@ ul:has(> .chip-more .chip-more-toggle:not(:checked)) > .is-extra {
 
 .entity-chip.chip-more-chip:hover,
 .entity-chip.chip-more-chip:has(.chip-more-toggle:focus-visible) {
-	color: var(--color-accent) !important;
-	border-color: var(--color-accent);
+	color: var(--color-link) !important;
+	border-color: var(--color-link);
 	transform: var(--lift-sm);
 }
 
 .entity-chip.chip-more-chip:has(.chip-more-toggle:focus-visible) {
-	outline: 2px solid var(--color-accent);
+	outline: 2px solid var(--color-link);
 	outline-offset: 2px;
 }
 

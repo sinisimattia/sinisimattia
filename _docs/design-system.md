@@ -9,7 +9,9 @@ or hard-coded values to a page.
 
 | Group | Tokens | Change it to… |
 |---|---|---|
-| Color | `--color-bg`, `--color-surface`, `--color-surface-raised`, `--color-divider`, `--color-border`, `--color-text`, `--color-text-muted`, `--color-link`, `--color-accent`, `--color-brand`, gradients, status colors | re-theme; dark mode redefines the same names |
+| Color · frame | `--color-bg`, `--color-surface`, `--color-surface-raised`, `--color-divider`, `--color-border`, `--color-text`, `--color-text-muted` | re-theme the neutral frame; dark mode redefines the same names |
+| Color · interactive | `--color-link` | the one color for anything clickable: links, hovers, focus, `:target` |
+| Color · content hues | `--hue-neutral`, `--hue-orange`, `--hue-blue`, matching `--gradient-*`, status colors | colors that belong to things (homepage cards, fallback fill) |
 | Type | `--font-body`, `--font-mono`, `--font-display`, `--weight-heading`, `--weight-title`, `--tracking-label` | swap fonts or heading weight everywhere |
 | Type scale | `--text-label` 12, `--text-small` 14, `--text-body` 16, `--text-lede` 18, `--text-subtitle` 21, `--text-title` 24, `--text-heading` 28, `--text-display` 32 (px) | resize a role everywhere; pick a step by role, never write a raw `font-size` |
 | Shape | `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-pill` | make the site sharper or rounder |
@@ -21,6 +23,21 @@ Rule: a component uses a token, never a raw color, radius, shadow, font name or
 font size. Emoji and the wordmark are the only sizes outside the scale.
 `--font-display` (Climate Crisis) is for the SNISNI wordmark only; every other
 heading uses `--font-body`.
+
+## Color: three layers
+
+1. **Neutral frame.** Text, surfaces and rules stay black, white and gray so
+   the content colors stand out.
+2. **Interactive.** `--color-link` is the only color that means "clickable".
+   Hovers, focus rings and the card you jump to all use it. There's no separate
+   accent color.
+3. **Content hues.** Color belongs to things, not to the site. Projects bring
+   their own `brand_color` (exposed as `--brand`); homepage cards pick a
+   `variant` (`is-neutral`, `is-orange`, `is-blue`). Anything without a color
+   falls back to `--hue-neutral` for fills and muted text for labels.
+
+There's no site brand color. The SNISNI wordmark is the identity. To add a card
+color, add a `--hue-*` and `--gradient-*` pair, plus a `.brand-card.is-*` rule.
 
 ## Page structure
 

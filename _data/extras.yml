@@ -1,4 +1,4 @@
-- variant: "is-primary"
+- variant: "is-orange"
   emoji: "📝"
   eyebrow: "From the blog"
   title: "Blog"
@@ -7,7 +7,7 @@
     label: "Read the blog →"
     url: "/blog"
     solid: true
-- variant: "is-link"
+- variant: "is-blue"
   emoji: "📷"
   eyebrow: "Behind the lens"
   title: "Photography"

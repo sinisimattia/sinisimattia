@@ -1,5 +1,6 @@
 # Homepage cards linking to the career pages, rendered with _includes/brand-card.html
-# (same fields as _data/extras.yml). variant picks the card background.
+# (same fields as _data/extras.yml). variant picks the card background:
+# "is-neutral", "is-orange" or "is-blue" (content hues in assets/css/app.css).
 - variant: "is-neutral"
   emoji: "🧰"
   eyebrow: "What I work with"
