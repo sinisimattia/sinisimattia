@@ -1,0 +1,18 @@
+{%- comment %}
+	Top of an index page (projects, skills, experience, blog): the page title,
+	an optional lede and optional jump links to the page's sections. Parameters:
+	title  (required) the page's h1, usually page.title.
+	lede   (optional) one or two sentences under the title, usually page.description.
+	jump   (optional) jump-link.html items, captured by the caller; rendered in a <nav>.
+	label  (optional) accessible name for the jump nav, e.g. "Project categories".
+{% endcomment -%}
+<header class="page-header">
+	<h1 class="title">{{ include.title }}</h1>
+	{%- if include.lede and include.lede != "" %}
+	<p class="page-lede">{{ include.lede }}</p>
+	{%- endif %}
+	{%- assign page_header_jump = include.jump | strip %}
+	{%- if page_header_jump != "" %}
+	<nav class="jump-nav" aria-label="{{ include.label | default: 'On this page' }}">{{ page_header_jump }}</nav>
+	{%- endif %}
+</header>

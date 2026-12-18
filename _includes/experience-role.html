@@ -12,7 +12,7 @@
 	<span class="experience-location">{{ include.role.location }}</span>
 	{%- endif %}
 	{%- if include.show_type != false %}
-	<span class="project-tag">{{ include.role.type }}</span>
+	{% include tag.html label=include.role.type variant="brand" %}
 	{%- endif %}
 </p>
 {%- if include.role.description and include.role.description != "" and include.show_summary != false %}

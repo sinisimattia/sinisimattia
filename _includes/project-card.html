@@ -23,7 +23,7 @@
 			<p class="project-meta">
 				{% if card_category %}<span class="project-category">{{ card_category }}</span>{% endif %}
 				{% if include.project.status %}<span class="project-status is-{{ include.project.status }}">{{ include.project.status }}</span>{% endif %}
-				{% for tag in include.project.tags %}<span class="project-tag">{{ tag }}</span>{% endfor %}
+				{% for tag in include.project.tags %}{% include tag.html label=tag variant="brand" %}{% endfor %}
 			</p>
 			{{ card_skills }}
 		</aside>

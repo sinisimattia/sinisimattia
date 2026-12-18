@@ -2,4 +2,5 @@
 	Renders one skill from site.data.skills as a link chip to its section on /skills/. Parameters:
 	skill (required) one skill entry from a group's `skills` list.
 {% endcomment -%}
-<a class="skill-chip" href="{{ '/skills/' | relative_url }}#{{ include.skill.id }}"><span aria-hidden="true">{{ include.skill.emoji }}</span> {{ include.skill.title }}</a>
+{%- assign skill_chip_href = '/skills/' | relative_url | append: '#' | append: include.skill.id -%}
+{% include tag.html label=include.skill.title emoji=include.skill.emoji href=skill_chip_href %}

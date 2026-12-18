@@ -40,6 +40,38 @@
 	--color-status-deprecated: #b03636;
 }
 
+/* Design tokens — everything that isn't a color. Change a value here and every
+   component follows; components never hard-code these. */
+:root {
+	/* Type */
+	--font-body: "Work Sans", sans-serif;
+	--font-mono: "Fira Code", monospace;
+	--font-display: "Climate Crisis", sans-serif;   /* wordmark and brand-card titles only */
+	--weight-heading: 800;      /* page and section headings */
+	--weight-title: 700;        /* card and item titles */
+	--tracking-label: 0.1em;    /* uppercase mono labels: eyebrows, counts, categories */
+
+	/* Shape */
+	--radius-sm: 6px;           /* inline code */
+	--radius-md: 12px;          /* images, code blocks, icon tiles */
+	--radius-lg: 20px;          /* cards and heroes */
+	--radius-pill: 999px;       /* chips, pills, badges */
+
+	/* Elevation */
+	--shadow-soft: 0 10px 25px -20px var(--color-shadow);     /* pills, bordered cards */
+	--shadow-card: 0 14px 30px -20px var(--color-shadow);     /* project cards */
+	--shadow-raised: 0 20px 30px -15px var(--color-shadow);   /* brand cards, project hero */
+
+	/* Space */
+	--space-section: 3rem;      /* between sections of a page */
+	--space-stack: 1.25rem;     /* between cards in a list or grid */
+
+	/* Motion */
+	--lift: translateY(-2px);   /* hover on cards, pills and jump links */
+	--lift-sm: translateY(-1px);/* hover on small chips */
+	--ease: 0.15s ease;
+}
+
 /* Dark mode — follows the system preference. Only the tokens that sit on the
    page flip; fills, code blocks and status dots read the same on both. */
 @media (prefers-color-scheme: dark) {
@@ -68,7 +100,7 @@
 }
 
 body {
-	font-family: "Work Sans", sans-serif;
+	font-family: var(--font-body);
 	font-size: 16px;
 	line-height: 1.5;
 	color: var(--color-text);
@@ -134,14 +166,14 @@ h6 {
 
 /* Breathing room between stacked sections */
 main > section + section {
-	margin-top: 3.5rem;
+	margin-top: var(--space-section);
 }
 
 /* Typography */
 .title {
-	font-family: "Work Sans", sans-serif;
+	font-family: var(--font-body);
 	font-size: 2rem;
-	font-weight: 700;
+	font-weight: var(--weight-heading);
 	color: var(--color-text);
 	line-height: 1.125;
 	margin-bottom: 0.5em;
@@ -164,7 +196,7 @@ main > section + section {
 .content img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
+	border-radius: var(--radius-md);
 }
 
 .content blockquote {
@@ -178,16 +210,16 @@ main > section + section {
 	background: var(--color-code-bg);
 	color: var(--color-code-text);
 	padding: 1rem 1.25rem;
-	border-radius: 12px;
+	border-radius: var(--radius-md);
 	overflow-x: auto;
 }
 
 .content code {
-	font-family: "Fira Code", monospace;
+	font-family: var(--font-mono);
 	font-size: 0.85em;
 	background: var(--color-surface);
 	padding: 0.15em 0.4em;
-	border-radius: 6px;
+	border-radius: var(--radius-sm);
 }
 
 .content pre code {
@@ -207,13 +239,17 @@ main > section + section {
 	margin-top: 1.5rem;
 }
 
+.footer .section-title {
+	margin-bottom: 0.75rem;
+}
+
 /* Pills sit on the light footer, so flip the brand-card pill (white-on-translucent)
    to a readable dark-text variant while keeping the same shape and hover lift. */
 .footer .pill {
 	background: var(--color-surface-raised);
 	color: var(--color-text) !important;
 	border-color: var(--color-border);
-	box-shadow: 0 10px 25px -20px var(--color-shadow);
+	box-shadow: var(--shadow-soft);
 }
 
 .footer .pill:hover {
@@ -235,7 +271,7 @@ main > section + section {
 }
 
 .footer .pill .pill-handle {
-	font-family: "Fira Code", monospace;
+	font-family: var(--font-mono);
 	font-size: 0.75rem;
 	font-weight: 400;
 	color: var(--color-text-muted);
@@ -259,7 +295,7 @@ main > section + section {
 
 .site-title {
 	display: inline-block;
-	font-family: "Climate Crisis", sans-serif;
+	font-family: var(--font-display);
 	font-weight: normal;
 	line-height: 1.1;
 	color: var(--color-text) !important;
@@ -290,24 +326,24 @@ main > section + section {
 	display: flex;
 	flex-direction: column;
 	height: 100%;
-	border-radius: 20px;
+	border-radius: var(--radius-lg);
 	padding: 2rem;
-	box-shadow: 0 20px 30px -15px var(--color-shadow);
+	box-shadow: var(--shadow-raised);
 	color: var(--color-on-fill);
 	overflow: hidden;
 }
 
 .brand-card .eyebrow {
-	font-family: "Fira Code", monospace;
+	font-family: var(--font-mono);
 	font-size: 0.8rem;
-	letter-spacing: 0.15em;
+	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
 	opacity: 0.85;
 	margin-bottom: 0.5rem;
 }
 
 .brand-card .card-title {
-	font-family: "Climate Crisis", sans-serif;
+	font-family: var(--font-display);
 	font-size: 1.75rem;
 	font-weight: normal;
 	color: var(--color-on-fill);
@@ -348,19 +384,19 @@ main > section + section {
 	align-items: center;
 	gap: 0.4rem;
 	padding: 0.55rem 1.1rem;
-	border-radius: 999px;
+	border-radius: var(--radius-pill);
 	font-weight: 600;
 	background: color-mix(in srgb, var(--color-on-fill) 18%, transparent);
 	color: var(--color-on-fill) !important;
 	border: 1px solid color-mix(in srgb, var(--color-on-fill) 35%, transparent);
 	transition:
-		background 0.15s ease,
-		transform 0.15s ease;
+		background var(--ease),
+		transform var(--ease);
 }
 
 .pill:hover {
 	background: color-mix(in srgb, var(--color-on-fill) 30%, transparent);
-	transform: translateY(-2px);
+	transform: var(--lift);
 }
 
 .brand-card.is-primary .pill.is-solid {
@@ -385,7 +421,7 @@ main > section + section {
 
 .pill.is-brand:hover {
 	filter: brightness(0.92);
-	transform: translateY(-2px);
+	transform: var(--lift);
 }
 
 .pill.is-ghost {
@@ -397,7 +433,7 @@ main > section + section {
 .pill.is-ghost:hover {
 	background: var(--brand, var(--color-brand));
 	color: var(--color-on-fill) !important;
-	transform: translateY(-2px);
+	transform: var(--lift);
 }
 
 .pill-list {
@@ -419,139 +455,125 @@ main > section + section {
 .project-list {
 	display: flex;
 	flex-direction: column;
-	gap: 1.5rem;
+	gap: var(--space-stack);
 }
 
-/* Projects page heading — title, a one-line lede (the page description) and
-   jump chips to each category group, sharing the groups' light surface. */
-.projects-lede {
+/* Page header (page-header.html) — h1, an optional lede and optional jump
+   links to the page's sections. Shared by every index page. */
+.page-header {
+	margin-bottom: var(--space-section);
+}
+
+.page-lede {
 	font-size: 1.15rem;
 	max-width: 40rem;
 	margin: 0 0 1.25rem;
 }
 
-.projects-jump {
+.jump-nav {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.6rem;
 }
 
-.projects-jump-link {
+.jump-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
 	padding: 0.45rem 0.55rem 0.45rem 1rem;
-	border-radius: 999px;
+	border-radius: var(--radius-pill);
 	background: var(--color-surface);
 	color: var(--color-text) !important;
 	font-weight: 600;
 	transition:
-		color 0.15s ease,
-		transform 0.15s ease;
+		color var(--ease),
+		transform var(--ease);
 }
 
-.projects-jump-link:hover {
+.jump-link:not(:has(.jump-link-count)) {
+	padding-right: 1rem;
+}
+
+.jump-link:hover {
 	color: var(--color-accent) !important;
-	transform: translateY(-2px);
+	transform: var(--lift);
 }
 
-.projects-jump-count {
-	font-family: "Fira Code", monospace;
+.jump-link-count {
+	font-family: var(--font-mono);
 	font-size: 0.75rem;
 	font-weight: 500;
 	color: var(--color-text-muted);
 	background: var(--color-surface-raised);
-	border-radius: 999px;
+	border-radius: var(--radius-pill);
 	padding: 0.05rem 0.5rem;
 }
 
-/* Projects page — one group per category. Each group is enclosed in a light
-   panel holding its heading row (name + mono count) and cards, so section
-   breaks read at a glance between the full-bleed colored cards. The panel
-   radius is the card radius (20px) plus the padding, keeping corners concentric. */
-.project-group {
-	--group-pad: 1.25rem;
-	margin-top: 2.5rem;
-	scroll-margin-top: 1.5rem; /* breathing room when reached via a jump chip */
-	padding: var(--group-pad);
-	background: var(--color-surface);
-	border-radius: calc(20px + var(--group-pad));
+/* Page section (section-header.html) — no panel: the heading row sits on the
+   page with a mono count on the right and a divider underneath, and the
+   section's content (cards, lists, chips) follows. Used on every page. */
+.page-section {
+	scroll-margin-top: 1.5rem; /* breathing room when reached via a jump link */
 }
 
-.project-group + .project-group {
-	margin-top: 2.5rem;
+.page-section + .page-section {
+	margin-top: var(--space-section);
 }
 
-.project-group-header {
+.section-header {
 	display: flex;
 	align-items: baseline;
 	justify-content: space-between;
 	gap: 1rem;
-	padding: 0.5rem 0.75rem 0;
-	margin-bottom: 1.25rem;
+	padding-bottom: 0.75rem;
+	margin-bottom: var(--space-stack);
+	border-bottom: 2px solid var(--color-divider);
 }
 
-.project-group-title {
+.section-title {
+	font-family: var(--font-body);
 	font-size: 1.75rem;
-	font-weight: 800;
+	font-weight: var(--weight-heading);
 	line-height: 1.125;
 	color: var(--color-text);
 	margin: 0;
 }
 
-.project-group-count {
-	font-family: "Fira Code", monospace;
+.section-count {
+	font-family: var(--font-mono);
 	font-size: 0.8rem;
-	letter-spacing: 0.15em;
+	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
 	color: var(--color-text-muted);
 	white-space: nowrap;
 }
 
-/* Bannerless cards default to the light surface; lift them off the panel. */
-.project-group .project-card.has-no-banner {
-	background: var(--color-surface-raised);
-}
-
 @media screen and (max-width: 768px) {
-	.project-group {
-		--group-pad: 0.75rem;
-	}
-
-	.project-group-header {
-		padding: 0.5rem 0.5rem 0;
-	}
-
-	.project-group-title {
+	.section-title {
 		font-size: 1.4rem;
 	}
 }
 
-.projects-viewall {
+/* More link (more-link.html) — "View all projects →", "← All articles" */
+.more-link {
 	margin: 1.5rem 0 0;
-	text-align: right;
 	font-weight: 600;
 }
 
-.projects-viewall a {
+.more-link.is-end {
+	text-align: right;
+}
+
+.more-link a {
 	color: var(--color-link);
 }
 
-
-.projects-viewall a:hover {
+.more-link a:hover {
 	text-decoration: underline !important;
 }
 
 /* Experience page — job entries, newest first. Main roles get the full row;
    shorter engagements use the compact one-line form. */
-.experience-group {
-	margin-top: 2.5rem;
-}
-
-.experience-group .project-group-title {
-	margin-bottom: 1.25rem;
-}
-
 .experience-list {
 	list-style: none;
 	padding: 0;
@@ -676,9 +698,9 @@ main > section + section {
 	position: relative;
 	display: flex;
 	min-height: 280px;
-	border-radius: 20px;
+	border-radius: var(--radius-lg);
 	overflow: hidden;
-	box-shadow: 0 14px 30px -20px var(--color-shadow);
+	box-shadow: var(--shadow-card);
 }
 
 .project-card.has-no-banner {
@@ -775,7 +797,7 @@ main > section + section {
 	padding: 0.1rem 0.45rem;
 }
 
-.project-card .project-meta .project-tag {
+.project-card .project-meta .tag {
 	font-size: 0.62rem;
 	padding: 0.1rem 0.5rem;
 }
@@ -792,31 +814,48 @@ main > section + section {
 
 /* Category label — brand-tinted pill */
 .project-category {
-	font-family: "Fira Code", monospace;
+	font-family: var(--font-mono);
 	font-size: 0.7rem;
 	font-weight: 600;
-	letter-spacing: 0.1em;
+	letter-spacing: var(--tracking-label);
 	text-transform: uppercase;
 	color: var(--brand, var(--color-brand));
 	background: color-mix(in srgb, var(--brand, var(--color-brand)) 12%, transparent);
 	border: 1px solid color-mix(in srgb, var(--brand, var(--color-brand)) 35%, transparent);
-	border-radius: 999px;
+	border-radius: var(--radius-pill);
 	padding: 0.25rem 0.7rem;
 }
 
-/* Tag chip — a soft, borderless, lowercase pill, so it reads as a different
-   kind of label from the outlined uppercase category pill */
-.project-tag {
-	font-family: "Fira Code", monospace;
+/* Tag (tag.html) — a soft, borderless, lowercase mono pill, so it reads as a
+   different kind of label from the outlined uppercase category pill. Neutral
+   by default; .is-brand tints it with --brand; a linked tag turns accent on hover. */
+.tag {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	font-family: var(--font-mono);
 	font-size: 0.72rem;
 	font-weight: 500;
-	color: var(--brand, var(--color-brand));
-	background: color-mix(in srgb, var(--brand, var(--color-brand)) 12%, transparent);
-	border-radius: 999px;
+	line-height: 1.5;
+	color: var(--color-text-muted);
+	background: var(--color-surface);
+	border-radius: var(--radius-pill);
 	padding: 0.2rem 0.65rem;
+	text-decoration: none;
+	transition: color var(--ease);
 }
 
-/* Skill chips — links to /skills/, styled like .project-tag */
+.tag.is-brand {
+	color: var(--brand, var(--color-brand));
+	background: color-mix(in srgb, var(--brand, var(--color-brand)) 12%, transparent);
+}
+
+a.tag:hover,
+a.tag:focus-visible {
+	color: var(--color-accent);
+}
+
+/* Tag lists (skill-chips.html) */
 .skill-chips {
 	display: flex;
 	flex-wrap: wrap;
@@ -824,23 +863,6 @@ main > section + section {
 	list-style: none;
 	margin: 0.5rem 0 0;
 	padding: 0;
-}
-
-.skill-chip {
-	display: inline-block;
-	font-family: "Fira Code", monospace;
-	font-size: 0.72rem;
-	font-weight: 500;
-	color: var(--color-text-muted);
-	background: var(--color-surface);
-	border-radius: 999px;
-	padding: 0.2rem 0.65rem;
-	text-decoration: none;
-}
-
-.skill-chip:hover,
-.skill-chip:focus-visible {
-	color: var(--color-accent);
 }
 
 /* Status indicator — a color-coded dot + label */
@@ -859,7 +881,7 @@ main > section + section {
 	content: "";
 	width: 0.55rem;
 	height: 0.55rem;
-	border-radius: 999px;
+	border-radius: var(--radius-pill);
 	background: var(--status-color);
 	box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-color) 22%, transparent);
 }
@@ -878,7 +900,7 @@ main > section + section {
 
 .project-card-title {
 	font-size: 1.5rem;
-	font-weight: 700;
+	font-weight: var(--weight-title);
 	margin: 0;
 	min-width: 0;
 }
@@ -929,9 +951,15 @@ main > section + section {
 	color: var(--color-on-fill);
 }
 
-.is-filled .project-tag {
+.is-filled .tag {
 	color: var(--color-on-fill);
 	background: color-mix(in srgb, var(--color-on-fill) 20%, transparent);
+}
+
+.is-filled a.tag:hover,
+.is-filled a.tag:focus-visible {
+	color: var(--color-on-fill);
+	background: color-mix(in srgb, var(--color-on-fill) 32%, transparent);
 }
 
 /* Primary action flips to solid white (brand text) for contrast;
@@ -1024,9 +1052,9 @@ main > section + section {
 	justify-content: flex-end;
 	min-height: 520px;
 	padding: 2.5rem;
-	border-radius: 20px;
+	border-radius: var(--radius-lg);
 	overflow: hidden;
-	box-shadow: 0 18px 36px -22px var(--color-shadow);
+	box-shadow: var(--shadow-raised);
 }
 
 .project-hero-inner {
@@ -1085,7 +1113,7 @@ main > section + section {
 
 /* Shared meta line (date · read time) */
 .post-meta {
-	font-family: "Fira Code", monospace;
+	font-family: var(--font-mono);
 	font-size: 0.8rem;
 	color: var(--color-text-muted);
 }
@@ -1107,20 +1135,17 @@ main > section + section {
 .article-image {
 	width: 100%;
 	height: auto;
-	border-radius: 12px;
+	border-radius: var(--radius-md);
 	margin: 0.5rem 0 2rem;
 }
 
-.article-back {
-	margin-top: 3rem;
-	font-weight: 600;
+.article > .more-link {
+	margin-top: var(--space-section);
 }
 
 /* Further reading */
 .further-reading {
-	margin-top: 3rem;
-	padding-top: 2rem;
-	border-top: 1px solid var(--color-divider);
+	margin-top: var(--space-section);
 }
 
 /* Post list */
@@ -1162,13 +1187,13 @@ main > section + section {
 	height: auto;
 	aspect-ratio: 16 / 9;
 	object-fit: cover;
-	border-radius: 12px;
+	border-radius: var(--radius-md);
 	margin-bottom: 0.75rem;
 }
 
 .post-item-title {
 	font-size: 1.5rem;
-	font-weight: 700;
+	font-weight: var(--weight-title);
 	color: var(--color-text) !important;
 }
 
@@ -1265,28 +1290,17 @@ main > section + section {
    and each skill is its own card in a two-column masonry (one column on mobile).
    skill-grid.html splits the cards into two fixed columns at build time, so a
    card growing ("+N more") never moves cards across columns. */
-.skill-group {
-	margin-top: 3rem;
-	scroll-margin-top: 1.5rem; /* breathing room when reached via a jump chip */
-}
-
-.skill-group-header {
-	padding: 0 0 0.75rem;
-	margin-bottom: 1.25rem;
-	border-bottom: 2px solid var(--color-divider);
-}
-
 .skill-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 1.25rem;
+	gap: var(--space-stack);
 	align-items: start;
 }
 
 .skill-grid-column {
 	display: flex;
 	flex-direction: column;
-	gap: 1.25rem;
+	gap: var(--space-stack);
 	min-width: 0;
 }
 
@@ -1294,8 +1308,8 @@ main > section + section {
 	padding: 1.5rem;
 	background: var(--color-surface-raised);
 	border: 1px solid var(--color-border);
-	border-radius: 20px;
-	box-shadow: 0 14px 30px -24px var(--color-shadow);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-soft);
 	scroll-margin-top: 1.5rem; /* breathing room when reached via a chip */
 	transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -1319,16 +1333,16 @@ main > section + section {
 	place-items: center;
 	width: 3rem;
 	height: 3rem;
-	border-radius: 14px;
+	border-radius: var(--radius-md);
 	background: var(--color-surface);
 	font-size: 1.5rem;
 	line-height: 1;
 }
 
 .skill-section-title {
-	font-family: "Work Sans", sans-serif;
+	font-family: var(--font-body);
 	font-size: 1.35rem;
-	font-weight: 800;
+	font-weight: var(--weight-title);
 	line-height: 1.2;
 	color: var(--color-text);
 	margin: 0;
@@ -1341,11 +1355,11 @@ main > section + section {
 }
 
 .skill-section-label {
-	font-family: "Fira Code", monospace;
+	font-family: var(--font-mono);
 	font-size: 0.72rem;
 	font-weight: 500;
 	text-transform: uppercase;
-	letter-spacing: 0.05em;
+	letter-spacing: var(--tracking-label);
 	color: var(--color-text-muted);
 	margin: 1rem 0 0.5rem;
 }
@@ -1354,7 +1368,8 @@ main > section + section {
 	margin-top: 0;
 }
 
-.skill-section-list {
+/* Chip list — a wrapping row of entity chips (skill cards, languages) */
+.chip-list {
 	list-style: none;
 	margin: 0;
 	padding: 0;
@@ -1364,7 +1379,7 @@ main > section + section {
 }
 
 /* Keep each chip inside the card so a long one truncates instead of overflowing */
-.skill-section-list > li {
+.chip-list > li {
 	min-width: 0;
 	max-width: 100%;
 }
@@ -1384,10 +1399,6 @@ main > section + section {
 
 	.skill-section {
 		padding: 1.25rem;
-	}
-
-	.skill-group-header .project-group-title {
-		font-size: 1.4rem;
 	}
 }
 
@@ -1422,7 +1433,7 @@ ul:has(> .chip-more .chip-more-toggle:not(:checked)) > .is-extra {
 .entity-chip.chip-more-chip:has(.chip-more-toggle:focus-visible) {
 	color: var(--color-accent) !important;
 	border-color: var(--color-accent);
-	transform: translateY(-1px);
+	transform: var(--lift-sm);
 }
 
 .entity-chip.chip-more-chip:has(.chip-more-toggle:focus-visible) {
@@ -1458,7 +1469,7 @@ ul:has(> .chip-more .chip-more-toggle:not(:checked)) > .is-extra {
 	   so chips with and without a logo line up. */
 	height: calc(2.25rem + 2px);
 	padding: 0 0.8rem 0 0.25rem;
-	border-radius: 999px;
+	border-radius: var(--radius-pill);
 	font-size: 0.88rem;
 	font-weight: 600;
 	line-height: 1.2;
@@ -1467,8 +1478,8 @@ ul:has(> .chip-more .chip-more-toggle:not(:checked)) > .is-extra {
 	background: color-mix(in srgb, var(--chip-color) 12%, var(--color-surface-raised));
 	border: 1px solid color-mix(in srgb, var(--chip-color) 40%, transparent);
 	transition:
-		border-color 0.15s ease,
-		transform 0.15s ease;
+		border-color var(--ease),
+		transform var(--ease);
 }
 
 .entity-chip:not(:has(.entity-logo)) {
@@ -1478,7 +1489,7 @@ ul:has(> .chip-more .chip-more-toggle:not(:checked)) > .is-extra {
 a.entity-chip:hover,
 a.entity-chip:focus-visible {
 	border-color: var(--chip-color);
-	transform: translateY(-1px);
+	transform: var(--lift-sm);
 }
 
 /* Logo circle, filled with the inherited --chip-color (entity-logo.html) */
