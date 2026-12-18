@@ -17,7 +17,7 @@ or hard-coded values to a page.
 | Shape | `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-pill` | make the site sharper or rounder |
 | Sizes | `--size-icon`, `--size-icon-lg`, `--size-tile`, `--size-logo`, `--size-logo-lg` | resize card icons, icon tiles and the logo |
 | Elevation | `--shadow-soft` (raised cards, pills), `--shadow-raised` (filled and banner cards, hover) | flatten or deepen every card |
-| Space | `--space-section`, `--space-stack` | loosen or tighten page rhythm |
+| Space | `--space-section`, `--space-stack`, `--header-height` | loosen or tighten page rhythm; `--header-height` keeps #anchor jumps clear of the sticky header |
 | Motion | `--lift`, `--lift-sm`, `--ease`, `--sweep` | hover behavior; `--sweep` times the logo's hue wipe |
 
 Rule: a component uses a token, never a raw color, radius, shadow, font name or
@@ -43,7 +43,10 @@ color, add a `--hue-*` and `--gradient-*` pair. A homepage card with
 
 ## Header and navigation
 
-There's one header on every page (`header.html`): the logo (`logo.html`) on the
+There's one header on every page (`header.html`). It sticks to the top with a
+blurred, slightly see-through background, and a divider fades in once the page
+scrolls (scroll-driven animation; browsers without it keep no divider). If its
+height changes, update `--header-height`. It holds the logo (`logo.html`) on the
 left, which links home, and `site-nav.html` on the right. Whenever the links
 don't fit on one row beside the logo, at any width, a small script in
 `site-nav.html` folds them behind a Menu button that opens a panel under the
