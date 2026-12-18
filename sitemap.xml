@@ -1,15 +1,41 @@
 ---
 layout: null
+permalink: /sitemap.xml
 ---
+{%- comment -%}
+	Generated on every build: lists every HTML page and every document of an
+	output collection (posts, projects, any future one) with no upkeep.
+	Leave a page out with `sitemap: false` in its front matter.
+	<lastmod> is only written when the date is real: last_modified_at, else a
+	post's publish date. Projects have no date, and jekyll-sitemap would stamp
+	them with the build time, which makes Google ignore lastmod site-wide.
+	robots.txt points here.
+{%- endcomment -%}
 <?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>{{ "/sitemap-pages.xml" | absolute_url }}</loc>
-  </sitemap>
-  <sitemap>
-    <loc>{{ "/blog/sitemap.xml" | absolute_url }}</loc>
-  </sitemap>
-  <sitemap>
-    <loc>{{ "/projects/sitemap.xml" | absolute_url }}</loc>
-  </sitemap>
-</sitemapindex>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for node in site.html_pages %}
+	{%- unless node.sitemap == false %}
+	<url>
+		<loc>{{ node.url | replace: "index.html", "" | absolute_url | xml_escape }}</loc>
+		{%- if node.last_modified_at %}
+		<lastmod>{{ node.last_modified_at | date_to_xmlschema }}</lastmod>
+		{%- endif %}
+	</url>
+	{%- endunless %}
+{%- endfor %}
+{%- for collection in site.collections %}
+	{%- unless collection.output %}{% continue %}{% endunless %}
+	{%- for node in collection.docs %}
+	{%- unless node.sitemap == false or node.published == false %}
+	<url>
+		<loc>{{ node.url | absolute_url | xml_escape }}</loc>
+		{%- if node.last_modified_at %}
+		<lastmod>{{ node.last_modified_at | date_to_xmlschema }}</lastmod>
+		{%- elsif collection.label == "posts" %}
+		<lastmod>{{ node.date | date_to_xmlschema }}</lastmod>
+		{%- endif %}
+	</url>
+	{%- endunless %}
+	{%- endfor %}
+{%- endfor %}
+</urlset>
